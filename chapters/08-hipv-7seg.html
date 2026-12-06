@@ -239,6 +239,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -254,27 +260,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#the-display-peripheral" id="toc-the-display-peripheral" class="nav-link active" data-scroll-target="#the-display-peripheral"><span class="header-section-number">8.1</span> The display peripheral</a>
   <ul class="collapse">
   <li><a href="#register-map" id="toc-register-map" class="nav-link" data-scroll-target="#register-map"><span class="header-section-number">8.1.1</span> Register map</a></li>
-  <li><a href="#the-display-core" id="toc-the-display-core" class="nav-link" data-scroll-target="#the-display-core"><span class="header-section-number">8.1.2</span> The display core</a></li>
+  <li><a href="#the-wrapper" id="toc-the-wrapper" class="nav-link" data-scroll-target="#the-wrapper"><span class="header-section-number">8.1.2</span> The wrapper</a></li>
+  <li><a href="#the-display-core" id="toc-the-display-core" class="nav-link" data-scroll-target="#the-display-core"><span class="header-section-number">8.1.3</span> The display core</a></li>
   </ul></li>
-  <li><a href="#step-1-write-the-obi-slave" id="toc-step-1-write-the-obi-slave" class="nav-link" data-scroll-target="#step-1-write-the-obi-slave"><span class="header-section-number">8.2</span> Step 1: Write the OBI slave</a></li>
-  <li><a href="#step-2-connect-it-to-the-soc" id="toc-step-2-connect-it-to-the-soc" class="nav-link" data-scroll-target="#step-2-connect-it-to-the-soc"><span class="header-section-number">8.3</span> Step 2: Connect it to the SoC</a>
+  <li><a href="#step-1-write-the-obi-wrapper" id="toc-step-1-write-the-obi-wrapper" class="nav-link" data-scroll-target="#step-1-write-the-obi-wrapper"><span class="header-section-number">8.2</span> Step 1: Write the OBI wrapper</a></li>
+  <li><a href="#step-2-test-the-wrapper-with-cocotb" id="toc-step-2-test-the-wrapper-with-cocotb" class="nav-link" data-scroll-target="#step-2-test-the-wrapper-with-cocotb"><span class="header-section-number">8.3</span> Step 2: Test the wrapper with cocotb</a>
   <ul class="collapse">
-  <li><a href="#address-map" id="toc-address-map" class="nav-link" data-scroll-target="#address-map"><span class="header-section-number">8.3.1</span> Address map</a></li>
-  <li><a href="#decoder" id="toc-decoder" class="nav-link" data-scroll-target="#decoder"><span class="header-section-number">8.3.2</span> Decoder</a></li>
-  <li><a href="#soc-top-level" id="toc-soc-top-level" class="nav-link" data-scroll-target="#soc-top-level"><span class="header-section-number">8.3.3</span> SoC top level</a></li>
-  <li><a href="#board-wrapper-and-pins" id="toc-board-wrapper-and-pins" class="nav-link" data-scroll-target="#board-wrapper-and-pins"><span class="header-section-number">8.3.4</span> Board wrapper and pins</a></li>
-  <li><a href="#build-flow" id="toc-build-flow" class="nav-link" data-scroll-target="#build-flow"><span class="header-section-number">8.3.5</span> Build flow</a></li>
-  <li><a href="#testbench-map" id="toc-testbench-map" class="nav-link" data-scroll-target="#testbench-map"><span class="header-section-number">8.3.6</span> Testbench map</a></li>
+  <li><a href="#where-the-files-go" id="toc-where-the-files-go" class="nav-link" data-scroll-target="#where-the-files-go"><span class="header-section-number">8.3.1</span> Where the files go</a></li>
+  <li><a href="#the-makefile" id="toc-the-makefile" class="nav-link" data-scroll-target="#the-makefile"><span class="header-section-number">8.3.2</span> The Makefile</a></li>
+  <li><a href="#anatomy-of-a-test" id="toc-anatomy-of-a-test" class="nav-link" data-scroll-target="#anatomy-of-a-test"><span class="header-section-number">8.3.3</span> Anatomy of a test</a></li>
+  <li><a href="#the-tests" id="toc-the-tests" class="nav-link" data-scroll-target="#the-tests"><span class="header-section-number">8.3.4</span> The tests</a></li>
+  <li><a href="#running-the-tests" id="toc-running-the-tests" class="nav-link" data-scroll-target="#running-the-tests"><span class="header-section-number">8.3.5</span> Running the tests</a></li>
+  <li><a href="#when-a-test-fails" id="toc-when-a-test-fails" class="nav-link" data-scroll-target="#when-a-test-fails"><span class="header-section-number">8.3.6</span> When a test fails</a></li>
   </ul></li>
-  <li><a href="#step-3-the-software" id="toc-step-3-the-software" class="nav-link" data-scroll-target="#step-3-the-software"><span class="header-section-number">8.4</span> Step 3: The software</a>
+  <li><a href="#step-3-connect-it-to-the-soc" id="toc-step-3-connect-it-to-the-soc" class="nav-link" data-scroll-target="#step-3-connect-it-to-the-soc"><span class="header-section-number">8.4</span> Step 3: Connect it to the SoC</a>
   <ul class="collapse">
-  <li><a href="#check-that-the-address-is-reachable" id="toc-check-that-the-address-is-reachable" class="nav-link" data-scroll-target="#check-that-the-address-is-reachable"><span class="header-section-number">8.4.1</span> Check that the address is reachable</a></li>
-  <li><a href="#the-program" id="toc-the-program" class="nav-link" data-scroll-target="#the-program"><span class="header-section-number">8.4.2</span> The program</a></li>
+  <li><a href="#address-map" id="toc-address-map" class="nav-link" data-scroll-target="#address-map"><span class="header-section-number">8.4.1</span> Address map</a></li>
+  <li><a href="#decoder" id="toc-decoder" class="nav-link" data-scroll-target="#decoder"><span class="header-section-number">8.4.2</span> Decoder</a></li>
+  <li><a href="#soc-top-level" id="toc-soc-top-level" class="nav-link" data-scroll-target="#soc-top-level"><span class="header-section-number">8.4.3</span> SoC top level</a></li>
+  <li><a href="#board-wrapper-and-pins" id="toc-board-wrapper-and-pins" class="nav-link" data-scroll-target="#board-wrapper-and-pins"><span class="header-section-number">8.4.4</span> Board wrapper and pins</a></li>
+  <li><a href="#source-lists" id="toc-source-lists" class="nav-link" data-scroll-target="#source-lists"><span class="header-section-number">8.4.5</span> Source lists</a></li>
+  <li><a href="#testbench-map" id="toc-testbench-map" class="nav-link" data-scroll-target="#testbench-map"><span class="header-section-number">8.4.6</span> Testbench map</a></li>
   </ul></li>
-  <li><a href="#step-4-build-and-test" id="toc-step-4-build-and-test" class="nav-link" data-scroll-target="#step-4-build-and-test"><span class="header-section-number">8.5</span> Step 4: Build and test</a></li>
-  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions"><span class="header-section-number">8.6</span> Questions</a></li>
-  <li><a href="#optional-extensions" id="toc-optional-extensions" class="nav-link" data-scroll-target="#optional-extensions"><span class="header-section-number">8.7</span> Optional extensions</a></li>
-  <li><a href="#starter-files" id="toc-starter-files" class="nav-link" data-scroll-target="#starter-files"><span class="header-section-number">8.8</span> Starter files</a></li>
+  <li><a href="#step-4-the-software" id="toc-step-4-the-software" class="nav-link" data-scroll-target="#step-4-the-software"><span class="header-section-number">8.5</span> Step 4: The software</a>
+  <ul class="collapse">
+  <li><a href="#from-a-c-statement-to-a-register-write" id="toc-from-a-c-statement-to-a-register-write" class="nav-link" data-scroll-target="#from-a-c-statement-to-a-register-write"><span class="header-section-number">8.5.1</span> From a C statement to a register write</a></li>
+  <li><a href="#the-driver" id="toc-the-driver" class="nav-link" data-scroll-target="#the-driver"><span class="header-section-number">8.5.2</span> The driver</a></li>
+  <li><a href="#bring-up-check-the-hardware-with-a-known-pattern" id="toc-bring-up-check-the-hardware-with-a-known-pattern" class="nav-link" data-scroll-target="#bring-up-check-the-hardware-with-a-known-pattern"><span class="header-section-number">8.5.3</span> Bring-up: check the hardware with a known pattern</a></li>
+  <li><a href="#decimal-digits" id="toc-decimal-digits" class="nav-link" data-scroll-target="#decimal-digits"><span class="header-section-number">8.5.4</span> Decimal digits</a></li>
+  <li><a href="#keeping-time" id="toc-keeping-time" class="nav-link" data-scroll-target="#keeping-time"><span class="header-section-number">8.5.5</span> Keeping time</a></li>
+  <li><a href="#reading-back" id="toc-reading-back" class="nav-link" data-scroll-target="#reading-back"><span class="header-section-number">8.5.6</span> Reading back</a></li>
+  </ul></li>
+  <li><a href="#step-5-build-and-test" id="toc-step-5-build-and-test" class="nav-link" data-scroll-target="#step-5-build-and-test"><span class="header-section-number">8.6</span> Step 5: Build and test</a></li>
+  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions"><span class="header-section-number">8.7</span> Questions</a></li>
+  <li><a href="#optional-extensions" id="toc-optional-extensions" class="nav-link" data-scroll-target="#optional-extensions"><span class="header-section-number">8.8</span> Optional extensions</a></li>
+  <li><a href="#starter-files" id="toc-starter-files" class="nav-link" data-scroll-target="#starter-files"><span class="header-section-number">8.9</span> Starter files</a></li>
   </ul>
 </nav>
     </div>
@@ -300,12 +320,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>In the previous exercise you used the peripherals that the HIPV SoC already has. In this exercise you add a new one. You will turn the seven-segment display core from the fifth exercise into a <strong>bus peripheral</strong> with registers, connect it to the SoC, and write a C program that shows the seconds since start-up on the display.</p>
+<p>In the previous exercise you used the peripherals that the HIPV SoC already has. In this exercise you add a new one. You take the seven-segment display core from the fifth exercise, put a <strong>bus wrapper</strong> with registers around it, connect it to the SoC as a new slave, and write a C program that shows the seconds since start-up on the display.</p>
 <p>The exercise has a hardware part and a software part, just like a real SoC project:</p>
 <ol type="1">
-<li>Write the OBI slave that wraps the display core (<code>seg7.sv</code>).</li>
-<li>Register the new slave in the address map, the decoder, the SoC top level and the board wrapper.</li>
-<li>Write the C program that drives it.</li>
+<li>Write the OBI wrapper that turns the display core into a bus slave (<code>seg7.sv</code>).</li>
+<li>Test the wrapper on its own with a cocotb testbench (<code>test_seg7.py</code>).</li>
+<li>Register the new slave in the address map, the decoder, the SoC top level, the board wrapper and the build files.</li>
+<li>Write a small driver and a C program that uses it, and run it in simulation and on the board.</li>
 </ol>
 <p>You work in the HIPV repository from the previous exercise. Instructions for macOS and WSL are the same as there: build in the Docker container, and program the board from the host.</p>
 <section id="the-display-peripheral" class="level2" data-number="8.1">
@@ -377,9 +398,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>All registers can be written and read back. The upper bits of every register are ignored on write and read as 0.</p>
 <p>The digit registers hold <strong>hex values</strong>, not segment patterns. The decoding from hex to segments stays inside the display core, as in the fifth exercise.</p>
 </section>
-<section id="the-display-core" class="level3" data-number="8.1.2">
-<h3 data-number="8.1.2" class="anchored" data-anchor-id="the-display-core"><span class="header-section-number">8.1.2</span> The display core</h3>
-<p>The display core is the one you built in the fifth exercise: <code>SevSegDisplay</code>, with the time multiplexing (<code>GP_counter</code>, <code>anode_assert</code>), <code>value_to_digit</code> and <code>digit_to_segments</code> inside. It is provided in <a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a> so that you can concentrate on the bus side. Its ports are:</p>
+<section id="the-wrapper" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="the-wrapper"><span class="header-section-number">8.1.2</span> The wrapper</h3>
+<p>The wrapper is the circuit that turns bus transfers into register writes and reads. On OBI, a transfer has two phases: in the <strong>address phase</strong> the slave accepts a request, and in the <strong>response phase</strong>, one cycle later, it answers. The address is only on the bus during the address phase, so the slave must remember what it was asked: whether it was a write, and which register. Three flip-flops hold that, and <a href="#fig-seg7-wrapper" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> shows how the rest of the wrapper is built around them.</p>
+<div id="fig-seg7-wrapper" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-seg7-wrapper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../img/seg7_wrapper_block.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-seg7-wrapper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: The <code>seg7</code> wrapper. In the address phase, <code>Accept</code> and the live address decide which register is written. The response registers remember the request, and one cycle later the read mux uses the captured <code>AddrQ</code> to answer.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-display-core" class="level3" data-number="8.1.3">
+<h3 data-number="8.1.3" class="anchored" data-anchor-id="the-display-core"><span class="header-section-number">8.1.3</span> The display core</h3>
+<p>The display core is provided in <a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a>, so that you can concentrate on the bus side. It has the same structure as the <code>SevSegDisplay</code> you built in the fifth exercise (<code>anode_assert</code>, <code>value_to_digit</code> and <code>digit_to_segments</code>), with two differences:</p>
+<ul>
+<li>It has an extra input, <code>enable_7seg</code>, that turns all digits off. The <code>CONFIG</code> register drives it.</li>
+<li>The digit tick comes from a parametrized counter, <code>GP_counter</code>, instead of <code>timer_002s</code>. Its limit is 40 000 clock cycles, chosen for the 50 MHz SoC clock.</li>
+</ul>
+<p>Its ports are:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 23%">
@@ -421,10 +461,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Using your own display core
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You may use your own <code>SevSegDisplay</code> from the fifth exercise instead. Add the <code>enable_7seg</code> input, and check the tick period. Your <code>timer_002s</code> counts 200 000 cycles, which is 2 ms at the 100 MHz board clock. The SoC runs at 50 MHz, so the same count takes 4 ms, and a full pass over the eight digits takes 32 ms. That is about 31 Hz, and you would see the display flicker. Halve the limit.</p>
+</div>
+</div>
 </section>
 </section>
-<section id="step-1-write-the-obi-slave" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="step-1-write-the-obi-slave"><span class="header-section-number">8.2</span> Step 1: Write the OBI slave</h2>
+<section id="step-1-write-the-obi-wrapper" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="step-1-write-the-obi-wrapper"><span class="header-section-number">8.2</span> Step 1: Write the OBI wrapper</h2>
 <p>Copy <a href="../code/08_lab/seg7.sv">seg7.sv</a> and <a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a> into <code>rtl/periph/</code> of the HIPV repository. Open <code>seg7.sv</code>.</p>
 <p>The file has the module header, the register addresses and the OBI interface block already written. That block is the same short block that <code>gpio.sv</code> and <code>timer.sv</code> use, so open <code>rtl/periph/gpio.sv</code> next to it. It works as follows:</p>
 <ul>
@@ -438,54 +491,321 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Read logic.</strong> Reads are selected in the <strong>response phase</strong>, from the <em>captured</em> index <code>AddrQ</code>, not from the live <code>ObiAddr</code>. The live address is only valid during the address phase. <code>ObiRdata</code> must be 0 whenever there is no read response.</li>
 <li><strong>The display core.</strong> Instantiate <code>SevSegDisplay</code> and connect the registers to it. Remember that <code>digit1</code> is the rightmost digit, so it takes <code>DIGIT0</code>.</li>
 </ol>
+<p>Try each part yourself first. If you are stuck, open the hint for that part.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint for TODO 1: write logic
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Start by giving every register a name. The starter defines <code>CONFIG</code> and <code>DIGIT0</code>. Add <code>DIGIT1</code> to <code>DIGIT7</code> in the same way. The word index is the byte offset divided by 4, so <code>DIGIT1</code> is <code>5'd2</code> and <code>DIGIT7</code> is <code>5'd8</code>.</p>
+<p>Then declare one write enable per register, and one <code>flopenr</code> per register that loads <code>ObiWdata</code> when its enable is high:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">logic</span>       WrConfig;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">logic</span> [<span class="dv">7</span>:<span class="dv">0</span>] WrDigit;</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> WrConfig   = Accept &amp; ObiWe &amp; (ObiAddr[<span class="dv">6</span>:<span class="dv">2</span>] == CONFIG);</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> WrDigit[<span class="dv">0</span>] = Accept &amp; ObiWe &amp; (ObiAddr[<span class="dv">6</span>:<span class="dv">2</span>] == DIGIT0);</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">// ... WrDigit[1] to WrDigit[7] in the same way</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>flopenr #(<span class="dv">1</span>) configreg<span class="dt">(.clk</span>(clk),<span class="dt"> .reset</span>(reset),<span class="dt"> .en</span>(WrConfig),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                       .D(ObiWdata[<span class="dv">0</span>]),<span class="dt"> .Q</span>(Enable));</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>flopenr #(<span class="dv">4</span>) digit0reg<span class="dt">(.clk</span>(clk),<span class="dt"> .reset</span>(reset),<span class="dt"> .en</span>(WrDigit[<span class="dv">0</span>]),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                       .D(ObiWdata[<span class="dv">3</span>:<span class="dv">0</span>]),<span class="dt"> .Q</span>(Digit0));</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">// ... digit1reg to digit7reg in the same way</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The write uses the <strong>live</strong> <code>ObiAddr</code>, because the write happens in the address phase, while the address is on the bus. <code>AddrQ</code> only holds the address one cycle later.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint for TODO 2: read logic
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A <code>case</code> on the captured index, inside a check that this cycle really is a read response:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">always_comb</span> <span class="kw">begin</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  ObiRdata = '<span class="dv">0</span>;</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">if</span> (ObiRvalid &amp; ~WeQ)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">case</span> (AddrQ)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      CONFIG:  ObiRdata = <span class="dv">32</span>'(Enable);</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>      DIGIT0:  ObiRdata = <span class="dv">32</span>'(Digit0);</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>      <span class="co">// ... DIGIT1 to DIGIT7 in the same way</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      <span class="kw">default</span>: ObiRdata = '<span class="dv">0</span>;</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">endcase</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>32'(Digit0)</code> widens the 4-bit register to 32 bits with zeros in the upper bits, which is what the register map promises. The <code>default</code> branch makes unused offsets read as 0. <code>test_readback</code> checks both, and <code>test_read_uses_captured_address</code> checks that you used <code>AddrQ</code> and the <code>if</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint for TODO 3: the display core
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Connect the registers to the inputs of <code>SevSegDisplay</code>, and its outputs to the pins of <code>seg7</code>. The only trap is the numbering: the display core counts the digits from 1, the registers from 0.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>SevSegDisplay display<span class="dt">(.clock</span>(clk),<span class="dt"> .reset</span>(reset),<span class="dt"> .enable_7seg</span>(Enable),</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                      .digit1(Digit0),<span class="dt"> .digit2</span>(Digit1), <span class="co">/* ... */</span><span class="dt"> .digit8</span>(Digit7),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                      .anode_select(SegAnode),<span class="dt"> .segs</span>(SegCathode));</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If two digits are swapped, <code>test_display_scan</code> in Step 2 tells you which position shows the wrong value.</p>
+</div>
+</div>
+</div>
+<p>Check your file with Verilator before you go on. From the repository root:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">verilator</span> <span class="at">--lint-only</span> <span class="at">-Wall</span> <span class="at">-Wno-DECLFILENAME</span> config/periph.vlt <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    rtl/generic/flopenr.sv rtl/periph/sevseg_display.sv rtl/periph/seg7.sv <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--top-module</span> seg7</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>It should finish without warnings. The testbenches use the same <code>-Wall</code> setting, so a warning here would stop them later.</p>
 </section>
-<section id="step-2-connect-it-to-the-soc" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="step-2-connect-it-to-the-soc"><span class="header-section-number">8.3</span> Step 2: Connect it to the SoC</h2>
+<section id="step-2-test-the-wrapper-with-cocotb" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="step-2-test-the-wrapper-with-cocotb"><span class="header-section-number">8.3</span> Step 2: Test the wrapper with cocotb</h2>
+<p>Before you connect <code>seg7</code> to the SoC, test it on its own. A <strong>unit testbench</strong> drives the OBI port directly, the way the crossbar will, and checks the answers. When something is wrong, it tells you which register or which rule failed, in seconds. In the full SoC, the same bug only shows up as a wrong number on the display, after a synthesis run.</p>
+<p>The HIPV testbenches are written in <a href="https://www.cocotb.org">cocotb</a>: the tests are Python functions, and Verilator simulates the SystemVerilog. You already used them in the previous exercises through <code>make run</code>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Activate your Python environment first
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The testbenches, and <code>make run</code> in Step 5, are written in cocotb, a Python library. If you installed the tools natively, cocotb lives in the Python environment where you ran <code>pip install -r requirements.txt</code>, and that environment must be <strong>active in every new terminal</strong> before you run <code>make</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate          <span class="co"># if you made a venv, e.g. python3 -m venv .venv</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate <span class="op">&lt;</span>your-env<span class="op">&gt;</span>          <span class="co"># or, if you used a conda environment</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"import cocotb; print(cocotb.__version__)"</span>   <span class="co"># must print 2.x</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If you forget, the run stops with <code>ModuleNotFoundError: No module named 'cocotb'</code> or <code>cocotb-config: command not found</code>. That is not a bug in your design: activate the environment and run <code>make</code> again.</p>
+<p>In the Docker container (<code>make docker-shell</code>) there is nothing to activate. The image puts its cocotb environment on the <code>PATH</code> already.</p>
+</div>
+</div>
+<section id="where-the-files-go" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="where-the-files-go"><span class="header-section-number">8.3.1</span> Where the files go</h3>
+<p>Every unit testbench in HIPV has its own directory under <code>tb/unit/</code>, named after the module it tests, with two files in it. Create the directory for <code>seg7</code> and copy the two starter files <a href="../code/08_lab/tb_seg7/Makefile">Makefile</a> and <a href="../code/08_lab/tb_seg7/test_seg7.py">test_seg7.py</a> into it:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> tb/unit/seg7</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> Makefile test_seg7.py tb/unit/seg7/</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre><code>HIPV-SoC/
+├── rtl/periph/
+│   ├── seg7.sv              &lt;- your wrapper (Step 1)
+│   └── sevseg_display.sv
+└── tb/
+    ├── common/              &lt;- shared helpers: obi_master.py, Makefile.include
+    └── unit/
+        ├── gpio/            &lt;- an existing testbench, for comparison
+        └── seg7/            &lt;- new
+            ├── Makefile
+            └── test_seg7.py</code></pre>
+<p>Be careful with the <code>Makefile</code>: this one belongs in <code>tb/unit/seg7/</code>. The other <code>Makefile</code> from the starter files is for the software, and it goes into <code>sw/examples/lab08/</code> in Step 4.</p>
+</section>
+<section id="the-makefile" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="the-makefile"><span class="header-section-number">8.3.2</span> The Makefile</h3>
+<p>The <code>Makefile</code> tells cocotb what to simulate. It is short, and every line matters:</p>
+<pre class="make"><code>TOPLEVEL_DIR := $(abspath ../../..)          # repository root, from tb/unit/seg7/
+
+TOPLEVEL = seg7                              # the module under test
+MODULE   = test_seg7                         # the Python file with the tests, without .py
+
+VERILOG_SOURCES = $(TOPLEVEL_DIR)/config/periph.vlt \
+                  $(TOPLEVEL_DIR)/rtl/generic/flopenr.sv \
+                  $(TOPLEVEL_DIR)/rtl/periph/sevseg_display.sv \
+                  $(TOPLEVEL_DIR)/rtl/periph/seg7.sv
+
+include $(TOPLEVEL_DIR)/tb/common/Makefile.include</code></pre>
+<ul>
+<li><code>TOPLEVEL</code> must be the module name in <code>seg7.sv</code>, and <code>MODULE</code> the name of the Python file.</li>
+<li><code>VERILOG_SOURCES</code> lists <strong>every</strong> file the module needs, with the lower-level modules first: <code>flopenr</code> for the registers, and <code>sevseg_display.sv</code> for the display core. If you leave one out, Verilator stops with an error that a module cannot be found. <code>periph.vlt</code> holds the project’s lint waivers.</li>
+<li>The last line includes the settings that all HIPV testbenches share. It selects Verilator with <code>-Wall</code>, adds the <code>WAVES=1</code> option, and lets the tests import the helpers from <code>tb/common/</code>.</li>
+</ul>
+<p>Compare it with <code>tb/unit/gpio/Makefile</code>. Only the module name, the test file and the source list differ.</p>
+</section>
+<section id="anatomy-of-a-test" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="anatomy-of-a-test"><span class="header-section-number">8.3.3</span> Anatomy of a test</h3>
+<p>Open <code>test_seg7.py</code>. A test is an <code>async</code> Python function marked with <code>@cocotb.test()</code>. Through the argument <code>dut</code> (device under test) it reads and writes the ports of <code>seg7</code>, for example <code>dut.SegAnode.value</code>. The file starts with what all tests share:</p>
+<ul>
+<li><code>CONFIG</code> and <code>DIGIT(i)</code>, the register offsets from the register map.</li>
+<li><code>SEGS</code>, the expected active-low segment pattern for each hex digit.</li>
+<li><code>start(dut)</code>, which starts a clock, drives the inputs idle, and resets the module. Every test calls it first.</li>
+<li><code>obi_write(dut, addr, data)</code> and <code>obi_read(dut, addr)</code> from <code>tb/common/obi_master.py</code>. Each performs one complete OBI transfer, address phase and response, and fails if <code>ObiGnt</code> or <code>ObiRvalid</code> never comes.</li>
+</ul>
+<p>A test then does something and checks the result with <code>assert</code>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@cocotb.test</span>()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> test_readback(dut):</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Every register reads back what was written; upper bits read 0."""</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> start(dut)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> obi_write(dut, CONFIG, <span class="bn">0xFFFF_FFFF</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="cf">await</span> obi_read(dut, CONFIG) <span class="op">==</span> <span class="dv">1</span>, <span class="st">"CONFIG keeps only bit 0"</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    ...</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If an <code>assert</code> fails, the test stops and cocotb prints the message after the comma. Write messages that say what was expected, so a failure explains itself.</p>
+</section>
+<section id="the-tests" class="level3" data-number="8.3.4">
+<h3 data-number="8.3.4" class="anchored" data-anchor-id="the-tests"><span class="header-section-number">8.3.4</span> The tests</h3>
+<p>The testbench has five tests, all complete. Your job is to make them pass. Read each one before you run it, so that you know what it expects from your wrapper:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>test_readback</code></td>
+<td>Every register reads back the value written, the upper bits read as 0, and an unused offset reads 0.</td>
+</tr>
+<tr class="even">
+<td><code>test_read_uses_captured_address</code></td>
+<td>The read data comes from <code>AddrQ</code>. The test changes <code>ObiAddr</code> in the response phase, as a crossbar may, and checks that the right register still comes back. It also checks that <code>ObiRdata</code> is 0 when there is no read.</td>
+</tr>
+<tr class="odd">
+<td><code>test_disabled_is_dark</code></td>
+<td>With <code>CONFIG = 0</code>, all anodes stay high, so no digit is lit.</td>
+</tr>
+<tr class="even">
+<td><code>test_display_scan</code></td>
+<td>With the display enabled, every digit is lit in turn and shows its own value. It also checks that never more than one anode is low.</td>
+</tr>
+<tr class="odd">
+<td><code>test_obi_protocol</code></td>
+<td>No request, no response. Back-to-back requests each get exactly one <code>ObiRvalid</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The two display tests follow how the display core works: one anode is low at a time, and it moves to the next digit every <code>TICK</code> = 40 000 clock cycles. So they watch <code>SegAnode</code> and <code>SegCathode</code> on every clock edge (<code>await RisingEdge(dut.clk)</code>) for several hundred thousand cycles, which makes them the slowest tests, a few seconds each. The scan test writes a different value to every digit, so that a swapped pair of digits cannot go unnoticed.</p>
+</section>
+<section id="running-the-tests" class="level3" data-number="8.3.5">
+<h3 data-number="8.3.5" class="anchored" data-anchor-id="running-the-tests"><span class="header-section-number">8.3.5</span> Running the tests</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/seg7</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The first run compiles the design with Verilator, which takes a few seconds. At the end cocotb prints a summary. With a correct wrapper it looks like this:</p>
+<pre><code>** test_seg7.test_readback                     PASS **
+** test_seg7.test_read_uses_captured_address   PASS **
+** test_seg7.test_disabled_is_dark             PASS **
+** test_seg7.test_display_scan                 PASS **
+** test_seg7.test_obi_protocol                 PASS **
+** TESTS=5 PASS=5 FAIL=0 SKIP=0                     **</code></pre>
+<p>All five must pass before you go on to Step 3. Two options help while you look for a bug:</p>
+<ul>
+<li><code>make TESTCASE=test_display_scan</code> runs a single test.</li>
+<li><code>make WAVES=1</code> also writes the waveforms to <code>dump.vcd</code>, which you can open in GTKWave or Surfer. Delete <code>sim_build/</code> first when you switch <code>WAVES</code> on or off, because the design has to be compiled again.</li>
+</ul>
+</section>
+<section id="when-a-test-fails" class="level3" data-number="8.3.6">
+<h3 data-number="8.3.6" class="anchored" data-anchor-id="when-a-test-fails"><span class="header-section-number">8.3.6</span> When a test fails</h3>
+<p>The message usually points straight at the bug:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Message</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>no response for write 0x...</code></td>
+<td><code>ObiRvalid</code> is not raised for writes. Every accepted request needs a response.</td>
+</tr>
+<tr class="even">
+<td><code>read DIGIT2 returned 0x6 (the live address was DIGIT5)</code></td>
+<td>The read mux uses <code>ObiAddr</code> instead of <code>AddrQ</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>ObiRdata not 0 without a read response</code></td>
+<td>The read mux is not gated with <code>ObiRvalid &amp; ~WeQ</code>.</td>
+</tr>
+<tr class="even">
+<td><code>DIGIT3 read 0x0</code></td>
+<td>The write enable or the register for that digit is missing.</td>
+</tr>
+<tr class="odd">
+<td><code>digit 0 shows segments ..., expected ...</code></td>
+<td>The digit registers are connected to the wrong <code>digit1</code> … <code>digit8</code> inputs of the display core.</td>
+</tr>
+<tr class="even">
+<td><code>Cannot find module ...</code></td>
+<td>A file is missing from <code>VERILOG_SOURCES</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Note that <code>test_readback</code> passes even when the read mux uses <code>ObiAddr</code>, because <code>obi_read</code> keeps the address on the bus for the whole transfer. A bug is only found by a test that creates the situation where it matters. That is why <code>test_read_uses_captured_address</code> exists.</p>
+</section>
+</section>
+<section id="step-3-connect-it-to-the-soc" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="step-3-connect-it-to-the-soc"><span class="header-section-number">8.4</span> Step 3: Connect it to the SoC</h2>
 <p>Adding a slave touches several files. The crossbar itself does not change, because it follows <code>NUM_SLAVES</code> automatically. The general procedure is in <code>docs/ADDING_A_SLAVE.md</code> in the repository. Read it first, then make the following changes.</p>
-<section id="address-map" class="level3" data-number="8.3.1">
-<h3 data-number="8.3.1" class="anchored" data-anchor-id="address-map"><span class="header-section-number">8.3.1</span> Address map</h3>
+<section id="address-map" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="address-map"><span class="header-section-number">8.4.1</span> Address map</h3>
 <p>In <code>config/hipv_soc_pkg.sv</code>, add a slave index and a region, and increase the slave count:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">int</span> <span class="kw">unsigned</span> NUM_SLAVES  = <span class="dv">6</span>;          <span class="co">// was 5</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  ...</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">int</span> <span class="kw">unsigned</span> SLAVE_SEG7  = <span class="dv">5</span>;</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">logic</span> [<span class="dv">31</span>:<span class="dv">0</span>] SEG7_BASE  = <span class="bn">32'h2000_3000</span>;</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">logic</span> [<span class="dv">31</span>:<span class="dv">0</span>] SEG7_SIZE  = <span class="bn">32'h0000_1000</span>;  <span class="co">// 4 KiB</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">int</span> <span class="kw">unsigned</span> NUM_SLAVES  = <span class="dv">6</span>;          <span class="co">// was 5</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  ...</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">int</span> <span class="kw">unsigned</span> SLAVE_SEG7  = <span class="dv">5</span>;</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  ...</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">logic</span> [<span class="dv">31</span>:<span class="dv">0</span>] SEG7_BASE  = <span class="bn">32'h2000_3000</span>;</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">localparam</span> <span class="kw">logic</span> [<span class="dv">31</span>:<span class="dv">0</span>] SEG7_SIZE  = <span class="bn">32'h0000_1000</span>;  <span class="co">// 4 KiB</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>A region must be a power-of-two size and aligned to its size, because the decoder matches an address by comparing only the bits above the region size.</p>
 </section>
-<section id="decoder" class="level3" data-number="8.3.2">
-<h3 data-number="8.3.2" class="anchored" data-anchor-id="decoder"><span class="header-section-number">8.3.2</span> Decoder</h3>
-<p>In <code>rtl/interconnect/obi_decoder.sv</code>, add one line next to the others:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>    SlaveSel[SLAVE_SEG7]  = in_region(Addr, SEG7_BASE, SEG7_SIZE);</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>If you forget this line, the package and the crossbar know about slave 5, but no address ever selects it. Every access to <code>0x2000_3000</code> is then answered as an unmapped address.</p>
+<section id="decoder" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="decoder"><span class="header-section-number">8.4.2</span> Decoder</h3>
+<p>In <code>rtl/interconnect/obi_decoder.sv</code>, add one line next to the other peripherals:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>    SlaveSel[SLAVE_SEG7]  = (Addr[<span class="dv">31</span>:PERIPH_LSB] == SEG7_BASE[<span class="dv">31</span>:PERIPH_LSB]);</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>PERIPH_LSB</code> is 12, so the line compares <code>Addr[31:12]</code>, which is right for a 4 KiB region. At the end of the file, add <code>SEG7_SIZE</code> to the elaboration-time check that every peripheral region matches <code>PERIPH_LSB</code>:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>  <span class="kw">if</span> (UART_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB || TIMER_SIZE != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB ||</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>      GPIO_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB || SEG7_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB) <span class="kw">begin :</span><span class="dt"> </span><span class="kw">gen_check_periph</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If you forget the <code>SlaveSel</code> line, the package and the crossbar know about slave 5, but no address ever selects it. Every access to <code>0x2000_3000</code> is then answered as an unmapped address.</p>
 </section>
-<section id="soc-top-level" class="level3" data-number="8.3.3">
-<h3 data-number="8.3.3" class="anchored" data-anchor-id="soc-top-level"><span class="header-section-number">8.3.3</span> SoC top level</h3>
+<section id="soc-top-level" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="soc-top-level"><span class="header-section-number">8.4.3</span> SoC top level</h3>
 <p>In <code>rtl/top/hipv_soc.sv</code>, add two output ports for the display pins:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>   <span class="co">// seven-segment display pins (active low)</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>   <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">7</span>:<span class="dv">0</span>]             SegAnode,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>   <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">6</span>:<span class="dv">0</span>]             SegCathode);</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Replace the closing <code>);</code> of the existing port list so that the new ports come last, and add a comma after <code>TimerOverflow</code>. Then instantiate the peripheral next to the other three, connected to slave 5 of the crossbar:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>  seg7 seg7<span class="dt">(.clk</span>(clk),<span class="dt"> .reset</span>(reset),</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>            .ObiReq(SReq[SLAVE_SEG7]),<span class="dt"> .ObiGnt</span>(SGnt[SLAVE_SEG7]),</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>            .ObiAddr(SAddr[SLAVE_SEG7*<span class="dv">32</span> +: <span class="dv">32</span>]),<span class="dt"> .ObiWe</span>(SWe[SLAVE_SEG7]),</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>            .ObiBe(SBe[SLAVE_SEG7*<span class="dv">4</span> +: <span class="dv">4</span>]),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            .ObiWdata(SWdata[SLAVE_SEG7*<span class="dv">32</span> +: <span class="dv">32</span>]),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            .ObiRvalid(SRvalid[SLAVE_SEG7]),</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            .ObiRdata(SRdata[SLAVE_SEG7*<span class="dv">32</span> +: <span class="dv">32</span>]),</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            .SegAnode(SegAnode),<span class="dt"> .SegCathode</span>(SegCathode));</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>   <span class="co">// seven-segment display pins (active low)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>   <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">7</span>:<span class="dv">0</span>]             SegAnode,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>   <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">6</span>:<span class="dv">0</span>]             SegCathode);</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Replace the closing <code>);</code> of the existing port list so that the new ports come last, and add a comma after <code>TimerOverflow</code>. Then instantiate the peripheral after the other three, connected to slave 5 of the crossbar:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>  seg7 seg7<span class="dt">(.clk</span>(clk),<span class="dt"> .reset</span>(reset),</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>            .ObiReq(SReq[SLAVE_SEG7]),<span class="dt"> .ObiGnt</span>(SGnt[SLAVE_SEG7]),</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>            .ObiAddr(SAddr[SLAVE_SEG7*<span class="dv">32</span> +: <span class="dv">32</span>]),<span class="dt"> .ObiWe</span>(SWe[SLAVE_SEG7]),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>            .ObiBe(SBe[SLAVE_SEG7*<span class="dv">4</span> +: <span class="dv">4</span>]),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>            .ObiWdata(SWdata[SLAVE_SEG7*<span class="dv">32</span> +: <span class="dv">32</span>]),</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>            .ObiRvalid(SRvalid[SLAVE_SEG7]),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            .ObiRdata(SRdata[SLAVE_SEG7*<span class="dv">32</span> +: <span class="dv">32</span>]),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>            .SegAnode(SegAnode),<span class="dt"> .SegCathode</span>(SegCathode));</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Also update the module’s header comment, which lists the slaves.</p>
 </section>
-<section id="board-wrapper-and-pins" class="level3" data-number="8.3.4">
-<h3 data-number="8.3.4" class="anchored" data-anchor-id="board-wrapper-and-pins"><span class="header-section-number">8.3.4</span> Board wrapper and pins</h3>
+<section id="board-wrapper-and-pins" class="level3" data-number="8.4.4">
+<h3 data-number="8.4.4" class="anchored" data-anchor-id="board-wrapper-and-pins"><span class="header-section-number">8.4.4</span> Board wrapper and pins</h3>
 <p>In <code>fpga/anvil/top.sv</code>, add the two ports and pass them to the SoC:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>            <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">7</span>:<span class="dv">0</span>] an,           <span class="co">// display digit select, active low</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>            <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">6</span>:<span class="dv">0</span>] seg);         <span class="co">// display segments, active low</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  ...</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  hipv_soc #(...) soc(...,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        .TimerOverflow(led_timer),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        .SegAnode(an),<span class="dt"> .SegCathode</span>(seg));</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>In <code>fpga/anvil/Nexys-A7-100T-Master.xdc</code>, add the pin constraints. The segments are named CA to CG on the board and map to <code>seg[0]</code> to <code>seg[6]</code>, the anodes AN0 to AN7 map to <code>an[0]</code> to <code>an[7]</code>:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>            <span class="kw">output</span> <span class="kw">logic</span>       led_timer,    <span class="co">// timer compare match</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>            <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">7</span>:<span class="dv">0</span>] an,           <span class="co">// display digit select, active low</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>            <span class="kw">output</span> <span class="kw">logic</span> [<span class="dv">6</span>:<span class="dv">0</span>] seg);         <span class="co">// display segments, active low</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  ...</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  hipv_soc #(...) soc(...,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        .TimerOverflow(led_timer),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        .SegAnode(an),<span class="dt"> .SegCathode</span>(seg));</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>In <code>fpga/anvil/Nexys-A7-100T-Master.xdc</code>, add the pin constraints. The segments are named CA to CG on the board and map to <code>seg[0]</code> to <code>seg[6]</code>. The anodes AN0 to AN7 map to <code>an[0]</code> to <code>an[7]</code>:</p>
 <pre><code>## Seven-segment display (active low)
 set_property PACKAGE_PIN T10 [get_ports {seg[0]}]   ;# CA
 set_property PACKAGE_PIN R10 [get_ports {seg[1]}]   ;# CB
@@ -502,83 +822,258 @@ set_property PACKAGE_PIN P14 [get_ports {an[4]}]
 set_property PACKAGE_PIN T14 [get_ports {an[5]}]
 set_property PACKAGE_PIN K2  [get_ports {an[6]}]
 set_property PACKAGE_PIN U13 [get_ports {an[7]}]</code></pre>
-<p>Add <code>set_property IOSTANDARD LVCMOS33</code> for each of these ports as well, the same way the existing pins in the file do it. If you also have the Nexys A7-50T, the same pins apply, and you can add them to its <code>.xdc</code> in the same way.</p>
+<p>Add <code>set_property IOSTANDARD LVCMOS33</code> for each of these ports as well, the same way the existing pins in the file do it. If you have the Nexys A7-50T, add the same lines to <code>fpga/anvil/Nexys-A7-50T-Master.xdc</code>. The pins are the same on both boards.</p>
 </section>
-<section id="build-flow" class="level3" data-number="8.3.5">
-<h3 data-number="8.3.5" class="anchored" data-anchor-id="build-flow"><span class="header-section-number">8.3.5</span> Build flow</h3>
-<p>The build script does not search for source files. It has a fixed list of them. In <code>scripts/anvil_flow.py</code>, add both new files to the <code>RTL</code> list, in the peripherals group before <code>rtl/top/hipv_soc.sv</code>:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">"rtl/periph/sevseg_display.sv"</span>,</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"rtl/periph/seg7.sv"</span>,</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>If you forget this, the build fails with an unknown module error for <code>seg7</code>. The script also requires every file name to be unique across the project.</p>
+<section id="source-lists" class="level3" data-number="8.4.5">
+<h3 data-number="8.4.5" class="anchored" data-anchor-id="source-lists"><span class="header-section-number">8.4.5</span> Source lists</h3>
+<p>Neither the build script nor the testbenches search for source files. Each has a fixed list, and the two new files must be added to all three:</p>
+<ul>
+<li><p>In <code>scripts/anvil_flow.py</code>, add them to the <code>RTL</code> list, after <code>rtl/periph/gpio.sv</code>:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">"rtl/periph/sevseg_display.sv"</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"rtl/periph/seg7.sv"</span>,</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<li><p>In <code>tb/soc/Makefile</code> and <code>tb/fpga/Makefile</code>, add them to <code>VERILOG_SOURCES</code>, after the <code>gpio.sv</code> line:</p>
+<pre class="make"><code>                  $(TOPLEVEL_DIR)/rtl/periph/sevseg_display.sv \
+                  $(TOPLEVEL_DIR)/rtl/periph/seg7.sv \</code></pre></li>
+</ul>
+<p><code>tb/soc</code> is the testbench that <code>make run</code> uses to simulate your program, so if you miss it, the simulation in Step 5 fails with an unknown module error for <code>seg7</code>. The same happens in the FPGA build if you miss <code>anvil_flow.py</code>. The build script also requires every file name to be unique across the project.</p>
 </section>
-<section id="testbench-map" class="level3" data-number="8.3.6">
-<h3 data-number="8.3.6" class="anchored" data-anchor-id="testbench-map"><span class="header-section-number">8.3.6</span> Testbench map</h3>
+<section id="testbench-map" class="level3" data-number="8.4.6">
+<h3 data-number="8.4.6" class="anchored" data-anchor-id="testbench-map"><span class="header-section-number">8.4.6</span> Testbench map</h3>
 <p><code>tb/common/socmap.py</code> mirrors the address map for the testbenches. Add the new slave there:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>SLAVE <span class="op">=</span> { ..., <span class="st">"GPIO"</span>: <span class="dv">4</span>, <span class="st">"SEG7"</span>: <span class="dv">5</span> }</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>REGIONS <span class="op">=</span> { ...,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SEG7"</span>: (<span class="bn">0x2000_3000</span>, <span class="bn">0x0000_1000</span>),</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The unmapped-address test has a list of addresses that are supposed to be holes, and <code>0x2000_3000</code> is on it (“just past GPIO”). That address is now mapped, so move that hole to <code>0x2000_4000</code>. After this change, rerun the interconnect testbenches as described in <code>docs/ADDING_A_SLAVE.md</code>.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>SLAVE <span class="op">=</span> { ..., <span class="st">"GPIO"</span>: <span class="dv">4</span>, <span class="st">"SEG7"</span>: <span class="dv">5</span> }</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>REGIONS <span class="op">=</span> { ...,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SEG7"</span>: (<span class="bn">0x2000_3000</span>, <span class="bn">0x0000_1000</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The unmapped-address test in <code>tb/unit/obi_decoder/test_obi_decoder.py</code> has a list of addresses that are supposed to be holes, and <code>0x2000_3000</code> is on it (“just past GPIO”). That address is now mapped, so move that hole to <code>0x2000_4000</code>. Then rerun the interconnect and SoC testbenches, and your <code>seg7</code> test from Step 2:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/obi_decoder <span class="kw">&amp;&amp;</span> <span class="fu">make</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../obi_xbar <span class="kw">&amp;&amp;</span> <span class="fu">make</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../../soc <span class="kw">&amp;&amp;</span> <span class="fu">make</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../unit/seg7 <span class="kw">&amp;&amp;</span> <span class="fu">make</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>All of them must pass. They iterate over <code>socmap.py</code>, so the new slave is tested without changes to the tests themselves.</p>
 </section>
 </section>
-<section id="step-3-the-software" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="step-3-the-software"><span class="header-section-number">8.4</span> Step 3: The software</h2>
-<section id="check-that-the-address-is-reachable" class="level3" data-number="8.4.1">
-<h3 data-number="8.4.1" class="anchored" data-anchor-id="check-that-the-address-is-reachable"><span class="header-section-number">8.4.1</span> Check that the address is reachable</h3>
-<p>Before you build the full program, check the hardware side. The C starter <a href="../code/08_lab/main.c">main.c</a> needs a few register macros. The display registers are not in the BSP yet, so the starter defines them itself:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define SEG7_BASE     </span><span class="bn">0x20003000</span><span class="bu">u</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define SEG7_CONFIG   </span>REG32<span class="op">(</span><span class="pp">SEG7_BASE </span><span class="op">+</span><span class="pp"> </span><span class="bn">0x00</span><span class="op">)</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define SEG7_DIGIT</span><span class="op">(</span><span class="pp">i</span><span class="op">)</span><span class="pp"> </span>REG32<span class="op">(</span><span class="pp">SEG7_BASE </span><span class="op">+</span><span class="pp"> </span><span class="bn">0x04</span><span class="pp"> </span><span class="op">+</span><span class="pp"> </span><span class="dv">4</span><span class="bu">u</span><span class="pp"> </span><span class="op">*</span><span class="pp"> </span><span class="op">(</span><span class="pp">i</span><span class="op">))</span><span class="pp">   </span><span class="co">/* i = 0 ... 7 */</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><code>REG32</code> is the same macro that <code>hipv.h</code> uses for all registers. As an optional cleanup, move these lines into <code>sw/bsp/hipv.h</code>, next to the GPIO registers, so that other programs can use them.</p>
+<section id="step-4-the-software" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="step-4-the-software"><span class="header-section-number">8.5</span> Step 4: The software</h2>
+<p>The hardware now has eight digit registers at fixed addresses. The software’s job is to put the right value into each of them at the right time. This step builds the program in layers: first the registers as C names, then a small <strong>driver</strong> that hides the register map, and finally the <strong>application</strong> that only calls the driver.</p>
+<p>Create <code>sw/examples/lab08/</code> and copy <a href="../code/08_lab/main.c">main.c</a> and <a href="../code/08_lab/Makefile">Makefile</a> into it, as you did in the previous exercise. The starter is split in exactly these two parts: the driver at the top, and <code>main()</code> at the bottom.</p>
+<section id="from-a-c-statement-to-a-register-write" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="from-a-c-statement-to-a-register-write"><span class="header-section-number">8.5.1</span> From a C statement to a register write</h3>
+<p>The display registers are not in the BSP yet, so the starter defines them itself:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define SEG7_BASE        </span><span class="bn">0x20003000</span><span class="bu">u</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define SEG7_CONFIG      </span>REG32<span class="op">(</span><span class="pp">SEG7_BASE </span><span class="op">+</span><span class="pp"> </span><span class="bn">0x00</span><span class="op">)</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define SEG7_DIGIT</span><span class="op">(</span><span class="pp">i</span><span class="op">)</span><span class="pp">    </span>REG32<span class="op">(</span><span class="pp">SEG7_BASE </span><span class="op">+</span><span class="pp"> </span><span class="bn">0x04</span><span class="pp"> </span><span class="op">+</span><span class="pp"> </span><span class="dv">4</span><span class="bu">u</span><span class="pp"> </span><span class="op">*</span><span class="pp"> </span><span class="op">(</span><span class="pp">i</span><span class="op">))</span><span class="pp">   </span><span class="co">/* i = 0 ... 7 */</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>REG32(addr)</code> is defined in <code>sw/bsp/hipv.h</code> as <code>*(volatile uint32_t *)(addr)</code>: the address, used as a pointer to a 32-bit word. <code>SEG7_DIGIT(i)</code> computes the address of digit <code>i</code> from the register map, <code>0x2000_3004</code> for <code>i = 0</code> up to <code>0x2000_3020</code> for <code>i = 7</code>. So</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>SEG7_CONFIG <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>is a single store instruction to <code>0x2000_3000</code>. After you build the program, find it in <code>build/lab08.lst</code>. It looks like this:</p>
+<pre><code>lui   a5,0x20003      # a5 = 0x2000_3000, the display base
+li    a4,1
+sw    a4,0(a5)        # store 1 into CONFIG</code></pre>
+<p>That store leaves the core on its data port, the decoder recognises the address as slave 5, the crossbar forwards it to your <code>seg7</code>, and in the address phase your write enable for <code>CONFIG</code> is high. One clock cycle later <code>ObiRvalid</code> returns, and the core continues.</p>
+<p>The word <code>volatile</code> matters. It tells the compiler that every access to this address has an effect it cannot see, so it must perform every read and write exactly as written, in order. For ordinary memory the compiler is allowed to take shortcuts: two writes to the same address in a row become one, because only the second value can ever be seen, and a read right after a write is replaced by the value just written, because memory cannot change on its own. A peripheral is not ordinary memory. Its registers can change by themselves (the timer counter), and a write can be an action rather than a value (<code>timer_start()</code> writes <code>CLEAR</code> and then <code>ENABLE</code> to the same register). <code>volatile</code> switches the shortcuts off.</p>
 </section>
-<section id="the-program" class="level3" data-number="8.4.2">
-<h3 data-number="8.4.2" class="anchored" data-anchor-id="the-program"><span class="header-section-number">8.4.2</span> The program</h3>
-<p>Create <code>sw/examples/lab08/</code> and copy <a href="../code/08_lab/main.c">main.c</a> and <a href="../code/08_lab/Makefile">Makefile</a> into it, as you did in the previous exercise. Then complete the three <code>TODO</code> items:</p>
-<ol type="1">
-<li><strong>Enable the display</strong> by writing 1 to <code>SEG7_CONFIG</code>.</li>
-<li><strong>Show a number in decimal.</strong> <code>seg7_show_dec(value)</code> must write the eight decimal digits of <code>value</code> to <code>SEG7_DIGIT(0)</code> to <code>SEG7_DIGIT(7)</code>. Take the lowest digit with <code>value % 10</code>, then divide <code>value</code> by 10, and repeat. The leading digits are <code>0</code>. The registers hold hex values, and the digits 0 to 9 are the same in decimal and hex.</li>
-<li><strong>Count the seconds.</strong> First, wait one second with <code>delay_cycles(CPU_HZ)</code> and add 1 to <code>seconds</code>. Then replace it with a version that does not accumulate error: read the timer and compute <code>timer_get() / CPU_HZ</code>, and update the display only when the value changes.</li>
-</ol>
-<p>The processor has no divide instruction. <code>%</code> and <code>/</code> by 10, and the 64-bit division in the second version, are done by library functions from <code>libgcc</code> that the build links in. You can see them as calls in the disassembly (<code>build/lab08.lst</code>).</p>
+<section id="the-driver" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="the-driver"><span class="header-section-number">8.5.2</span> The driver</h3>
+<p>The application should not need to know that <code>DIGIT3</code> is at offset <code>0x10</code>. The starter wraps the registers in three functions:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>seg7_enable(on)</code></td>
+<td>Turns the display on or off (<code>CONFIG</code>)</td>
+</tr>
+<tr class="even">
+<td><code>seg7_show_hex(value)</code></td>
+<td>Shows <code>value</code> as eight hex digits. <strong>Given.</strong></td>
+</tr>
+<tr class="odd">
+<td><code>seg7_show_dec(value)</code></td>
+<td>Shows <code>value</code> as eight decimal digits</td>
+</tr>
+</tbody>
+</table>
+<p>This is the same structure the BSP uses for the UART and the timer. If the register map changes later, only the driver changes, not the programs that use it.</p>
+<p><code>seg7_show_hex</code> is given as an example of how to walk over the digit registers:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> seg7_show_hex<span class="op">(</span><span class="dt">uint32_t</span> value<span class="op">)</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> SEG7_NUM_DIGITS<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>        SEG7_DIGIT<span class="op">(</span>i<span class="op">)</span> <span class="op">=</span> value <span class="op">&amp;</span> <span class="bn">0xF</span><span class="bu">u</span><span class="op">;</span>   <span class="co">/* lowest nibble -&gt; rightmost digit */</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        value <span class="op">&gt;&gt;=</span> <span class="dv">4</span><span class="op">;</span>                    <span class="co">/* next nibble down */</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Each pass takes the lowest 4 bits and writes them to the next digit, from the right. Look at the loop in the listing: the compiler keeps the address of the digit register in a register and adds 4 to it in every pass, so each digit costs one <code>sw</code>.</p>
+<p>Complete <strong>TODO 1</strong>: <code>seg7_enable</code> writes 1 to <code>SEG7_CONFIG</code> when <code>on</code> is not zero, and 0 otherwise.</p>
+</section>
+<section id="bring-up-check-the-hardware-with-a-known-pattern" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="bring-up-check-the-hardware-with-a-known-pattern"><span class="header-section-number">8.5.3</span> Bring-up: check the hardware with a known pattern</h3>
+<p>Before it counts anything, <code>main()</code> shows the pattern <code>0x12345678</code> for one second and prints a line on the UART. This is a <strong>bring-up</strong> test: a value where every digit is different, so you can see at a glance whether the hardware is right.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You see</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>12345678</code></td>
+<td>The wrapper, the pins and the digit order are correct.</td>
+</tr>
+<tr class="even">
+<td><code>87654321</code></td>
+<td>The digits are reversed. Check how you connected <code>Digit0</code> … <code>Digit7</code> to <code>digit1</code> … <code>digit8</code>.</td>
+</tr>
+<tr class="odd">
+<td>Nothing</td>
+<td><code>CONFIG</code> is not written (TODO 1), or the slave is not reachable. Check the decoder line.</td>
+</tr>
+<tr class="even">
+<td>Wrong or partial segments</td>
+<td>Check the segment pins in the <code>.xdc</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Run this test first, before you write the rest, and keep it at the start of the program. It costs one second at power-up and saves a lot of guessing.</p>
+</section>
+<section id="decimal-digits" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="decimal-digits"><span class="header-section-number">8.5.4</span> Decimal digits</h3>
+<p>Complete <strong>TODO 2</strong>, <code>seg7_show_dec</code>. It works like <code>seg7_show_hex</code>, but the base is 10 instead of 16. The lowest decimal digit of <code>value</code> is <code>value % 10</code>, and <code>value / 10</code> removes it. For <code>value = 1234</code>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>i</code></th>
+<th><code>value</code></th>
+<th><code>value % 10</code> written to <code>DIGIT(i)</code></th>
+<th><code>value / 10</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1234</td>
+<td>4</td>
+<td>123</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>123</td>
+<td>3</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>12</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>4 … 7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The display shows <code>00001234</code>. The loop always runs over all eight digits, so the leading digits are cleared, and a smaller number never leaves old digits behind. The digit registers hold hex values, but the digits 0 to 9 are the same in decimal and hex. <code>print_udec</code> in <code>sw/bsp/bsp.c</code> uses the same method to print a number over the UART.</p>
+<p>There is a catch. The core implements RV32I, which has <strong>no multiply or divide instruction</strong>. The compiler turns <code>%</code> and <code>/</code> into calls to library functions from <code>libgcc</code>, <code>__umodsi3</code> and <code>__udivsi3</code>, which compute the result one bit at a time in a loop. Open <code>build/lab08.lst</code>, find the loop of <code>seg7_show_dec</code>, and count the calls: there are two per digit, sixteen for the whole display. Compare it with the loop of <code>seg7_show_hex</code>, where a digit costs a mask, a shift and a store. For a power of two, <code>% 16</code> and <code>/ 16</code> are just <code>&amp; 0xF</code> and <code>&gt;&gt; 4</code>, so the compiler needs no library call. Question 7 measures the difference.</p>
+</section>
+<section id="keeping-time" class="level3" data-number="8.5.5">
+<h3 data-number="8.5.5" class="anchored" data-anchor-id="keeping-time"><span class="header-section-number">8.5.5</span> Keeping time</h3>
+<p>Complete <strong>TODO 3</strong>, the main loop, in two versions.</p>
+<p><strong>Version 1: wait.</strong> After showing and printing the value, call <code>delay_cycles(SECOND)</code> and increment <code>seconds</code>. <code>SECOND</code> is defined at the top of the application part as <code>CPU_HZ</code>, the number of clock cycles in one second.</p>
+<p>This works, but the clock runs slow. One pass through the loop takes one second <strong>plus</strong> the time to update the display and to print the line. <code>uart_putc</code> waits until the transmitter is free before it writes the next character. At 19200 baud a character takes about 0.5 ms, so the line <code>seconds = 12</code> costs about 6 ms. The display falls behind by that much every second.</p>
+<p><strong>Version 2: read the time.</strong> The timer counts clock cycles since <code>timer_start()</code>, independently of what the program does. Compute the seconds from it instead of counting them:</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="dt">uint32_t</span> shown <span class="op">=</span> <span class="bn">0xFFFFFFFF</span><span class="bu">u</span><span class="op">;</span>            <span class="co">/* no value shown yet */</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> seconds <span class="op">=</span> <span class="op">(</span><span class="dt">uint32_t</span><span class="op">)(</span>timer_get<span class="op">()</span> <span class="op">/</span> SECOND<span class="op">);</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>seconds <span class="op">==</span> shown<span class="op">)</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span><span class="op">;</span>                        <span class="co">/* nothing new, check again */</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    shown <span class="op">=</span> seconds<span class="op">;</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* show and print seconds */</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The loop now <strong>polls</strong> the timer as fast as it can, and updates the display and the UART only when the value changes. The time spent printing no longer adds up, because the next value is always computed from the timer, not from the previous value. <code>timer_get()</code> returns the 64-bit counter. It reads the high word twice, so that a carry from the low word between the two reads cannot give a wrong value. The division of a 64-bit number is again a <code>libgcc</code> call, <code>__udivdi3</code>.</p>
+<p>The timer has been running since <code>timer_start()</code>, before the bring-up pause, so the first value shown would be 1, not 0. Call <code>timer_start()</code> again after the bring-up. It clears the counter and restarts it.</p>
+</section>
+<section id="reading-back" class="level3" data-number="8.5.6">
+<h3 data-number="8.5.6" class="anchored" data-anchor-id="reading-back"><span class="header-section-number">8.5.6</span> Reading back</h3>
+<p>Every display register can be read back. Use that to check the read path of your wrapper from software: print a value read from a digit register, for example <code>print_udec(SEG7_DIGIT(0))</code>, next to the seconds. If the printed digit follows the lowest digit of the seconds, both the write and the read path work behind the crossbar.</p>
+<p>Such a check is only trustworthy because of <code>volatile</code>. If a read follows a write to the same register directly, a compiler without <code>volatile</code> prints the value it has just written and never reads the register. The check would then pass even if your read logic always returned 0. Question 5 shows this in the listing.</p>
+<p>As an optional cleanup, move the register macros into <code>sw/bsp/hipv.h</code>, next to the GPIO registers, and the driver functions into the BSP, so that other programs can use the display.</p>
 </section>
 </section>
-<section id="step-4-build-and-test" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="step-4-build-and-test"><span class="header-section-number">8.5</span> Step 4: Build and test</h2>
-<p>Build the software first, and check it in simulation:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sw/examples/lab08</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> run</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The simulation does not show the display pins, but the UART output shows the program running. For a quick run, temporarily make the delay small, as in the previous exercise.</p>
+<section id="step-5-build-and-test" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="step-5-build-and-test"><span class="header-section-number">8.6</span> Step 5: Build and test</h2>
+<p>Build the software first, and check it in simulation. <code>make run</code> uses cocotb, so activate your Python environment first (see the box in Step 2):</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sw/examples/lab08</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> run</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The simulation does not show the display pins, but the UART output shows the program running. A full second is too long to simulate, so for a quick run temporarily set <code>SECOND</code> to a small number such as <code>300000</code>. Each “second” is then 6 ms of simulated time. The output should start with the bring-up line, followed by the seconds:</p>
+<pre><code>seg7 test pattern 12345678
+seconds = 0
+seconds = 1
+seconds = 2</code></pre>
+<p>If the program prints a longer line, printing it can take longer than such a short “second”. The timer version then skips values, for example <code>1</code> followed by <code>4</code>. That is the correct behavior, because it always shows the current time. Keep the line short, or use a larger <code>SECOND</code> and a longer run (<code>make run RUN_CYCLES=8000000</code>).</p>
+<p>Put <code>SECOND</code> back to <code>CPU_HZ</code> before you build for the board.</p>
 <p>Then build the firmware into the bitstream and program the board from the repository root:</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> APP=lab08 all</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> APP=lab08 all</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>On macOS and WSL, use the two-step flow from the previous exercise (<code>make docker-fpga APP=lab08</code>, then <code>make program-host</code>). Remember that this time the <strong>hardware changed as well</strong>, so the complete bitstream has to be rebuilt, not only the firmware.</p>
-<p>The result: the eight digits of the display show <code>00000000</code>, then <code>00000001</code>, and so on, one step per second. The same number is printed in the serial terminal.</p>
+<p>The result: the display shows <code>12345678</code> for one second, then <code>00000000</code>, <code>00000001</code>, and so on, one step per second. The same number is printed in the serial terminal.</p>
 </section>
-<section id="questions" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="questions"><span class="header-section-number">8.6</span> Questions</h2>
+<section id="questions" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="questions"><span class="header-section-number">8.7</span> Questions</h2>
 <ol type="1">
-<li>What would the processor do if the C program wrote to <code>0x2000_3000</code> <strong>before</strong> you added the slave to the decoder? Use <code>docs/INTERCONNECT.md</code> to find the answer. Why is this behavior better than a hang?</li>
-<li>The core needs one cycle for the address phase and one for the response. In your <code>seg7.sv</code>, why must the read mux use <code>AddrQ</code> and not <code>ObiAddr</code>?</li>
-<li>How often is each digit refreshed? The <code>GP_counter</code> in <code>SevSegDisplay</code> ticks every 40 000 clock cycles, and the SoC clock is 50 MHz. How long is one full pass over the eight digits, and what is the refresh rate? Would you see flicker?</li>
-<li>An earlier version of this exercise made the registers write-only and signalled an error when they were read. Why is it simpler here to make every register readable?</li>
+<li><p>What would the processor do if the C program wrote to <code>0x2000_3000</code> <strong>before</strong> you added the slave to the decoder? Use <code>docs/INTERCONNECT.md</code> to find the answer. Why is this behavior better than a hang?</p></li>
+<li><p>The core needs one cycle for the address phase and one for the response. In your <code>seg7.sv</code>, why must the read mux use <code>AddrQ</code> and not <code>ObiAddr</code>?</p></li>
+<li><p>How often is each digit refreshed? The <code>GP_counter</code> in <code>SevSegDisplay</code> ticks every 40 000 clock cycles, and the SoC clock is 50 MHz. How long is one full pass over the eight digits, and what is the refresh rate? Would you see flicker?</p></li>
+<li><p><code>test_readback</code> passes even if the read mux in <code>seg7.sv</code> uses the live <code>ObiAddr</code> instead of <code>AddrQ</code>. Why? What does <code>test_read_uses_captured_address</code> do differently, and why can that happen behind the crossbar?</p></li>
+<li><p>Add these lines after <code>seg7_enable(1)</code> in <code>main()</code> and build the program:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>seg7_enable<span class="op">(</span><span class="dv">0</span><span class="op">);</span>             <span class="co">/* blink the display off ... */</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>seg7_enable<span class="op">(</span><span class="dv">1</span><span class="op">);</span>             <span class="co">/* ... and on again          */</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>SEG7_DIGIT<span class="op">(</span><span class="dv">0</span><span class="op">)</span> <span class="op">=</span> <span class="dv">7</span><span class="op">;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>print_udec<span class="op">(</span>SEG7_DIGIT<span class="op">(</span><span class="dv">0</span><span class="op">));</span>  <span class="co">/* read back                 */</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Find these lines in <code>build/lab08.lst</code>. Then define the <code>SEG7_*</code> macros with a pointer that is not <code>volatile</code>, <code>(*(uint32_t *)(addr))</code> instead of <code>REG32(addr)</code>, build again, and compare. How many stores to <code>CONFIG</code> are left, and is there still a load from <code>DIGIT0</code>? What would the program print if the read logic of your wrapper always returned 0? Why does the loop in <code>seg7_show_hex</code> look the same in both versions?</p></li>
+<li><p>With version 1 of the main loop, how far behind is the display after one hour? Estimate it from the length of the printed line, then explain why version 2 does not fall behind.</p></li>
+<li><p>Measure how many clock cycles one call of <code>seg7_show_dec</code> takes: read <code>timer_get()</code> before and after the call and print the difference. Measure it for <code>1234</code> and for <code>99999999</code>, and measure <code>seg7_show_hex</code> in the same way. Why is the decimal version so much slower, and why does its time depend on the value?</p></li>
 </ol>
 </section>
-<section id="optional-extensions" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="optional-extensions"><span class="header-section-number">8.7</span> Optional extensions</h2>
+<section id="optional-extensions" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="optional-extensions"><span class="header-section-number">8.8</span> Optional extensions</h2>
 <ul>
 <li>Display the seconds as <code>HH.MM.SS</code> using only the digits you need, and leave the other digits at a value you choose.</li>
 <li>Add a <code>DOTS</code> register at offset <code>0x24</code> with one bit per decimal point (the display has a DP pin for each digit). This needs a change in the display core and one more pin in the <code>.xdc</code>.</li>
 <li>Make the display brightness adjustable with a duty-cycle register.</li>
-<li>Write a unit testbench for <code>seg7.sv</code> that checks that every register reads back what was written, and that every access, including writes, is followed by exactly one <code>ObiRvalid</code> pulse.</li>
+<li>Write <code>seg7_show_dec</code> without <code>%</code> and <code>/</code>: for each digit from the left, subtract the power of ten (<code>10000000</code>, <code>1000000</code>, …) as many times as it fits, and count. Measure it as in question 6 and compare.</li>
+<li>Add a random test to <code>test_seg7.py</code>: keep a Python list as a model of the nine registers, perform a few hundred writes and reads with random offsets and values (<code>random.randrange</code>), and compare every read with the model. Also write with <code>ObiBe = 0</code> and check that the wrapper still writes the whole register, as the header of <code>seg7.sv</code> promises.</li>
 </ul>
 </section>
-<section id="starter-files" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">8.8</span> Starter files</h2>
+<section id="starter-files" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">8.9</span> Starter files</h2>
 <ul>
 <li><a href="../code/08_lab/seg7.sv">seg7.sv</a></li>
 <li><a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a></li>
 <li><a href="../code/08_lab/main.c">main.c</a></li>
-<li><a href="../code/08_lab/Makefile">Makefile</a></li>
+<li><a href="../code/08_lab/Makefile">Makefile</a> (software, for <code>sw/examples/lab08/</code>)</li>
+<li><a href="../code/08_lab/tb_seg7/Makefile">tb_seg7/Makefile</a> (testbench, for <code>tb/unit/seg7/</code>)</li>
+<li><a href="../code/08_lab/tb_seg7/test_seg7.py">tb_seg7/test_seg7.py</a></li>
 </ul>
 
 
