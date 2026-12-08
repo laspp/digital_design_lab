@@ -6,7 +6,7 @@ This appendix lists the project assignments for the semester.
 Project assignments substitute oral exams. If you do not complete a project assignment, you will need to take an oral exam to pass the course.
 :::
 
-Every assignment has the same shape. You design a custom peripheral from scratch, attach it to the HIPV SoC crossbar as a new OBI slave, write a driver for it, and demonstrate it on the FPGA. The peripheral is yours to design. The SoC, the core, the crossbar and the build flow are given.
+Assignments 2–9 have the same shape: you design a custom peripheral from scratch, attach it to the HIPV SoC crossbar as a new OBI slave, write a driver for it, and demonstrate it on the FPGA. Assignment 10 may instead propose a peripheral, a processor-core extension, or an implementation-flow investigation. The SoC, the core, the crossbar and the build flow are otherwise given.
 
 Common requirements for all assignments:
 
@@ -132,3 +132,6 @@ Ideas that would be accepted:
 - A fixed-point vector/dot-product accelerator, with a benchmark against C.
 - An interrupt controller. This is a natural fit, but the core has no trap support yet, so it becomes a core assignment as well as a peripheral one. Discuss it with the instructor first.
 - Wireless interface through a Pmod, such as Bluetooth or LoRa. The demo can be a simple chat application between two boards.
+- A VGA graphics system with a sprite. Generate VGA timing, display a background, and draw at least one independently movable sprite whose image is stored in on-chip memory. Include a way for the CPU to control the sprite position and demonstrate movement on a monitor.
+- An improvement to the HIPV processor core. Choose a focused enhancement with the instructor (for example, a small branch predictor or a datapath optimization), compare it against the unmodified core, and verify functional correctness with simulation and a measurable performance or resource comparison.
+- ASIC synthesis of the HIPV core. Prepare the core for an ASIC synthesis flow, document the target library and constraints, run synthesis, and report area and timing results. The proposal should identify the available flow and technology library up front; physical design or fabrication is not required unless agreed with the instructor.

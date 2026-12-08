@@ -1,12 +1,13 @@
 # Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC
 
-In the previous exercise you used the peripherals that the HIPV SoC already has. In this exercise you add a new one. You will turn the seven-segment display core from the fifth exercise into a **bus peripheral** with registers, connect it to the SoC, and write a C program that shows the seconds since start-up on the display.
+In the previous exercise you used the peripherals that the HIPV SoC already has. In this exercise you add a new one. You take the seven-segment display core from the fifth exercise, put a **bus wrapper** with registers around it, connect it to the SoC as a new slave, and write a C program that shows the seconds since start-up on the display.
 
 The exercise has a hardware part and a software part, just like a real SoC project:
 
-1. Write the OBI slave that wraps the display core (`seg7.sv`).
-2. Register the new slave in the address map, the decoder, the SoC top level and the board wrapper.
-3. Write the C program that drives it.
+1. Write the OBI wrapper that turns the display core into a bus slave (`seg7.sv`).
+2. Test the wrapper on its own with a cocotb testbench (`test_seg7.py`).
+3. Register the new slave in the address map, the decoder, the SoC top level, the board wrapper and the build files.
+4. Write a small driver and a C program that uses it, and run it in simulation and on the board.
 
 You work in the HIPV repository from the previous exercise. Instructions for macOS and WSL are the same as there: build in the Docker container, and program the board from the host.
 
@@ -32,9 +33,20 @@ All registers can be written and read back. The upper bits of every register are
 
 The digit registers hold **hex values**, not segment patterns. The decoding from hex to segments stays inside the display core, as in the fifth exercise.
 
+### The wrapper
+
+The wrapper is the circuit that turns bus transfers into register writes and reads. On OBI, a transfer has two phases: in the **address phase** the slave accepts a request, and in the **response phase**, one cycle later, it answers. The address is only on the bus during the address phase, so the slave must remember what it was asked: whether it was a write, and which register. Three flip-flops hold that, and @fig-seg7-wrapper shows how the rest of the wrapper is built around them.
+
+![The `seg7` wrapper. In the address phase, `Accept` and the live address decide which register is written. The response registers remember the request, and one cycle later the read mux uses the captured `AddrQ` to answer.](../img/seg7_wrapper_block.png){#fig-seg7-wrapper width=100%}
+
 ### The display core
 
-The display core is the one you built in the fifth exercise: `SevSegDisplay`, with the time multiplexing (`GP_counter`, `anode_assert`), `value_to_digit` and `digit_to_segments` inside. It is provided in [sevseg_display.sv](../code/08_lab/sevseg_display.sv) so that you can concentrate on the bus side. Its ports are:
+The display core is provided in [sevseg_display.sv](../code/08_lab/sevseg_display.sv), so that you can concentrate on the bus side. It has the same structure as the `SevSegDisplay` you built in the fifth exercise (`anode_assert`, `value_to_digit` and `digit_to_segments`), with two differences:
+
+- It has an extra input, `enable_7seg`, that turns all digits off. The `CONFIG` register drives it.
+- The digit tick comes from a parametrized counter, `GP_counter`, instead of `timer_002s`. Its limit is 40 000 clock cycles, chosen for the 50 MHz SoC clock.
+
+Its ports are:
 
 | Port | Direction | Meaning |
 |------|-----------|---------|
@@ -44,7 +56,13 @@ The display core is the one you built in the fifth exercise: `SevSegDisplay`, wi
 | `anode_select[7:0]` | out | Active-low digit select, to the board |
 | `segs[6:0]` | out | Active-low segments `{G, F, E, D, C, B, A}`, to the board |
 
-## Step 1: Write the OBI slave
+::: {.callout-note}
+## Using your own display core
+
+You may use your own `SevSegDisplay` from the fifth exercise instead. Add the `enable_7seg` input, and check the tick period. Your `timer_002s` counts 200 000 cycles, which is 2 ms at the 100 MHz board clock. The SoC runs at 50 MHz, so the same count takes 4 ms, and a full pass over the eight digits takes 32 ms. That is about 31 Hz, and you would see the display flicker. Halve the limit.
+:::
+
+## Step 1: Write the OBI wrapper
 
 Copy [seg7.sv](../code/08_lab/seg7.sv) and [sevseg_display.sv](../code/08_lab/sevseg_display.sv) into `rtl/periph/` of the HIPV repository. Open `seg7.sv`.
 
@@ -60,7 +78,231 @@ You write the three parts marked `TODO`:
 2. **Read logic.** Reads are selected in the **response phase**, from the *captured* index `AddrQ`, not from the live `ObiAddr`. The live address is only valid during the address phase. `ObiRdata` must be 0 whenever there is no read response.
 3. **The display core.** Instantiate `SevSegDisplay` and connect the registers to it. Remember that `digit1` is the rightmost digit, so it takes `DIGIT0`.
 
-## Step 2: Connect it to the SoC
+Try each part yourself first. If you are stuck, open the hint for that part.
+
+::: {.callout-tip collapse="true"}
+## Hint for TODO 1: write logic
+
+Start by giving every register a name. The starter defines `CONFIG` and `DIGIT0`. Add `DIGIT1` to `DIGIT7` in the same way. The word index is the byte offset divided by 4, so `DIGIT1` is `5'd2` and `DIGIT7` is `5'd8`.
+
+Then declare one write enable per register, and one `flopenr` per register that loads `ObiWdata` when its enable is high:
+
+```systemverilog
+logic       WrConfig;
+logic [7:0] WrDigit;
+
+assign WrConfig   = Accept & ObiWe & (ObiAddr[6:2] == CONFIG);
+assign WrDigit[0] = Accept & ObiWe & (ObiAddr[6:2] == DIGIT0);
+// ... WrDigit[1] to WrDigit[7] in the same way
+
+flopenr #(1) configreg(.clk(clk), .reset(reset), .en(WrConfig),
+                       .D(ObiWdata[0]), .Q(Enable));
+flopenr #(4) digit0reg(.clk(clk), .reset(reset), .en(WrDigit[0]),
+                       .D(ObiWdata[3:0]), .Q(Digit0));
+// ... digit1reg to digit7reg in the same way
+```
+
+The write uses the **live** `ObiAddr`, because the write happens in the address phase, while the address is on the bus. `AddrQ` only holds the address one cycle later.
+:::
+
+::: {.callout-tip collapse="true"}
+## Hint for TODO 2: read logic
+
+A `case` on the captured index, inside a check that this cycle really is a read response:
+
+```systemverilog
+always_comb begin
+  ObiRdata = '0;
+  if (ObiRvalid & ~WeQ)
+    case (AddrQ)
+      CONFIG:  ObiRdata = 32'(Enable);
+      DIGIT0:  ObiRdata = 32'(Digit0);
+      // ... DIGIT1 to DIGIT7 in the same way
+      default: ObiRdata = '0;
+    endcase
+end
+```
+
+`32'(Digit0)` widens the 4-bit register to 32 bits with zeros in the upper bits, which is what the register map promises. The `default` branch makes unused offsets read as 0. `test_readback` checks both, and `test_read_uses_captured_address` checks that you used `AddrQ` and the `if`.
+:::
+
+::: {.callout-tip collapse="true"}
+## Hint for TODO 3: the display core
+
+Connect the registers to the inputs of `SevSegDisplay`, and its outputs to the pins of `seg7`. The only trap is the numbering: the display core counts the digits from 1, the registers from 0.
+
+```systemverilog
+SevSegDisplay display(.clock(clk), .reset(reset), .enable_7seg(Enable),
+                      .digit1(Digit0), .digit2(Digit1), /* ... */ .digit8(Digit7),
+                      .anode_select(SegAnode), .segs(SegCathode));
+```
+
+If two digits are swapped, `test_display_scan` in Step 2 tells you which position shows the wrong value.
+:::
+
+Check your file with Verilator before you go on. From the repository root:
+
+```bash
+verilator --lint-only -Wall -Wno-DECLFILENAME config/periph.vlt \
+    rtl/generic/flopenr.sv rtl/periph/sevseg_display.sv rtl/periph/seg7.sv \
+    --top-module seg7
+```
+
+It should finish without warnings. The testbenches use the same `-Wall` setting, so a warning here would stop them later.
+
+## Step 2: Test the wrapper with cocotb
+
+Before you connect `seg7` to the SoC, test it on its own. A **unit testbench** drives the OBI port directly, the way the crossbar will, and checks the answers. When something is wrong, it tells you which register or which rule failed, in seconds. In the full SoC, the same bug only shows up as a wrong number on the display, after a synthesis run.
+
+The HIPV testbenches are written in [cocotb](https://www.cocotb.org): the tests are Python functions, and Verilator simulates the SystemVerilog. You already used them in the previous exercises through `make run`.
+
+::: {.callout-important}
+## Activate your Python environment first
+
+The testbenches, and `make run` in Step 5, are written in cocotb, a Python library. If you installed the tools natively, cocotb lives in the Python environment where you ran `pip install -r requirements.txt`, and that environment must be **active in every new terminal** before you run `make`:
+
+```bash
+source ~/opt/verif/bin/activate          # if you made a venv, e.g. python3 -m venv .venv
+python3 -c "import cocotb; print(cocotb.__version__)"   # must print 2.x
+```
+
+If you forget, the run stops with `ModuleNotFoundError: No module named 'cocotb'` or `cocotb-config: command not found`. That is not a bug in your design: activate the environment and run `make` again.
+
+In the Docker container (`make docker-shell`) there is nothing to activate. The image puts its cocotb environment on the `PATH` already.
+
+On classroom machines, the Python environment is in `/opt/cocotb/venv/bin/activate`:
+
+```bash
+source /opt/cocotb/venv/bin/activate         # if you made a venv, e.g. python3 -m venv .venv
+python3 -c "import cocotb; print(cocotb.__version__)"   # must print 2.x
+```
+:::
+
+### Where the files go
+
+Every unit testbench in HIPV has its own directory under `tb/unit/`, named after the module it tests, with two files in it. Create the directory for `seg7` and copy the two starter files [Makefile](../code/08_lab/tb_seg7/Makefile) and [test_seg7.py](../code/08_lab/tb_seg7/test_seg7.py) into it:
+
+```bash
+mkdir tb/unit/seg7
+cp Makefile test_seg7.py tb/unit/seg7/
+```
+
+```
+HIPV-SoC/
+├── rtl/periph/
+│   ├── seg7.sv              <- your wrapper (Step 1)
+│   └── sevseg_display.sv
+└── tb/
+    ├── common/              <- shared helpers: obi_master.py, Makefile.include
+    └── unit/
+        ├── gpio/            <- an existing testbench, for comparison
+        └── seg7/            <- new
+            ├── Makefile
+            └── test_seg7.py
+```
+
+Be careful with the `Makefile`: this one belongs in `tb/unit/seg7/`. The other `Makefile` from the starter files is for the software, and it goes into `sw/examples/lab08/` in Step 4.
+
+### The Makefile
+
+The `Makefile` tells cocotb what to simulate. It is short, and every line matters:
+
+```make
+TOPLEVEL_DIR := $(abspath ../../..)          # repository root, from tb/unit/seg7/
+
+TOPLEVEL = seg7                              # the module under test
+MODULE   = test_seg7                         # the Python file with the tests, without .py
+
+VERILOG_SOURCES = $(TOPLEVEL_DIR)/config/periph.vlt \
+                  $(TOPLEVEL_DIR)/rtl/generic/flopenr.sv \
+                  $(TOPLEVEL_DIR)/rtl/periph/sevseg_display.sv \
+                  $(TOPLEVEL_DIR)/rtl/periph/seg7.sv
+
+include $(TOPLEVEL_DIR)/tb/common/Makefile.include
+```
+
+- `TOPLEVEL` must be the module name in `seg7.sv`, and `MODULE` the name of the Python file.
+- `VERILOG_SOURCES` lists **every** file the module needs, with the lower-level modules first: `flopenr` for the registers, and `sevseg_display.sv` for the display core. If you leave one out, Verilator stops with an error that a module cannot be found. `periph.vlt` holds the project's lint waivers.
+- The last line includes the settings that all HIPV testbenches share. It selects Verilator with `-Wall`, adds the `WAVES=1` option, and lets the tests import the helpers from `tb/common/`.
+
+Compare it with `tb/unit/gpio/Makefile`. Only the module name, the test file and the source list differ.
+
+### Anatomy of a test
+
+Open `test_seg7.py`. A test is an `async` Python function marked with `@cocotb.test()`. Through the argument `dut` (device under test) it reads and writes the ports of `seg7`, for example `dut.SegAnode.value`. The file starts with what all tests share:
+
+- `CONFIG` and `DIGIT(i)`, the register offsets from the register map.
+- `SEGS`, the expected active-low segment pattern for each hex digit.
+- `start(dut)`, which starts a clock, drives the inputs idle, and resets the module. Every test calls it first.
+- `obi_write(dut, addr, data)` and `obi_read(dut, addr)` from `tb/common/obi_master.py`. Each performs one complete OBI transfer, address phase and response, and fails if `ObiGnt` or `ObiRvalid` never comes.
+
+A test then does something and checks the result with `assert`:
+
+```python
+@cocotb.test()
+async def test_readback(dut):
+    """Every register reads back what was written; upper bits read 0."""
+    await start(dut)
+    await obi_write(dut, CONFIG, 0xFFFF_FFFF)
+    assert await obi_read(dut, CONFIG) == 1, "CONFIG keeps only bit 0"
+    ...
+```
+
+If an `assert` fails, the test stops and cocotb prints the message after the comma. Write messages that say what was expected, so a failure explains itself.
+
+### The tests
+
+The testbench has five tests, all complete. Your job is to make them pass. Read each one before you run it, so that you know what it expects from your wrapper:
+
+| Test | What it checks |
+|---|---|
+| `test_readback` | Every register reads back the value written, the upper bits read as 0, and an unused offset reads 0. |
+| `test_read_uses_captured_address` | The read data comes from `AddrQ`. The test changes `ObiAddr` in the response phase, as a crossbar may, and checks that the right register still comes back. It also checks that `ObiRdata` is 0 when there is no read. |
+| `test_disabled_is_dark` | With `CONFIG = 0`, all anodes stay high, so no digit is lit. |
+| `test_display_scan` | With the display enabled, every digit is lit in turn and shows its own value. It also checks that never more than one anode is low. |
+| `test_obi_protocol` | No request, no response. Back-to-back requests each get exactly one `ObiRvalid`. |
+
+The two display tests follow how the display core works: one anode is low at a time, and it moves to the next digit every `TICK` = 40 000 clock cycles. So they watch `SegAnode` and `SegCathode` on every clock edge (`await RisingEdge(dut.clk)`) for several hundred thousand cycles, which makes them the slowest tests, a few seconds each. The scan test writes a different value to every digit, so that a swapped pair of digits cannot go unnoticed.
+
+### Running the tests
+
+```bash
+cd tb/unit/seg7
+make
+```
+
+The first run compiles the design with Verilator, which takes a few seconds. At the end cocotb prints a summary. With a correct wrapper it looks like this:
+
+```
+** test_seg7.test_readback                     PASS **
+** test_seg7.test_read_uses_captured_address   PASS **
+** test_seg7.test_disabled_is_dark             PASS **
+** test_seg7.test_display_scan                 PASS **
+** test_seg7.test_obi_protocol                 PASS **
+** TESTS=5 PASS=5 FAIL=0 SKIP=0                     **
+```
+
+All five must pass before you go on to Step 3. Two options help while you look for a bug:
+
+- `make TESTCASE=test_display_scan` runs a single test.
+- `make WAVES=1` also writes the waveforms to `dump.vcd`, which you can open in GTKWave or Surfer. Delete `sim_build/` first when you switch `WAVES` on or off, because the design has to be compiled again.
+
+### When a test fails
+
+The message usually points straight at the bug:
+
+| Message | Likely cause |
+|---|---|
+| `no response for write 0x...` | `ObiRvalid` is not raised for writes. Every accepted request needs a response. |
+| `read DIGIT2 returned 0x6 (the live address was DIGIT5)` | The read mux uses `ObiAddr` instead of `AddrQ`. |
+| `ObiRdata not 0 without a read response` | The read mux is not gated with `ObiRvalid & ~WeQ`. |
+| `DIGIT3 read 0x0` | The write enable or the register for that digit is missing. |
+| `digit 0 shows segments ..., expected ...` | The digit registers are connected to the wrong `digit1` ... `digit8` inputs of the display core. |
+| `Cannot find module ...` | A file is missing from `VERILOG_SOURCES`. |
+
+Note that `test_readback` passes even when the read mux uses `ObiAddr`, because `obi_read` keeps the address on the bus for the whole transfer. A bug is only found by a test that creates the situation where it matters. That is why `test_read_uses_captured_address` exists.
+
+## Step 3: Connect it to the SoC
 
 Adding a slave touches several files. The crossbar itself does not change, because it follows `NUM_SLAVES` automatically. The general procedure is in `docs/ADDING_A_SLAVE.md` in the repository. Read it first, then make the following changes.
 
@@ -72,7 +314,7 @@ In `config/hipv_soc_pkg.sv`, add a slave index and a region, and increase the sl
   localparam int unsigned NUM_SLAVES  = 6;          // was 5
   ...
   localparam int unsigned SLAVE_SEG7  = 5;
-
+  ...
   localparam logic [31:0] SEG7_BASE  = 32'h2000_3000;
   localparam logic [31:0] SEG7_SIZE  = 32'h0000_1000;  // 4 KiB
 ```
@@ -81,13 +323,20 @@ A region must be a power-of-two size and aligned to its size, because the decode
 
 ### Decoder
 
-In `rtl/interconnect/obi_decoder.sv`, add one line next to the others:
+In `rtl/interconnect/obi_decoder.sv`, add one line next to the other peripherals:
 
 ```systemverilog
-    SlaveSel[SLAVE_SEG7]  = in_region(Addr, SEG7_BASE, SEG7_SIZE);
+    SlaveSel[SLAVE_SEG7]  = (Addr[31:PERIPH_LSB] == SEG7_BASE[31:PERIPH_LSB]);
 ```
 
-If you forget this line, the package and the crossbar know about slave 5, but no address ever selects it. Every access to `0x2000_3000` is then answered as an unmapped address.
+`PERIPH_LSB` is 12, so the line compares `Addr[31:12]`, which is right for a 4 KiB region. At the end of the file, add `SEG7_SIZE` to the elaboration-time check that every peripheral region matches `PERIPH_LSB`:
+
+```systemverilog
+  if (UART_SIZE  != 32'd1 << PERIPH_LSB || TIMER_SIZE != 32'd1 << PERIPH_LSB ||
+      GPIO_SIZE  != 32'd1 << PERIPH_LSB || SEG7_SIZE  != 32'd1 << PERIPH_LSB) begin : gen_check_periph
+```
+
+If you forget the `SlaveSel` line, the package and the crossbar know about slave 5, but no address ever selects it. Every access to `0x2000_3000` is then answered as an unmapped address.
 
 ### SoC top level
 
@@ -99,7 +348,7 @@ In `rtl/top/hipv_soc.sv`, add two output ports for the display pins:
    output logic [6:0]             SegCathode);
 ```
 
-Replace the closing `);` of the existing port list so that the new ports come last, and add a comma after `TimerOverflow`. Then instantiate the peripheral next to the other three, connected to slave 5 of the crossbar:
+Replace the closing `);` of the existing port list so that the new ports come last, and add a comma after `TimerOverflow`. Then instantiate the peripheral after the other three, connected to slave 5 of the crossbar:
 
 ```systemverilog
   seg7 seg7(.clk(clk), .reset(reset),
@@ -119,6 +368,7 @@ Also update the module's header comment, which lists the slaves.
 In `fpga/anvil/top.sv`, add the two ports and pass them to the SoC:
 
 ```systemverilog
+            output logic       led_timer,    // timer compare match
             output logic [7:0] an,           // display digit select, active low
             output logic [6:0] seg);         // display segments, active low
   ...
@@ -127,7 +377,7 @@ In `fpga/anvil/top.sv`, add the two ports and pass them to the SoC:
         .SegAnode(an), .SegCathode(seg));
 ```
 
-In `fpga/anvil/Nexys-A7-100T-Master.xdc`, add the pin constraints. The segments are named CA to CG on the board and map to `seg[0]` to `seg[6]`, the anodes AN0 to AN7 map to `an[0]` to `an[7]`:
+In `fpga/anvil/Nexys-A7-100T-Master.xdc`, add the pin constraints. The segments are named CA to CG on the board and map to `seg[0]` to `seg[6]`. The anodes AN0 to AN7 map to `an[0]` to `an[7]`:
 
 ```
 ## Seven-segment display (active low)
@@ -148,18 +398,27 @@ set_property PACKAGE_PIN K2  [get_ports {an[6]}]
 set_property PACKAGE_PIN U13 [get_ports {an[7]}]
 ```
 
-Add `set_property IOSTANDARD LVCMOS33` for each of these ports as well, the same way the existing pins in the file do it. If you also have the Nexys A7-50T, the same pins apply, and you can add them to its `.xdc` in the same way.
+Add `set_property IOSTANDARD LVCMOS33` for each of these ports as well, the same way the existing pins in the file do it. If you have the Nexys A7-50T, add the same lines to `fpga/anvil/Nexys-A7-50T-Master.xdc`. The pins are the same on both boards.
 
-### Build flow
+### Source lists
 
-The build script does not search for source files. It has a fixed list of them. In `scripts/anvil_flow.py`, add both new files to the `RTL` list, in the peripherals group before `rtl/top/hipv_soc.sv`:
+Neither the build script nor the testbenches search for source files. Each has a fixed list, and the two new files must be added to all three:
 
-```python
-    "rtl/periph/sevseg_display.sv",
-    "rtl/periph/seg7.sv",
-```
+- In `scripts/anvil_flow.py`, add them to the `RTL` list, after `rtl/periph/gpio.sv`:
 
-If you forget this, the build fails with an unknown module error for `seg7`. The script also requires every file name to be unique across the project.
+  ```python
+      "rtl/periph/sevseg_display.sv",
+      "rtl/periph/seg7.sv",
+  ```
+
+- In `tb/soc/Makefile` and `tb/fpga/Makefile`, add them to `VERILOG_SOURCES`, after the `gpio.sv` line:
+
+  ```make
+                    $(TOPLEVEL_DIR)/rtl/periph/sevseg_display.sv \
+                    $(TOPLEVEL_DIR)/rtl/periph/seg7.sv \
+  ```
+
+`tb/soc` is the testbench that `make run` uses to simulate your program, so if you miss it, the simulation in Step 5 fails with an unknown module error for `seg7`. The same happens in the FPGA build if you miss `anvil_flow.py`. The build script also requires every file name to be unique across the project.
 
 ### Testbench map
 
@@ -172,35 +431,146 @@ REGIONS = { ...,
 }
 ```
 
-The unmapped-address test has a list of addresses that are supposed to be holes, and `0x2000_3000` is on it ("just past GPIO"). That address is now mapped, so move that hole to `0x2000_4000`. After this change, rerun the interconnect testbenches as described in `docs/ADDING_A_SLAVE.md`.
+The unmapped-address test in `tb/unit/obi_decoder/test_obi_decoder.py` has a list of addresses that are supposed to be holes, and `0x2000_3000` is on it ("just past GPIO"). That address is now mapped, so move that hole to `0x2000_4000`. Then rerun the interconnect and SoC testbenches, and your `seg7` test from Step 2:
 
-## Step 3: The software
 
-### Check that the address is reachable
-
-Before you build the full program, check the hardware side. The C starter [main.c](../code/08_lab/main.c) needs a few register macros. The display registers are not in the BSP yet, so the starter defines them itself:
-
-```c
-#define SEG7_BASE     0x20003000u
-#define SEG7_CONFIG   REG32(SEG7_BASE + 0x00)
-#define SEG7_DIGIT(i) REG32(SEG7_BASE + 0x04 + 4u * (i))   /* i = 0 ... 7 */
+```bash
+cd tb/unit/obi_decoder && make
+cd ../obi_xbar && make
+cd ../../soc && make
+cd ../unit/seg7 && make
 ```
 
-`REG32` is the same macro that `hipv.h` uses for all registers. As an optional cleanup, move these lines into `sw/bsp/hipv.h`, next to the GPIO registers, so that other programs can use them.
+All of them must pass. They iterate over `socmap.py`, so the new slave is tested without changes to the tests themselves.
 
-### The program
+## Step 4: The software
 
-Create `sw/examples/lab08/` and copy [main.c](../code/08_lab/main.c) and [Makefile](../code/08_lab/Makefile) into it, as you did in the previous exercise. Then complete the three `TODO` items:
+The hardware now has eight digit registers at fixed addresses. The software's job is to put the right value into each of them at the right time. This step builds the program in layers: first the registers as C names, then a small **driver** that hides the register map, and finally the **application** that only calls the driver.
 
-1. **Enable the display** by writing 1 to `SEG7_CONFIG`.
-2. **Show a number in decimal.** `seg7_show_dec(value)` must write the eight decimal digits of `value` to `SEG7_DIGIT(0)` to `SEG7_DIGIT(7)`. Take the lowest digit with `value % 10`, then divide `value` by 10, and repeat. The leading digits are `0`. The registers hold hex values, and the digits 0 to 9 are the same in decimal and hex.
-3. **Count the seconds.** First, wait one second with `delay_cycles(CPU_HZ)` and add 1 to `seconds`. Then replace it with a version that does not accumulate error: read the timer and compute `timer_get() / CPU_HZ`, and update the display only when the value changes.
+Create `sw/examples/lab08/` and copy [main.c](../code/08_lab/main.c) and [Makefile](../code/08_lab/Makefile) into it, as you did in the previous exercise. The starter is split in exactly these two parts: the driver at the top, and `main()` at the bottom.
 
-The processor has no divide instruction. `%` and `/` by 10, and the 64-bit division in the second version, are done by library functions from `libgcc` that the build links in. You can see them as calls in the disassembly (`build/lab08.lst`).
+### From a C statement to a register write
 
-## Step 4: Build and test
+The display registers are not in the BSP yet, so the starter defines them itself:
 
-Build the software first, and check it in simulation:
+```c
+#define SEG7_BASE        0x20003000u
+#define SEG7_CONFIG      REG32(SEG7_BASE + 0x00)
+#define SEG7_DIGIT(i)    REG32(SEG7_BASE + 0x04 + 4u * (i))   /* i = 0 ... 7 */
+```
+
+`REG32(addr)` is defined in `sw/bsp/hipv.h` as `*(volatile uint32_t *)(addr)`: the address, used as a pointer to a 32-bit word. `SEG7_DIGIT(i)` computes the address of digit `i` from the register map, `0x2000_3004` for `i = 0` up to `0x2000_3020` for `i = 7`. So
+
+```c
+SEG7_CONFIG = 1;
+```
+
+is a single store instruction to `0x2000_3000`. After you build the program, find it in `build/lab08.lst`. It looks like this:
+
+```
+lui   a5,0x20003      # a5 = 0x2000_3000, the display base
+li    a4,1
+sw    a4,0(a5)        # store 1 into CONFIG
+```
+
+That store leaves the core on its data port, the decoder recognises the address as slave 5, the crossbar forwards it to your `seg7`, and in the address phase your write enable for `CONFIG` is high. One clock cycle later `ObiRvalid` returns, and the core continues.
+
+The word `volatile` matters. It tells the compiler that every access to this address has an effect it cannot see, so it must perform every read and write exactly as written, in order. For ordinary memory the compiler is allowed to take shortcuts: two writes to the same address in a row become one, because only the second value can ever be seen, and a read right after a write is replaced by the value just written, because memory cannot change on its own. A peripheral is not ordinary memory. Its registers can change by themselves (the timer counter), and a write can be an action rather than a value (`timer_start()` writes `CLEAR` and then `ENABLE` to the same register). `volatile` switches the shortcuts off.
+
+### The driver
+
+The application should not need to know that `DIGIT3` is at offset `0x10`. The starter wraps the registers in three functions:
+
+| Function | What it does |
+|---|---|
+| `seg7_enable(on)` | Turns the display on or off (`CONFIG`) |
+| `seg7_show_hex(value)` | Shows `value` as eight hex digits. **Given.** |
+| `seg7_show_dec(value)` | Shows `value` as eight decimal digits |
+
+This is the same structure the BSP uses for the UART and the timer. If the register map changes later, only the driver changes, not the programs that use it.
+
+`seg7_show_hex` is given as an example of how to walk over the digit registers:
+
+```c
+static void seg7_show_hex(uint32_t value)
+{
+    for (int i = 0; i < SEG7_NUM_DIGITS; i++) {
+        SEG7_DIGIT(i) = value & 0xFu;   /* lowest nibble -> rightmost digit */
+        value >>= 4;                    /* next nibble down */
+    }
+}
+```
+
+Each pass takes the lowest 4 bits and writes them to the next digit, from the right. Look at the loop in the listing: the compiler keeps the address of the digit register in a register and adds 4 to it in every pass, so each digit costs one `sw`.
+
+Complete **TODO 1**: `seg7_enable` writes 1 to `SEG7_CONFIG` when `on` is not zero, and 0 otherwise.
+
+### Bring-up: check the hardware with a known pattern
+
+Before it counts anything, `main()` shows the pattern `0x12345678` for one second and prints a line on the UART. This is a **bring-up** test: a value where every digit is different, so you can see at a glance whether the hardware is right.
+
+| You see | Meaning |
+|---|---|
+| `12345678` | The wrapper, the pins and the digit order are correct. |
+| `87654321` | The digits are reversed. Check how you connected `Digit0` ... `Digit7` to `digit1` ... `digit8`. |
+| Nothing | `CONFIG` is not written (TODO 1), or the slave is not reachable. Check the decoder line. |
+| Wrong or partial segments | Check the segment pins in the `.xdc`. |
+
+Run this test first, before you write the rest, and keep it at the start of the program. It costs one second at power-up and saves a lot of guessing.
+
+### Decimal digits
+
+Complete **TODO 2**, `seg7_show_dec`. It works like `seg7_show_hex`, but the base is 10 instead of 16. The lowest decimal digit of `value` is `value % 10`, and `value / 10` removes it. For `value = 1234`:
+
+| `i` | `value` | `value % 10` written to `DIGIT(i)` | `value / 10` |
+|---|---|---|---|
+| 0 | 1234 | 4 | 123 |
+| 1 | 123 | 3 | 12 |
+| 2 | 12 | 2 | 1 |
+| 3 | 1 | 1 | 0 |
+| 4 ... 7 | 0 | 0 | 0 |
+
+The display shows `00001234`. The loop always runs over all eight digits, so the leading digits are cleared, and a smaller number never leaves old digits behind. The digit registers hold hex values, but the digits 0 to 9 are the same in decimal and hex. `print_udec` in `sw/bsp/bsp.c` uses the same method to print a number over the UART.
+
+There is a catch. The core implements RV32I, which has **no multiply or divide instruction**. The compiler turns `%` and `/` into calls to library functions from `libgcc`, `__umodsi3` and `__udivsi3`, which compute the result one bit at a time in a loop. Open `build/lab08.lst`, find the loop of `seg7_show_dec`, and count the calls: there are two per digit, sixteen for the whole display. Compare it with the loop of `seg7_show_hex`, where a digit costs a mask, a shift and a store. For a power of two, `% 16` and `/ 16` are just `& 0xF` and `>> 4`, so the compiler needs no library call. Question 7 measures the difference.
+
+### Keeping time
+
+Complete **TODO 3**, the main loop, in two versions.
+
+**Version 1: wait.** After showing and printing the value, call `delay_cycles(SECOND)` and increment `seconds`. `SECOND` is defined at the top of the application part as `CPU_HZ`, the number of clock cycles in one second.
+
+This works, but the clock runs slow. One pass through the loop takes one second **plus** the time to update the display and to print the line. `uart_putc` waits until the transmitter is free before it writes the next character. At 19200 baud a character takes about 0.5 ms, so the line `seconds = 12` costs about 6 ms. The display falls behind by that much every second.
+
+**Version 2: read the time.** The timer counts clock cycles since `timer_start()`, independently of what the program does. Compute the seconds from it instead of counting them:
+
+```c
+uint32_t shown = 0xFFFFFFFFu;            /* no value shown yet */
+
+while (1) {
+    uint32_t seconds = (uint32_t)(timer_get() / SECOND);
+    if (seconds == shown)
+        continue;                        /* nothing new, check again */
+    shown = seconds;
+    /* show and print seconds */
+}
+```
+
+The loop now **polls** the timer as fast as it can, and updates the display and the UART only when the value changes. The time spent printing no longer adds up, because the next value is always computed from the timer, not from the previous value. `timer_get()` returns the 64-bit counter. It reads the high word twice, so that a carry from the low word between the two reads cannot give a wrong value. The division of a 64-bit number is again a `libgcc` call, `__udivdi3`.
+
+The timer has been running since `timer_start()`, before the bring-up pause, so the first value shown would be 1, not 0. Call `timer_start()` again after the bring-up. It clears the counter and restarts it.
+
+### Reading back
+
+Every display register can be read back. Use that to check the read path of your wrapper from software: print a value read from a digit register, for example `print_udec(SEG7_DIGIT(0))`, next to the seconds. If the printed digit follows the lowest digit of the seconds, both the write and the read path work behind the crossbar.
+
+Such a check is only trustworthy because of `volatile`. If a read follows a write to the same register directly, a compiler without `volatile` prints the value it has just written and never reads the register. The check would then pass even if your read logic always returned 0. Question 5 shows this in the listing.
+
+As an optional cleanup, move the register macros into `sw/bsp/hipv.h`, next to the GPIO registers, and the driver functions into the BSP, so that other programs can use the display.
+
+## Step 5: Build and test
+
+Build the software first, and check it in simulation. `make run` uses cocotb, so activate your Python environment first (see the box in Step 2):
 
 ```bash
 cd sw/examples/lab08
@@ -208,7 +578,18 @@ make
 make run
 ```
 
-The simulation does not show the display pins, but the UART output shows the program running. For a quick run, temporarily make the delay small, as in the previous exercise.
+The simulation does not show the display pins, but the UART output shows the program running. A full second is too long to simulate, so for a quick run temporarily set `SECOND` to a small number such as `300000`. Each "second" is then 6 ms of simulated time. The output should start with the bring-up line, followed by the seconds:
+
+```
+seg7 test pattern 12345678
+seconds = 0
+seconds = 1
+seconds = 2
+```
+
+If the program prints a longer line, printing it can take longer than such a short "second". The timer version then skips values, for example `1` followed by `4`. That is the correct behavior, because it always shows the current time. Keep the line short, or use a larger `SECOND` and a longer run (`make run RUN_CYCLES=8000000`).
+
+Put `SECOND` back to `CPU_HZ` before you build for the board.
 
 Then build the firmware into the bitstream and program the board from the repository root:
 
@@ -218,25 +599,40 @@ make APP=lab08 all
 
 On macOS and WSL, use the two-step flow from the previous exercise (`make docker-fpga APP=lab08`, then `make program-host`). Remember that this time the **hardware changed as well**, so the complete bitstream has to be rebuilt, not only the firmware.
 
-The result: the eight digits of the display show `00000000`, then `00000001`, and so on, one step per second. The same number is printed in the serial terminal.
+The result: the display shows `12345678` for one second, then `00000000`, `00000001`, and so on, one step per second. The same number is printed in the serial terminal.
 
 ## Questions
 
 1. What would the processor do if the C program wrote to `0x2000_3000` **before** you added the slave to the decoder? Use `docs/INTERCONNECT.md` to find the answer. Why is this behavior better than a hang?
 2. The core needs one cycle for the address phase and one for the response. In your `seg7.sv`, why must the read mux use `AddrQ` and not `ObiAddr`?
 3. How often is each digit refreshed? The `GP_counter` in `SevSegDisplay` ticks every 40 000 clock cycles, and the SoC clock is 50 MHz. How long is one full pass over the eight digits, and what is the refresh rate? Would you see flicker?
-4. An earlier version of this exercise made the registers write-only and signalled an error when they were read. Why is it simpler here to make every register readable?
+4. `test_readback` passes even if the read mux in `seg7.sv` uses the live `ObiAddr` instead of `AddrQ`. Why? What does `test_read_uses_captured_address` do differently, and why can that happen behind the crossbar?
+5. Add these lines after `seg7_enable(1)` in `main()` and build the program:
+
+   ```c
+   seg7_enable(0);             /* blink the display off ... */
+   seg7_enable(1);             /* ... and on again          */
+   SEG7_DIGIT(0) = 7;
+   print_udec(SEG7_DIGIT(0));  /* read back                 */
+   ```
+
+   Find these lines in `build/lab08.lst`. Then define the `SEG7_*` macros with a pointer that is not `volatile`, `(*(uint32_t *)(addr))` instead of `REG32(addr)`, build again, and compare. How many stores to `CONFIG` are left, and is there still a load from `DIGIT0`? What would the program print if the read logic of your wrapper always returned 0? Why does the loop in `seg7_show_hex` look the same in both versions?
+6. With version 1 of the main loop, how far behind is the display after one hour? Estimate it from the length of the printed line, then explain why version 2 does not fall behind.
+7. Measure how many clock cycles one call of `seg7_show_dec` takes: read `timer_get()` before and after the call and print the difference. Measure it for `1234` and for `99999999`, and measure `seg7_show_hex` in the same way. Why is the decimal version so much slower, and why does its time depend on the value?
 
 ## Optional extensions
 
 - Display the seconds as `HH.MM.SS` using only the digits you need, and leave the other digits at a value you choose.
 - Add a `DOTS` register at offset `0x24` with one bit per decimal point (the display has a DP pin for each digit). This needs a change in the display core and one more pin in the `.xdc`.
 - Make the display brightness adjustable with a duty-cycle register.
-- Write a unit testbench for `seg7.sv` that checks that every register reads back what was written, and that every access, including writes, is followed by exactly one `ObiRvalid` pulse.
+- Write `seg7_show_dec` without `%` and `/`: for each digit from the left, subtract the power of ten (`10000000`, `1000000`, ...) as many times as it fits, and count. Measure it as in question 6 and compare.
+- Add a random test to `test_seg7.py`: keep a Python list as a model of the nine registers, perform a few hundred writes and reads with random offsets and values (`random.randrange`), and compare every read with the model. Also write with `ObiBe = 0` and check that the wrapper still writes the whole register, as the header of `seg7.sv` promises.
 
 ## Starter files
 
 - [seg7.sv](../code/08_lab/seg7.sv)
 - [sevseg_display.sv](../code/08_lab/sevseg_display.sv)
 - [main.c](../code/08_lab/main.c)
-- [Makefile](../code/08_lab/Makefile)
+- [Makefile](../code/08_lab/Makefile) (software, for `sw/examples/lab08/`)
+- [tb_seg7/Makefile](../code/08_lab/tb_seg7/Makefile) (testbench, for `tb/unit/seg7/`)
+- [tb_seg7/test_seg7.py](../code/08_lab/tb_seg7/test_seg7.py)

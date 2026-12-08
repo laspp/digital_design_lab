@@ -17,7 +17,7 @@ book:
         - chapters/05-counter-sevenseg.qmd
         - chapters/06-uart.qmd
         - chapters/07-hipv-soc.qmd
-      #  - chapters/08-hipv-7seg.qmd
+        - chapters/08-hipv-7seg.qmd
       #  - chapters/09-soc-verification.qmd
     - part: "Homework"
       chapters:
@@ -26,7 +26,7 @@ book:
     - part: "Appendix"
       chapters:
         - chapters/appendix-oscilloscope.qmd
-      #  - chapters/appendix-project-assignments.qmd
+        - chapters/appendix-project-assignments.qmd
 
 format:
   html:

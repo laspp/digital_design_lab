@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="900" viewBox="0 0 1920 900">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <style>
+      .w   { stroke:#222; stroke-width:3; fill:none; }
+      .wa  { stroke:#222; stroke-width:3; fill:none; marker-end:url(#arr); }
+      .box { fill:#dde8f4; stroke:#1f4e79; stroke-width:3.5; }
+      .t   { font-family:'DejaVu Sans Mono',monospace; font-size:28px; font-weight:bold; fill:#1f4e79; text-anchor:middle; }
+      .st  { font-family:'DejaVu Sans',sans-serif; font-size:21px; fill:#444; text-anchor:middle; }
+      .p   { font-family:'DejaVu Sans Mono',monospace; font-size:21px; fill:#333; }
+      .io  { font-family:'DejaVu Sans Mono',monospace; font-size:26px; fill:#000; }
+      .bw  { font-family:'DejaVu Sans',sans-serif; font-size:19px; fill:#222; text-anchor:middle; }
+      .cap { font-family:'DejaVu Sans',sans-serif; font-size:20px; fill:#666; }
+      .ph  { font-family:'DejaVu Sans',sans-serif; font-size:21px; font-style:italic; fill:#777; }
+      .dot { fill:#222; }
+    </style>
+  </defs>
+
+  <!-- module boundary -->
+  <rect x="400" y="40" width="1160" height="820" fill="none" stroke="#888" stroke-width="3" stroke-dasharray="14,9"/>
+  <text x="414" y="74" font-family="DejaVu Sans,sans-serif" font-size="28" font-style="italic" fill="#555">seg7</text>
+
+  <!-- side captions -->
+  <text x="300" y="60" class="cap" text-anchor="end">crossbar, slave 5</text>
+  <text x="1650" y="270" class="cap">board pins</text>
+
+  <!-- phase labels and separator -->
+  <text x="560" y="108" class="ph">address phase: the cycle of the request</text>
+  <line x1="545" y1="455" x2="1545" y2="455" stroke="#bbb" stroke-width="2" stroke-dasharray="8,7"/>
+  <text x="560" y="488" class="ph">response phase: one cycle later</text>
+
+  <!-- ===== crossbar-side ports ===== -->
+  <text x="300" y="110" dy="0.35em" class="io" text-anchor="end">ObiGnt</text>
+  <text x="300" y="185" dy="0.35em" class="io" text-anchor="end">ObiReq</text>
+  <text x="300" y="230" dy="0.35em" class="io" text-anchor="end">ObiWe</text>
+  <text x="300" y="275" dy="0.35em" class="io" text-anchor="end">ObiAddr[6:2]</text>
+  <text x="300" y="370" dy="0.35em" class="io" text-anchor="end">ObiWdata</text>
+  <text x="300" y="790" dy="0.35em" class="io" text-anchor="end">ObiRvalid</text>
+  <text x="300" y="830" dy="0.35em" class="io" text-anchor="end">ObiRdata</text>
+
+  <!-- ObiGnt = 1 -->
+  <text x="448" y="98" class="p">1'b1</text>
+  <line x1="500" y1="110" x2="312" y2="110" class="wa"/>
+  <circle cx="425" cy="110" r="6" class="dot"/>
+  <polyline points="425,110 425,150 450,150" class="w"/>
+
+  <!-- Accept = ObiReq & ObiGnt -->
+  <line x1="310" y1="185" x2="450" y2="185" class="w"/>
+  <path d="M450,135 H478 A32.5,32.5 0 0 1 478,200 H450 Z" fill="#fff" stroke="#222" stroke-width="3"/>
+  <line x1="510" y1="167" x2="560" y2="167" class="wa"/>
+  <circle cx="535" cy="167" r="6" class="dot"/>
+  <polyline points="535,167 535,610 560,610" class="wa"/>
+
+  <!-- ObiWe -->
+  <line x1="310" y1="230" x2="560" y2="230" class="wa"/>
+  <circle cx="470" cy="230" r="6" class="dot"/>
+  <polyline points="470,230 470,655 560,655" class="wa"/>
+
+  <!-- ObiAddr[6:2] -->
+  <line x1="310" y1="275" x2="560" y2="275" class="wa"/>
+  <line x1="350" y1="287" x2="370" y2="263" class="w"/><text x="360" y="257" class="bw">5</text>
+  <circle cx="490" cy="275" r="6" class="dot"/>
+  <polyline points="490,275 490,700 560,700" class="wa"/>
+
+  <!-- ObiWdata -> registers D -->
+  <polyline points="310,370 920,370 920,305 960,305" class="wa"/>
+  <line x1="350" y1="382" x2="370" y2="358" class="w"/><text x="360" y="352" class="bw">32</text>
+
+  <!-- ===== write decode ===== -->
+  <rect x="560" y="120" width="270" height="225" rx="10" class="box"/>
+  <text x="695" y="330" class="t" style="font-size:24px">write decode</text>
+  <text x="570" y="167" dy="0.35em" class="p">Accept</text>
+  <text x="570" y="230" dy="0.35em" class="p">ObiWe</text>
+  <text x="570" y="275" dy="0.35em" class="p">index</text>
+  <text x="820" y="230" dy="0.35em" class="p" text-anchor="end">enables</text>
+  <line x1="830" y1="230" x2="960" y2="230" class="wa"/>
+  <line x1="885" y1="242" x2="905" y2="218" class="w"/><text x="895" y="212" class="bw">9</text>
+
+  <!-- ===== registers ===== -->
+  <rect x="960" y="120" width="250" height="280" rx="10" class="box"/>
+  <text x="1085" y="160" class="t">registers</text>
+  <text x="1085" y="188" class="st">9 × flopenr</text>
+  <text x="970" y="230" dy="0.35em" class="p">en</text>
+  <text x="970" y="305" dy="0.35em" class="p">D</text>
+  <text x="1200" y="230" dy="0.35em" class="p" text-anchor="end">CONFIG</text>
+  <text x="1200" y="280" dy="0.35em" class="p" text-anchor="end">DIGIT0…7</text>
+  <text x="1085" y="345" class="st">CONFIG: 1 bit</text>
+  <text x="1085" y="373" class="st">DIGITn: 4 bits each</text>
+
+  <!-- registers -> display core -->
+  <line x1="1210" y1="230" x2="1290" y2="230" class="wa"/>
+  <line x1="1210" y1="280" x2="1290" y2="280" class="wa"/>
+  <line x1="1240" y1="292" x2="1260" y2="268" class="w"/><text x="1250" y="262" class="bw">32</text>
+
+  <!-- registers -> read mux -->
+  <line x1="1085" y1="400" x2="1085" y2="500" class="wa"/>
+  <line x1="1073" y1="435" x2="1097" y2="415" class="w"/><text x="1112" y="428" class="bw" text-anchor="start">33</text>
+
+  <!-- ===== SevSegDisplay ===== -->
+  <rect x="1290" y="150" width="250" height="250" rx="10" class="box"/>
+  <text x="1415" y="184" class="t">SevSegDisplay</text>
+  <text x="1415" y="208" class="st">core from lab 5</text>
+  <text x="1300" y="232" dy="0.35em" class="p">enable_7seg</text>
+  <text x="1300" y="280" dy="0.35em" class="p">digit1…8</text>
+  <text x="1530" y="330" dy="0.35em" class="p" text-anchor="end">anode_select</text>
+  <text x="1530" y="370" dy="0.35em" class="p" text-anchor="end">segs</text>
+
+  <!-- pins -->
+  <line x1="1540" y1="330" x2="1640" y2="330" class="wa"/>
+  <line x1="1580" y1="342" x2="1600" y2="318" class="w"/><text x="1590" y="312" class="bw">8</text>
+  <text x="1650" y="330" dy="0.35em" class="io">SegAnode[7:0]</text>
+  <line x1="1540" y1="370" x2="1640" y2="370" class="wa"/>
+  <line x1="1580" y1="382" x2="1600" y2="358" class="w"/><text x="1590" y="400" class="bw">7</text>
+  <text x="1650" y="370" dy="0.35em" class="io">SegCathode[6:0]</text>
+
+  <!-- ===== response registers ===== -->
+  <rect x="560" y="510" width="270" height="230" rx="10" class="box"/>
+  <text x="695" y="550" class="t" style="font-size:24px">response regs</text>
+  <text x="695" y="576" class="st">flopenr, en = Accept</text>
+  <text x="570" y="610" dy="0.35em" class="p">Accept</text>
+  <text x="570" y="655" dy="0.35em" class="p">ObiWe</text>
+  <text x="570" y="700" dy="0.35em" class="p">index</text>
+  <text x="820" y="610" dy="0.35em" class="p" text-anchor="end">Rvalid</text>
+  <text x="820" y="655" dy="0.35em" class="p" text-anchor="end">WeQ</text>
+  <text x="820" y="700" dy="0.35em" class="p" text-anchor="end">AddrQ</text>
+
+  <!-- response regs -> read mux -->
+  <line x1="830" y1="610" x2="960" y2="610" class="wa"/>
+  <line x1="830" y1="655" x2="960" y2="655" class="wa"/>
+  <line x1="830" y1="700" x2="960" y2="700" class="wa"/>
+  <line x1="915" y1="712" x2="935" y2="688" class="w"/><text x="925" y="682" class="bw">5</text>
+  <circle cx="880" cy="610" r="6" class="dot"/>
+  <polyline points="880,610 880,790 312,790" class="wa"/>
+
+  <!-- ===== read mux ===== -->
+  <rect x="960" y="500" width="250" height="250" rx="10" class="box"/>
+  <text x="1085" y="550" class="t">read mux</text>
+  <text x="1085" y="576" class="st">if (Rvalid &amp; ~WeQ)</text>
+  <text x="970" y="610" dy="0.35em" class="p">Rvalid</text>
+  <text x="970" y="655" dy="0.35em" class="p">WeQ</text>
+  <text x="970" y="700" dy="0.35em" class="p">AddrQ</text>
+  <text x="1085" y="735" class="p" text-anchor="middle">Rdata</text>
+  <polyline points="1085,750 1085,830 312,830" class="wa"/>
+  <line x1="350" y1="842" x2="370" y2="818" class="w"/><text x="360" y="812" class="bw">32</text>
+</svg>
