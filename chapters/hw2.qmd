@@ -18,7 +18,7 @@ This is a graded homework (30 points), not a lab exercise. The code lives in the
 **2. Get the `hw2-student` branch.**
 
 ```sh
-git clone <HIPV-SoC repository URL>     # skip if you already have a clone
+git clone https://github.com/RatkoFri/HIPV-SoC.git     # skip if you already have a clone
 cd HIPV-SoC
 git fetch origin
 git checkout hw2-student                # or: git switch hw2-student
@@ -53,6 +53,7 @@ cd tb/fpga && make
 |---|---|
 | `rtl/periph/fifo.sv` | Task 1 skeleton with the **fixed interface** of the FIFO |
 | `tb/unit/fifo/` | Testbench for the `fifo` module |
+| `rtl/periph/spi.sv` | Task 2 draft of the SPI peripheral: the **fixed ports** of `spi`, the OBI slave interface, and the suggested `spibuffer`, `spiengine` and `spictrl` modules with numbered `TODO` blocks |
 | `tb/unit/uart/` | Testbench for the UART register interface, with a host-side serial model |
 | `tb/unit/spi/` | Testbench for the SPI master, with a Python SPI slave model |
 | `tb/common/spi_slave.py` | The SPI slave model, so that you can reuse it in your own tests |
@@ -115,7 +116,7 @@ The register map of the UART keeps its first five registers. `TX` and `RX` now a
 |---|---|---|
 | `0x00` | `CONF` | unchanged |
 | `0x04` | `SPEED` | unchanged |
-| `0x08` | `TX` | **Write:** put bits 7:0 into the TX FIFO. If the FIFO is full, the byte is dropped and `TX_OVERFLOW` is set. **Read:** returns 0. |
+| `0x08` | `TX` | **Write:** put bits 7:0 into the TX FIFO. If the FIFO is full, the byte is dropped and `TX_OVERFLOW` is set. The transmitter takes the first byte out of the FIFO at once, so an idle UART accepts 17 writes in a row (one being sent, 16 waiting) before it drops one. **Read:** returns 0. |
 | `0x0C` | `RX` | **Read:** removes the oldest byte from the RX FIFO and returns it in bits 7:0. If the FIFO is empty, returns 0 and removes nothing. |
 | `0x10` | `STATUS` | see below |
 | `0x14` | `LEVEL` | Bits 4:0: number of bytes in the TX FIFO. Bits 20:16: number of bytes in the RX FIFO. |
@@ -149,9 +150,9 @@ Three questions guide the integration. Answer them in the report.
 ### Testing Task 1
 
 ```sh
-cd tb/unit/fifo && make                 # unit level: the FIFO alone
-cd tb/unit/uart && make                 # unit level: registers, FIFOs, serial side
-cd sw/hw2/uart_check && make run        # SoC level: the C check
+cd tb/unit/fifo && make              # unit level: the FIFO alone
+cd tb/unit/uart && make              # unit level: registers, FIFOs, serial side
+cd sw/hw2/uart_check && make run     # SoC level: the C check
 ```
 
 | Test | What it checks |
@@ -159,7 +160,7 @@ cd sw/hw2/uart_check && make run        # SoC level: the C check
 | `tb/unit/fifo`: `test_basic`, `test_corner_cases` | order of the data, `Level`, `Empty` and `Full` flags, the corner cases listed above |
 | `tb/unit/fifo`: `test_random` | thousands of random pushes and pops against a Python queue |
 | `tb/unit/uart`: `test_tx_burst` | 16 writes to `TX` without waiting, all 16 characters appear in order on the pin |
-| `tb/unit/uart`: `test_tx_overflow` | the 17th write is dropped and sets `TX_OVERFLOW`; the flag is sticky and cleared by writing 1 |
+| `tb/unit/uart`: `test_tx_overflow` | with the transmitter busy, 16 writes fill the TX FIFO and the 17th is dropped and sets `TX_OVERFLOW`; the flag is sticky and cleared by writing 1 |
 | `tb/unit/uart`: `test_rx_burst` | the host model sends 16 frames back to back, the program reads them later, in order |
 | `tb/unit/uart`: `test_rx_overrun` | a 17th frame sets `RX_OVERRUN`, the first 16 bytes are intact |
 | `tb/unit/uart`: `test_read_empty` | a read of an empty `RX` returns 0 and does not disturb a byte that arrives next |
@@ -200,38 +201,43 @@ The peripheral sits at base address **`0x2000_4000`** (slave index 6, 4 KiB). Th
 
 | Offset | Register | Description |
 |---|---|---|
-| `0x00` | `DIV` | Bits 15:0: clock divider. `SCLK` changes every `DIV + 1` SoC clock cycles, so `f_SCLK = f_clk / (2 · (DIV + 1))`. Reset value 24 (1 MHz at 50 MHz). Changing it while `BUSY` is 1 is not allowed. |
+| `0x00` | `DIV` | Bits 15:0: clock divider. `SCLK` changes every `DIV + 1` SoC clock cycles, so `f_SCLK = f_clk / (2 · (DIV + 1))`. For a wanted `SCLK` frequency, `DIV = f_clk / (2 · f_SCLK) − 1`, for example 50 MHz / (2 · 1 MHz) − 1 = 24. If the result is not an integer, round it up, so that `SCLK` is not faster than wanted. Reset value 24 (1 MHz at 50 MHz). Changing it while `BUSY` is 1 is not allowed. |
 | `0x04` | `CS` | Bit 0: 1 drives `CSN` low (selected), 0 drives it high. Reset value 0. |
-| `0x08` | `DATA` | **Write:** bits 7:0 are sent, and a transfer starts. Ignored while `BUSY` is 1. **Read:** the byte received in the last finished transfer. |
-| `0x0C` | `STATUS` | Bit 0 `BUSY`: a transfer is running. Bit 1 `DONE`: a transfer has finished since the last write to `DATA`. Cleared when a transfer starts. |
+| `0x08` | `DATA` | **Write:** bits 7:0 go into the one-word **TX buffer**. The engine takes the byte from there as soon as it is idle and sends it. A write while a byte is still waiting in the buffer replaces that byte. **Read:** the one-word **RX buffer**, the byte received in the last finished transfer. The read empties the buffer and clears `RX_AVAIL`; the byte stays readable until the next transfer ends. |
+| `0x0C` | `STATUS` | Bit 0 `BUSY`: a transfer is running, or a byte waits in the TX buffer. Bit 1 `RX_AVAIL`: the RX buffer holds a byte that has not been read yet. A new byte replaces one that was not read. |
 
-All registers return 0 in the bits that are not listed. Every access, including a write that is ignored, gets a response from the OBI slave interface.
+All registers return 0 in the bits that are not listed. Every access gets a response from the OBI slave interface.
+
+The two buffers work like the ones in the original UART (`txbuf` and `rxbuf` in `uart.sv` on the `main` branch): each is an instance of the one-word buffer `interface_circuit` from `uart_system.sv`.
 
 `CS` is controlled by software and is not part of the transfer. A typical transaction with the accelerometer has several bytes, with `CSN` low for the whole time.
 
 #### Timing of one transfer
 
-Let `T = DIV + 1` clock cycles. After the write to `DATA` is accepted:
+Let `T = DIV + 1` clock cycles. Call the cycle in which the write to `DATA` is accepted cycle 0. With the engine idle:
 
-- `BUSY` goes high in the next cycle, and `MOSI` shows bit 7.
+- In cycle 1 the byte is in the TX buffer, and `BUSY` is high. The engine takes the byte in this cycle, which empties the buffer.
+- From cycle 2 the transfer runs, and `MOSI` shows bit 7.
 - For each of the eight bits, from bit 7 down to bit 0: `MOSI` holds the bit for `T` cycles, then `SCLK` goes high for `T` cycles, then low. `MISO` is sampled in the cycle in which `SCLK` rises.
 - `MOSI` changes in the cycle in which `SCLK` falls, to the next bit.
-- At the **falling edge after the eighth bit**, `BUSY` goes low, `DONE` goes high, and the received byte becomes visible in `DATA`.
+- At the **falling edge after the eighth bit**, the received byte goes into the RX buffer, `BUSY` goes low and `RX_AVAIL` goes high.
 
-So one transfer takes exactly `16 · T` cycles, from the first cycle with `BUSY` high to the last. `SCLK` stays low while idle.
+So the transfer itself takes exactly `16 · T` cycles (cycles 2 to `16 · T + 1`), and `BUSY` is high for `16 · T + 1` cycles. `SCLK` stays low while idle.
+
+If a byte is written during a transfer, it waits in the TX buffer and `BUSY` stays high. The next transfer starts after one idle cycle with `SCLK` low.
 
 #### Structure of the peripheral
 
-@fig-spi-block shows what is inside `spi.sv`. It has the same three layers as the 7-segment peripheral from the previous exercise, plus a synchronizer on the input.
+@fig-spi-block shows what is inside `spi.sv`. It has the same three layers as the 7-segment peripheral from the previous exercise, and two one-word buffers between the bus and the engine.
 
 ![Block diagram of the SPI peripheral. The OBI slave interface is the same as in the other peripherals. The engine does the serial work and knows nothing about the bus.](../img/spi_block.png){#fig-spi-block width=100%}
 
 - **OBI slave interface.** It accepts every request in one cycle (`Gnt = 1`), remembers the register index and the write flag, and answers one cycle later with `Rvalid`. It also decodes writes into write enables and selects the read data. This is the block you copy from the other peripherals.
 - **Registers.** `DIV` and `CS` are ordinary registers written from the bus and read back. `CS` goes straight to the `CSN` pin, inverted, so a transaction can keep the chip selected across several transfers.
-- **SPI engine.** It contains the state machine, the two counters and the two shift registers. A write to `DATA` is not stored in a register of its own. It becomes a `Start` pulse with the byte, and the engine returns `Busy`, `Done` and the received byte, which the read mux puts in `STATUS` and `DATA`.
-- **Synchronizer.** `MISO` comes from the sensor and is not aligned with the SoC clock, so it passes through two flip-flops before the engine samples it.
+- **TX and RX buffers.** Two instances of a one-word buffer, as in the original UART. Copy `interface_circuit` from `uart_system.sv` into `spi.sv` under a new name (for example `spibuffer`), so that it does not clash with the original. The TX buffer is loaded by a write to `DATA` and emptied when the engine starts. The RX buffer is loaded when the engine finishes and emptied by a read of `DATA`. As in the UART, empty it in the **response phase** of the read.
+- **SPI engine.** It contains the state machine, the two counters and the two shift registers. It starts (`Start`) when it is idle and the TX buffer is not empty, and takes the byte from the buffer. At the end of the transfer it gives a one-cycle `Done` pulse with the received byte, which loads the RX buffer. `BUSY` in `STATUS` is the engine's `Busy` or a byte waiting in the TX buffer; `RX_AVAIL` is the RX buffer not being empty.
 
-The bus side and the engine only meet at the `Start`, `Busy`, `Done` and data signals. You can therefore test the engine without the bus, and the bus interface without the engine.
+The bus side and the engine only meet at the buffers and the `Start`, `Busy` and `Done` signals. You can therefore test the engine without the bus, and the bus interface without the engine.
 
 #### A suggested control unit
 
@@ -241,37 +247,35 @@ The timing above can be produced by a small state machine and two counters. The 
 
 | State | Meaning | `BUSY` | `SCLK` |
 |---|---|---|---|
-| `IDLE` | no transfer; waiting for a write to `DATA` | 0 | 0 |
+| `IDLE` | no transfer; waiting for a byte in the TX buffer | 0 | 0 |
 | `LOW` | first half of a bit period: `MOSI` shows the current bit, `SCLK` is low | 1 | 0 |
 | `HIGH` | second half of a bit period: `SCLK` is high | 1 | 1 |
 
 Transitions:
 
-- **`IDLE → LOW` on a write to `DATA`.** The transmit shift register is loaded with the written byte, and both counters are cleared. `MOSI` is the top bit of the shift register, so bit 7 is on the pin from the first cycle in `LOW`. A write is accepted only in `IDLE`.
+- **`IDLE → LOW` on `Start`, when the TX buffer holds a byte.** The transmit shift register is loaded with the byte from the buffer, the buffer is emptied, and both counters are cleared. `MOSI` is the top bit of the shift register, so bit 7 is on the pin from the first cycle in `LOW`.
 - **`LOW → LOW` while `Cnt` ≠ `DIV`.** The state lasts `DIV + 1` cycles, which is `T`.
 - **`LOW → HIGH` when `Cnt` = `DIV`.** `SCLK` rises. In this same cycle `MISO` is sampled into the receive shift register.
 - **`HIGH → HIGH` while `Cnt` ≠ `DIV`.** The same counter again.
 - **`HIGH → LOW` when `Cnt` = `DIV` and `Bit` ≠ 7.** `SCLK` falls, the transmit shift register shifts left so the next bit appears on `MOSI`, and `Bit` is incremented.
-- **`HIGH → IDLE` when `Cnt` = `DIV` and `Bit` = 7.** The eighth bit is complete. `SCLK` falls, `BUSY` goes low, `DONE` is set, and the received byte becomes the value that a read of `DATA` returns.
+- **`HIGH → IDLE` when `Cnt` = `DIV` and `Bit` = 7.** The eighth bit is complete. `SCLK` falls, and the `Done` pulse writes the received byte into the RX buffer. `BUSY` goes low, unless the next byte already waits in the TX buffer.
 
 Count the cycles to check the diagram against the timing rules: the machine spends `T` cycles in `LOW` and `T` cycles in `HIGH` for each of the eight bits, which is the required `16 · T` cycles in total.
 
-The three outputs of the state machine are the enable for the shift registers, the `SCLK` level, and the clear for the counters. `BUSY` is high in every state except `IDLE`, so it does not need a register of its own.
+The outputs of the state machine are the enable for the shift registers, the `SCLK` level, the clear for the counters and the `Done` pulse. The engine's `Busy` is high in every state except `IDLE`, so it does not need a register of its own.
 
 #### What to change
 
-1. **The module.** Write `rtl/periph/spi.sv`. It has the OBI slave interface of the other peripherals, the register logic, and a shift register with a clock divider and a bit counter. Reuse `flopenr` and the `counter` from `rtl/generic/`. Use the same OBI slave interface block as in the previous exercise, and the same coding conventions as the other files in `rtl/periph/`.
+1. **The module.** Complete the draft in `rtl/periph/spi.sv`, following its `TODO` blocks. It has the OBI slave interface of the other peripherals, the register logic, the two one-word buffers (the copy of `interface_circuit`), and a shift register with a clock divider and a bit counter. Reuse `flopenr` and the `counter` from `rtl/generic/`. Use the same OBI slave interface block as in the previous exercise, and the same coding conventions as the other files in `rtl/periph/`.
 2. **The SoC.** Instantiate `spi` in `rtl/top/hipv_soc.sv` at slave index `SLAVE_SPI`, and add the four pin ports to the module.
 3. **The board.** Add the ports to `fpga/anvil/top.sv`, and enable the accelerometer pins in `fpga/anvil/Nexys-A7-100T-Master.xdc`. Take the pin locations from the comment lines for `ACL_*` in that file. Remember that `spi.sv` must be added to the file list of the build script.
-4. **The driver.** Write `spi_init`, `spi_cs` and `spi_transfer(byte)` in the BSP (`sw/bsp/`). `spi_transfer` must wait for `BUSY` to go low and return the received byte. The accelerometer driver in Part B is built on these functions.
-
-The input `MISO` comes from outside the FPGA and is not synchronous to the SoC clock. **Synchronize it** before it reaches your logic. Explain in the report where and why.
+4. **The driver.** Write `spi_init`, `spi_cs` and `spi_transfer(byte)` in the BSP (`sw/bsp/`). `spi_transfer` writes the byte to `DATA`, waits for `BUSY` to go low, and returns the received byte by reading `DATA`. The accelerometer driver in Part B is built on these functions.
 
 #### Testing Part A
 
 ```sh
-cd tb/unit/spi && make                  # unit level: the SPI master with a slave model
-cd sw/hw2/spi_check && make run         # SoC level: loopback test from C
+cd tb/unit/spi && make              # unit level: SPI master with a slave model
+cd sw/hw2/spi_check && make run     # SoC level: loopback test from C
 ```
 
 | Test | What it checks |
@@ -282,10 +286,11 @@ cd sw/hw2/spi_check && make run         # SoC level: loopback test from C
 | `test_transfer_all_bytes` | all 256 values go out MSB first on `MOSI`, sampled on rising edges by the slave model |
 | `test_receive` | the slave model sends random bytes, the master receives them correctly |
 | `test_clock_period` | `SCLK` period equals `2 · (DIV + 1)` clock cycles for several values of `DIV`, including 0 |
-| `test_busy_timing` | `BUSY` is high for exactly `16 · (DIV + 1)` cycles |
-| `test_write_while_busy` | a write to `DATA` during a transfer changes nothing |
-| `test_back_to_back` | a new write in the cycle after `BUSY` falls |
-| `test_async_miso` | `MISO` changes asynchronously in the test; the received byte must still be a valid sample |
+| `test_busy_timing` | `BUSY` is high for exactly `16 · (DIV + 1) + 1` cycles, `RX_AVAIL` rises as it falls |
+| `test_rx_buffer` | `RX_AVAIL` is set by a finished transfer, cleared only by a read of `DATA`; an unread byte is replaced by the next one |
+| `test_write_while_busy` | a write during a transfer does not disturb it and waits in the TX buffer; a later write replaces it |
+| `test_back_to_back` | a byte written during a transfer is sent after one idle cycle; `BUSY` stays high in between |
+| `test_async_miso` | `MISO` changes at times that are not aligned with the clock edge; the received bytes must still be right |
 | `sw/hw2/spi_check` | the testbench connects `MOSI` to `MISO`. The program sends every byte value and checks that it receives the same value. |
 
 ### Part B: Communication with the accelerometer
@@ -324,7 +329,7 @@ Look at the timing of one byte in detail in @fig-spi-sensor-zoom. It is the thir
 
 ![The third byte of the burst read. The sensor changes `MISO` after each falling edge of `SCLK`, and the master samples it on the rising edge, in the middle of the bit. `T` is `DIV + 1` clock cycles, so the bit period is `2T`.](../img/spi_sensor_zoom.png){#fig-spi-sensor-zoom width=100%}
 
-Notice that `MISO` is **not** synchronous to the SoC clock. This is why the master synchronizes it and then samples it only at the rising edge of `SCLK`, when the value is stable.
+The sensor changes `MISO` after the falling edge of `SCLK`, and the master samples it at the rising edge, `T` cycles later, when the value is stable.
 
 The registers that you need:
 
@@ -357,7 +362,7 @@ In the default range of ±2 g, one unit is about 16 mg, so a board lying flat re
 
 2. **The program**, in `sw/hw2/accel/main.c`. It initializes the UART, the SPI master and the sensor, and then:
 
-   - prints the identification line, for example `ADXL362 ID: AD 1D F2`. If `accel_init` fails, it prints `ADXL362 ID: ERROR` and stops;
+   - prints the identification line, for example `ADXL362 ID: ad 1d f2` (`print_hex8` prints lowercase hex digits). If `accel_init` fails, it prints `ADXL362 ID: ERROR` and stops;
    - twice a second prints one line with the three axes in signed decimal, in exactly this format: `X=1 Y=-2 Z=64`.
 
    Use `print_hex8` and `print_dec` from the BSP.
@@ -382,7 +387,7 @@ Part B is worth 7 points and is graded on the **real board**. You show the progr
 
 | What is checked | Points |
 |---|---|
-| the identification line shows `AD 1D F2` | 2 |
+| the identification line shows `ad 1d f2` | 2 |
 | the axes follow the board when you tilt it: the right axis, the right sign, the values change smoothly | 3 |
 | the output format is exactly as specified, and the values are updated about twice a second | 1 |
 | the driver is built as specified (`CSN` stays low during a burst read, one transaction for the three axes) | 1 |
@@ -403,7 +408,6 @@ Part B is worth 7 points and is graded on the **real board**. You show the progr
 Submit a PDF of at most **2 pages**. Describe your design choices and the results of your tests. It must contain:
 
 - the answers to the three questions in Task 1,
-- the explanation of the synchronizer for `MISO` in Part A,
 - the explanation of why `CSN` must stay low between the bytes of a transaction in Part B, and the terminal screenshot or photo from the board,
 - a short description of your own tests and the cases they cover,
 - the output of the benchmark of `uart_puts` for the old and the new UART, as a small table.

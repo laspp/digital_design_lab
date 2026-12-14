@@ -6,17 +6,20 @@ export HIPV_DOCKER_IMAGE := $(DOCKER_IMAGE)
 
 all: render
 
-# Render every configured format (html + pdf, per _quarto.yml)
+# Render both formats. Not a plain `quarto render`: the PDF needs the
+# pdf profile (no homework, see _quarto-pdf.yml), the HTML the default one.
+# --no-clean keeps the HTML that the first render put into _book/.
 render:
-	quarto render
+	quarto render --to html
+	quarto render --profile pdf --to pdf --no-clean
 
 # Render HTML only
 html:
 	quarto render --to html
 
-# Render PDF only (uses tectonic, see _quarto.yml)
+# Render PDF only (uses tectonic, see _quarto.yml), without the homework
 pdf:
-	quarto render --to pdf
+	quarto render --profile pdf --to pdf
 
 # Live-reloading local preview server
 preview:

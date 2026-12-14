@@ -23,7 +23,11 @@ There is no single-test/single-chapter render command beyond passing a source fi
 
 ## Structure
 
-- `_quarto.yml` — book project config: chapter list/order and format options (html, pdf). **This file is the single source of truth for chapter order** — a new chapter must be added here or it won't render.
+- `_quarto.yml` — book project config: format options (html, pdf) and the start of the chapter list (preface + lab exercises). **Chapter order is split across three files** — a new chapter must be added in the right one or it won't render:
+  - `_quarto.yml`: parts shared by both outputs (preface, lab exercises).
+  - `_quarto-web.yml` (profile `web`, the default): appends Homework and Appendix for the HTML book.
+  - `_quarto-pdf.yml` (profile `pdf`): appends only the Appendix — the PDF leaves the homework out.
+  Quarto appends a profile's list to the base list (it does not replace it), so a part must not appear in both the base and a profile. Render with `make render` (HTML, then PDF with `--profile pdf --no-clean`); a plain `quarto render` would put the homework into the PDF.
 - `index.qmd` — book preface.
 - `chapters/*.qmd` — one file per lab, migrated from `digital_design_labwork/<NN>_lab/*.md`. Filenames are `NN-slug.qmd` where `NN` matches the lab folder number (not necessarily the number embedded in the original filename — e.g. lab 6's source file is literally named `05-UART.md`, but it's folder `06_lab`; the chapter is named `06-uart.qmd` after the folder, not the source filename).
 - `img/` — copied verbatim from `digital_design_labwork/img/` (flat, ~21MB, one subfolder `rigol_exe/`). Chapters reference images with `../img/...`, unchanged from the original relative depth.

@@ -1,0 +1,12 @@
+# Profile "web" (the default): HTML book with homework and appendix.
+# Appended to book.chapters in _quarto.yml.
+book:
+  chapters:
+    - part: "Homework"
+      chapters:
+        - chapters/hw1.qmd
+        - chapters/hw2.qmd
+    - part: "Appendix"
+      chapters:
+        - chapters/appendix-oscilloscope.qmd
+        - chapters/appendix-project-assignments.qmd

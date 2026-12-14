@@ -22,9 +22,15 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
           sudo mv tectonic /usr/local/bin/
 
-      - name: Render and Publish
+      # HTML with the default profile, PDF with the pdf profile (no
+      # homework); see the render target in the Makefile
+      - name: Render HTML and PDF
+        run: make render
+
+      - name: Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
+          render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

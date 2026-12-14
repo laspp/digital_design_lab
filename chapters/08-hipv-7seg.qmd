@@ -162,7 +162,7 @@ The HIPV testbenches are written in [cocotb](https://www.cocotb.org): the tests 
 The testbenches, and `make run` in Step 5, are written in cocotb, a Python library. If you installed the tools natively, cocotb lives in the Python environment where you ran `pip install -r requirements.txt`, and that environment must be **active in every new terminal** before you run `make`:
 
 ```bash
-source ~/opt/verif/bin/activate          # if you made a venv, e.g. python3 -m venv .venv
+source ~/opt/verif/bin/activate          # your own environment
 python3 -c "import cocotb; print(cocotb.__version__)"   # must print 2.x
 ```
 
@@ -173,7 +173,7 @@ In the Docker container (`make docker-shell`) there is nothing to activate. The 
 On classroom machines, the Python environment is in `/opt/cocotb/venv/bin/activate`:
 
 ```bash
-source /opt/cocotb/venv/bin/activate         # if you made a venv, e.g. python3 -m venv .venv
+source /opt/cocotb/venv/bin/activate     # classroom machines
 python3 -c "import cocotb; print(cocotb.__version__)"   # must print 2.x
 ```
 :::
@@ -208,10 +208,11 @@ Be careful with the `Makefile`: this one belongs in `tb/unit/seg7/`. The other `
 The `Makefile` tells cocotb what to simulate. It is short, and every line matters:
 
 ```make
-TOPLEVEL_DIR := $(abspath ../../..)          # repository root, from tb/unit/seg7/
+# repository root, three levels up from tb/unit/seg7/
+TOPLEVEL_DIR := $(abspath ../../..)
 
-TOPLEVEL = seg7                              # the module under test
-MODULE   = test_seg7                         # the Python file with the tests, without .py
+TOPLEVEL = seg7          # the module under test
+MODULE   = test_seg7     # the Python file with the tests, without .py
 
 VERILOG_SOURCES = $(TOPLEVEL_DIR)/config/periph.vlt \
                   $(TOPLEVEL_DIR)/rtl/generic/flopenr.sv \
@@ -333,7 +334,8 @@ In `rtl/interconnect/obi_decoder.sv`, add one line next to the other peripherals
 
 ```systemverilog
   if (UART_SIZE  != 32'd1 << PERIPH_LSB || TIMER_SIZE != 32'd1 << PERIPH_LSB ||
-      GPIO_SIZE  != 32'd1 << PERIPH_LSB || SEG7_SIZE  != 32'd1 << PERIPH_LSB) begin : gen_check_periph
+      GPIO_SIZE  != 32'd1 << PERIPH_LSB ||
+      SEG7_SIZE  != 32'd1 << PERIPH_LSB) begin : gen_check_periph
 ```
 
 If you forget the `SlaveSel` line, the package and the crossbar know about slave 5, but no address ever selects it. Every access to `0x2000_3000` is then answered as an unmapped address.

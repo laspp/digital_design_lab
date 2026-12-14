@@ -33,7 +33,7 @@ def loop(name, text):
 
 # IDLE -> LOW (straight, middle)
 arrow((pos["IDLE"][0] + R, Y), (pos["LOW"][0] - R, Y))
-label(36, Y + 8.5, "write to DATA and BUSY = 0\n---\nTxShift <- data\nBit <- 0, Cnt <- 0")
+label(36, Y + 8.5, "Start (byte in TX buffer)\n---\nTxShift <- byte, empty TX buffer\nBit <- 0, Cnt <- 0")
 # LOW -> HIGH (upper straight)
 arrow((pos["LOW"][0] + R, Y + 3), (pos["HIGH"][0] - R, Y + 3))
 label(82, Y + 10, "Cnt = DIV\n---\nSCLK <- 1, sample MISO\nCnt <- 0")
@@ -42,9 +42,9 @@ arrow((pos["HIGH"][0] - R, Y - 3), (pos["LOW"][0] + R, Y - 3))
 label(82, Y - 10.5, "Cnt = DIV and Bit != 7\n---\nSCLK <- 0, shift TxShift\nBit <- Bit + 1, Cnt <- 0")
 # HIGH -> IDLE (long arc below)
 arrow((pos["HIGH"][0] - 3, Y - R), (pos["IDLE"][0] + 3, Y - R), -0.4)
-label(59, -10, "Cnt = DIV and Bit = 7\n---\nSCLK <- 0, BUSY <- 0, DONE <- 1, RxData <- received byte")
+label(59, -10, "Cnt = DIV and Bit = 7\n---\nSCLK <- 0, Done: RX buffer <- received byte")
 
-loop("IDLE", "no write to DATA")
+loop("IDLE", "TX buffer empty")
 loop("LOW", "Cnt != DIV\nCnt <- Cnt + 1")
 loop("HIGH", "Cnt != DIV\nCnt <- Cnt + 1")
 

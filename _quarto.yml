@@ -2,6 +2,14 @@ project:
   type: book
   output-dir: _book
 
+# Two profiles share this file and append the rest of the chapter list:
+#   web (default) -> _quarto-web.yml: homework and appendix
+#   pdf           -> _quarto-pdf.yml: appendix only (no homework)
+# `make pdf` renders with --profile pdf.
+profile:
+  group:
+    - [web, pdf]
+
 book:
   title: "Digital Design Lab"
   author: "Ratko Pilipović"
@@ -19,14 +27,7 @@ book:
         - chapters/07-hipv-soc.qmd
         - chapters/08-hipv-7seg.qmd
       #  - chapters/09-soc-verification.qmd
-    - part: "Homework"
-      chapters:
-        - chapters/hw1.qmd
-      #  - chapters/hw2.qmd
-    - part: "Appendix"
-      chapters:
-        - chapters/appendix-oscilloscope.qmd
-        - chapters/appendix-project-assignments.qmd
+    # the remaining parts come from the profile: _quarto-web.yml, _quarto-pdf.yml
 
 format:
   html:
@@ -35,3 +36,25 @@ format:
   pdf:
     documentclass: scrbook
     pdf-engine: tectonic
+    # A4 paper, normal margins (2.54 cm on every side)
+    papersize: a4
+    geometry:
+      - a4paper
+      - margin=2.54cm
+    # Latin Modern Mono lacks box-drawing characters (folder trees) and
+    # check marks; DejaVu Sans Mono has them.
+    monofont: "DejaVu Sans Mono"
+    monofontoptions:
+      - Scale=MatchLowercase
+    # symbols that the body font lacks, mapped to LaTeX's own
+    include-in-header:
+      text: |
+        \usepackage{newunicodechar}
+        \newunicodechar{≠}{\ensuremath{\neq}}
+        \newunicodechar{≥}{\ensuremath{\geq}}
+        \newunicodechar{⁶}{\textsuperscript{6}}
+        % code blocks: smaller font, and long lines wrap at a space
+        % instead of running off the page
+        \usepackage{fvextra}
+        \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small,breaklines}
+        \renewenvironment{verbatim}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\small,breaklines]}{\end{Verbatim}}
