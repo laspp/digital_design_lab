@@ -222,6 +222,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/hw2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -236,13 +242,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendix-oscilloscope.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
   </div>
 </li>
       </ul>
@@ -590,12 +596,12 @@ Activate your Python environment first
 </div>
 <div class="callout-body-container callout-body">
 <p>The testbenches, and <code>make run</code> in Step 5, are written in cocotb, a Python library. If you installed the tools natively, cocotb lives in the Python environment where you ran <code>pip install -r requirements.txt</code>, and that environment must be <strong>active in every new terminal</strong> before you run <code>make</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/opt/verif/bin/activate          <span class="co"># if you made a venv, e.g. python3 -m venv .venv</span></span>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/opt/verif/bin/activate          <span class="co"># your own environment</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"import cocotb; print(cocotb.__version__)"</span>   <span class="co"># must print 2.x</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>If you forget, the run stops with <code>ModuleNotFoundError: No module named 'cocotb'</code> or <code>cocotb-config: command not found</code>. That is not a bug in your design: activate the environment and run <code>make</code> again.</p>
 <p>In the Docker container (<code>make docker-shell</code>) there is nothing to activate. The image puts its cocotb environment on the <code>PATH</code> already.</p>
 <p>On classroom machines, the Python environment is in <code>/opt/cocotb/venv/bin/activate</code>:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> /opt/cocotb/venv/bin/activate         <span class="co"># if you made a venv, e.g. python3 -m venv .venv</span></span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> /opt/cocotb/venv/bin/activate     <span class="co"># classroom machines</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"import cocotb; print(cocotb.__version__)"</span>   <span class="co"># must print 2.x</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
@@ -620,10 +626,11 @@ Activate your Python environment first
 <section id="the-makefile" class="level3" data-number="8.3.2">
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="the-makefile"><span class="header-section-number">8.3.2</span> The Makefile</h3>
 <p>The <code>Makefile</code> tells cocotb what to simulate. It is short, and every line matters:</p>
-<pre class="make"><code>TOPLEVEL_DIR := $(abspath ../../..)          # repository root, from tb/unit/seg7/
+<pre class="make"><code># repository root, three levels up from tb/unit/seg7/
+TOPLEVEL_DIR := $(abspath ../../..)
 
-TOPLEVEL = seg7                              # the module under test
-MODULE   = test_seg7                         # the Python file with the tests, without .py
+TOPLEVEL = seg7          # the module under test
+MODULE   = test_seg7     # the Python file with the tests, without .py
 
 VERILOG_SOURCES = $(TOPLEVEL_DIR)/config/periph.vlt \
                   $(TOPLEVEL_DIR)/rtl/generic/flopenr.sv \
@@ -777,7 +784,8 @@ include $(TOPLEVEL_DIR)/tb/common/Makefile.include</code></pre>
 <div class="sourceCode" id="cb14"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>    SlaveSel[SLAVE_SEG7]  = (Addr[<span class="dv">31</span>:PERIPH_LSB] == SEG7_BASE[<span class="dv">31</span>:PERIPH_LSB]);</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><code>PERIPH_LSB</code> is 12, so the line compares <code>Addr[31:12]</code>, which is right for a 4 KiB region. At the end of the file, add <code>SEG7_SIZE</code> to the elaboration-time check that every peripheral region matches <code>PERIPH_LSB</code>:</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>  <span class="kw">if</span> (UART_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB || TIMER_SIZE != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB ||</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>      GPIO_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB || SEG7_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB) <span class="kw">begin :</span><span class="dt"> </span><span class="kw">gen_check_periph</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>      GPIO_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB ||</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>      SEG7_SIZE  != <span class="bn">32'd1</span> &lt;&lt; PERIPH_LSB) <span class="kw">begin :</span><span class="dt"> </span><span class="kw">gen_check_periph</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>If you forget the <code>SlaveSel</code> line, the package and the crossbar know about slave 5, but no address ever selects it. Every access to <code>0x2000_3000</code> is then answered as an unmapped address.</p>
 </section>
 <section id="soc-top-level" class="level3" data-number="8.4.3">

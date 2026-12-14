@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>11&nbsp; Project Assignments: HIPV SoC – Digital Design Lab</title>
+<title>12&nbsp; Project Assignments: HIPV SoC – Digital Design Lab</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -81,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix-oscilloscope.html">Appendix</a></li><li class="breadcrumb-item"><a href="../chapters/appendix-project-assignments.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix-oscilloscope.html">Appendix</a></li><li class="breadcrumb-item"><a href="../chapters/appendix-project-assignments.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -186,6 +186,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/hw2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -200,13 +206,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendix-oscilloscope.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
   </div>
 </li>
       </ul>
@@ -221,24 +227,24 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#assignment-2-i²c-master-controller" id="toc-assignment-2-i²c-master-controller" class="nav-link active" data-scroll-target="#assignment-2-i²c-master-controller"><span class="header-section-number">11.1</span> Assignment 2: I²C master controller</a></li>
-  <li><a href="#taken-assignment-3-keyboard-controller" id="toc-taken-assignment-3-keyboard-controller" class="nav-link" data-scroll-target="#taken-assignment-3-keyboard-controller"><span class="header-section-number">11.2</span> (TAKEN) Assignment 3: Keyboard controller</a></li>
-  <li><a href="#assignment-4-audio-subsystem" id="toc-assignment-4-audio-subsystem" class="nav-link" data-scroll-target="#assignment-4-audio-subsystem"><span class="header-section-number">11.3</span> Assignment 4: Audio subsystem</a></li>
-  <li><a href="#assignment-5-sd-card-controller" id="toc-assignment-5-sd-card-controller" class="nav-link" data-scroll-target="#assignment-5-sd-card-controller"><span class="header-section-number">11.4</span> Assignment 5: SD card controller</a></li>
-  <li><a href="#assignment-6-quad-spi-flash-controller" id="toc-assignment-6-quad-spi-flash-controller" class="nav-link" data-scroll-target="#assignment-6-quad-spi-flash-controller"><span class="header-section-number">11.5</span> Assignment 6: Quad-SPI flash controller</a></li>
-  <li><a href="#assignment-7-dma-engine" id="toc-assignment-7-dma-engine" class="nav-link" data-scroll-target="#assignment-7-dma-engine"><span class="header-section-number">11.6</span> Assignment 7: DMA engine</a></li>
-  <li><a href="#assignment-8-crc-and-hash-accelerator" id="toc-assignment-8-crc-and-hash-accelerator" class="nav-link" data-scroll-target="#assignment-8-crc-and-hash-accelerator"><span class="header-section-number">11.7</span> Assignment 8: CRC and hash accelerator</a></li>
-  <li><a href="#assignment-9-trace-buffer" id="toc-assignment-9-trace-buffer" class="nav-link" data-scroll-target="#assignment-9-trace-buffer"><span class="header-section-number">11.8</span> Assignment 9: Trace buffer</a></li>
-  <li><a href="#assignment-10-your-project-idea" id="toc-assignment-10-your-project-idea" class="nav-link" data-scroll-target="#assignment-10-your-project-idea"><span class="header-section-number">11.9</span> Assignment 10: Your project idea</a></li>
+  <li><a href="#assignment-2-i²c-master-controller" id="toc-assignment-2-i²c-master-controller" class="nav-link active" data-scroll-target="#assignment-2-i²c-master-controller"><span class="header-section-number">12.1</span> Assignment 2: I²C master controller</a></li>
+  <li><a href="#taken-assignment-3-keyboard-controller" id="toc-taken-assignment-3-keyboard-controller" class="nav-link" data-scroll-target="#taken-assignment-3-keyboard-controller"><span class="header-section-number">12.2</span> (TAKEN) Assignment 3: Keyboard controller</a></li>
+  <li><a href="#assignment-4-audio-subsystem" id="toc-assignment-4-audio-subsystem" class="nav-link" data-scroll-target="#assignment-4-audio-subsystem"><span class="header-section-number">12.3</span> Assignment 4: Audio subsystem</a></li>
+  <li><a href="#assignment-5-sd-card-controller" id="toc-assignment-5-sd-card-controller" class="nav-link" data-scroll-target="#assignment-5-sd-card-controller"><span class="header-section-number">12.4</span> Assignment 5: SD card controller</a></li>
+  <li><a href="#assignment-6-quad-spi-flash-controller" id="toc-assignment-6-quad-spi-flash-controller" class="nav-link" data-scroll-target="#assignment-6-quad-spi-flash-controller"><span class="header-section-number">12.5</span> Assignment 6: Quad-SPI flash controller</a></li>
+  <li><a href="#assignment-7-dma-engine" id="toc-assignment-7-dma-engine" class="nav-link" data-scroll-target="#assignment-7-dma-engine"><span class="header-section-number">12.6</span> Assignment 7: DMA engine</a></li>
+  <li><a href="#assignment-8-crc-and-hash-accelerator" id="toc-assignment-8-crc-and-hash-accelerator" class="nav-link" data-scroll-target="#assignment-8-crc-and-hash-accelerator"><span class="header-section-number">12.7</span> Assignment 8: CRC and hash accelerator</a></li>
+  <li><a href="#assignment-9-trace-buffer" id="toc-assignment-9-trace-buffer" class="nav-link" data-scroll-target="#assignment-9-trace-buffer"><span class="header-section-number">12.8</span> Assignment 9: Trace buffer</a></li>
+  <li><a href="#assignment-10-your-project-idea" id="toc-assignment-10-your-project-idea" class="nav-link" data-scroll-target="#assignment-10-your-project-idea"><span class="header-section-number">12.9</span> Assignment 10: Your project idea</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix-oscilloscope.html">Appendix</a></li><li class="breadcrumb-item"><a href="../chapters/appendix-project-assignments.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix-oscilloscope.html">Appendix</a></li><li class="breadcrumb-item"><a href="../chapters/appendix-project-assignments.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-project-assignments" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></h1>
+<h1 class="title"><span id="sec-project-assignments" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></h1>
 </div>
 
 
@@ -278,8 +284,8 @@ Important
 <li>The peripheral must be your own RTL. Xilinx IP cores and third-party HDL are not allowed.</li>
 <li>Groups have up to 2 students.</li>
 </ul>
-<section id="assignment-2-i²c-master-controller" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="assignment-2-i²c-master-controller"><span class="header-section-number">11.1</span> Assignment 2: I²C master controller</h2>
+<section id="assignment-2-i²c-master-controller" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="assignment-2-i²c-master-controller"><span class="header-section-number">12.1</span> Assignment 2: I²C master controller</h2>
 <p>Implement an I²C master peripheral and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
 <ul>
 <li>Standard mode (100 kHz) and fast mode (400 kHz), selected by a clock divider.</li>
@@ -291,8 +297,8 @@ Important
 <li>A driver for the core and an application that reads the onboard ADT7420 temperature sensor and prints degrees Celsius over the UART.</li>
 </ul>
 </section>
-<section id="taken-assignment-3-keyboard-controller" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="taken-assignment-3-keyboard-controller"><span class="header-section-number">11.2</span> (TAKEN) Assignment 3: Keyboard controller</h2>
+<section id="taken-assignment-3-keyboard-controller" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="taken-assignment-3-keyboard-controller"><span class="header-section-number">12.2</span> (TAKEN) Assignment 3: Keyboard controller</h2>
 <p>Implement a keyboard controller and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
 <ul>
 <li>A PS/2 protocol receiver for 11-bit frames, with data sampled on the falling edge of the keyboard clock, and parity and framing checks.</li>
@@ -303,8 +309,8 @@ Important
 <li>A driver for the core and an interactive application. The application echoes keystrokes over the UART and implements a small command interpreter (<code>led on</code>, <code>temp</code>, <code>help</code>).</li>
 </ul>
 </section>
-<section id="assignment-4-audio-subsystem" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="assignment-4-audio-subsystem"><span class="header-section-number">11.3</span> Assignment 4: Audio subsystem</h2>
+<section id="assignment-4-audio-subsystem" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="assignment-4-audio-subsystem"><span class="header-section-number">12.3</span> Assignment 4: Audio subsystem</h2>
 <p>Implement an audio subsystem and integrate it into the HIPV SoC. The subsystem should have the following functionality:</p>
 <ul>
 <li>An audio buffer in block RAM, large enough to hold one short recording, loaded by the CPU through a memory-mapped window.</li>
@@ -316,8 +322,8 @@ Important
 <li>A driver for the core and an application that loads a waveform generated in C and plays it back. The slide switches select the sample rate and the filter bypass.</li>
 </ul>
 </section>
-<section id="assignment-5-sd-card-controller" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="assignment-5-sd-card-controller"><span class="header-section-number">11.4</span> Assignment 5: SD card controller</h2>
+<section id="assignment-5-sd-card-controller" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="assignment-5-sd-card-controller"><span class="header-section-number">12.4</span> Assignment 5: SD card controller</h2>
 <p>Implement an SD card controller and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
 <ul>
 <li>The SPI-mode SD protocol, with the full initialisation sequence (CMD0, CMD8, ACMD41, CMD58), including the switch from 400 kHz to the fast clock.</li>
@@ -329,8 +335,8 @@ Important
 <li>A driver for the core and an application that reads the master boot record, prints the partition table over the UART, and reads a named file from a FAT16/32 filesystem. A read-only FAT parser in C is part of the assignment.</li>
 </ul>
 </section>
-<section id="assignment-6-quad-spi-flash-controller" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="assignment-6-quad-spi-flash-controller"><span class="header-section-number">11.5</span> Assignment 6: Quad-SPI flash controller</h2>
+<section id="assignment-6-quad-spi-flash-controller" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="assignment-6-quad-spi-flash-controller"><span class="header-section-number">12.5</span> Assignment 6: Quad-SPI flash controller</h2>
 <p>Implement a Quad-SPI flash controller and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
 <ul>
 <li>Single-SPI command mode for the housekeeping commands: read JEDEC ID (0x9F), read status, write enable, sector erase and page program.</li>
@@ -354,8 +360,8 @@ Warning
 </div>
 </div>
 </section>
-<section id="assignment-7-dma-engine" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="assignment-7-dma-engine"><span class="header-section-number">11.6</span> Assignment 7: DMA engine</h2>
+<section id="assignment-7-dma-engine" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="assignment-7-dma-engine"><span class="header-section-number">12.6</span> Assignment 7: DMA engine</h2>
 <p>Implement a DMA engine and integrate it into the HIPV SoC. The engine should have the following functionality:</p>
 <ul>
 <li>An OBI slave port for its registers and an OBI master port for moving data. This makes it the third master on the crossbar, so <code>NUM_MASTERS</code> and the arbiter instantiation change as well.</li>
@@ -380,8 +386,8 @@ Note
 </div>
 </div>
 </section>
-<section id="assignment-8-crc-and-hash-accelerator" class="level2" data-number="11.7">
-<h2 data-number="11.7" class="anchored" data-anchor-id="assignment-8-crc-and-hash-accelerator"><span class="header-section-number">11.7</span> Assignment 8: CRC and hash accelerator</h2>
+<section id="assignment-8-crc-and-hash-accelerator" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="assignment-8-crc-and-hash-accelerator"><span class="header-section-number">12.7</span> Assignment 8: CRC and hash accelerator</h2>
 <p>Implement a data-integrity accelerator and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
 <ul>
 <li>CRC-32 (the Ethernet/zlib polynomial) and CRC-16-CCITT, selectable via MMIO.</li>
@@ -392,8 +398,8 @@ Note
 <li>A driver for the core and an application that computes the CRC of a block of memory in hardware and in software, checks that they agree, and times both. Report the cost in LUTs from the synthesis log.</li>
 </ul>
 </section>
-<section id="assignment-9-trace-buffer" class="level2" data-number="11.8">
-<h2 data-number="11.8" class="anchored" data-anchor-id="assignment-9-trace-buffer"><span class="header-section-number">11.8</span> Assignment 9: Trace buffer</h2>
+<section id="assignment-9-trace-buffer" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="assignment-9-trace-buffer"><span class="header-section-number">12.8</span> Assignment 9: Trace buffer</h2>
 <p>Implement an on-chip trace buffer, a miniature logic analyser, and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
 <ul>
 <li>A capture buffer in block RAM that records a configurable set of signals once per clock cycle, readable by the CPU through a memory-mapped window.</li>
@@ -405,8 +411,8 @@ Note
 <li>A driver for the core and an application that captures the fetch handshake around a taken branch and dumps the buffer over the UART. A host script that converts the dump into a VCD file for GTKWave is part of the deliverable. The captured waveform must match the Verilator simulation of the same program.</li>
 </ul>
 </section>
-<section id="assignment-10-your-project-idea" class="level2" data-number="11.9">
-<h2 data-number="11.9" class="anchored" data-anchor-id="assignment-10-your-project-idea"><span class="header-section-number">11.9</span> Assignment 10: Your project idea</h2>
+<section id="assignment-10-your-project-idea" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="assignment-10-your-project-idea"><span class="header-section-number">12.9</span> Assignment 10: Your project idea</h2>
 <p>Propose your own peripheral or extension for the HIPV SoC. The instructor must approve the proposal before you start. The proposal must state what the peripheral does, its register map, how you will verify it, and what the hardware demo will be.</p>
 <p>Ideas that would be accepted:</p>
 <ul>
@@ -828,7 +834,7 @@ Note
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/appendix-oscilloscope.html" class="pagination-link" aria-label="Appendix: Using the Oscilloscope and Signal Generator">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>9&nbsp; Homework 2: Extending the HIPV SoC – Digital Design Lab</title>
+<title>10&nbsp; Homework 2: Extending the HIPV SoC – Digital Design Lab</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -117,7 +117,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/hw1.html">Homework</a></li><li class="breadcrumb-item"><a href="../chapters/hw2.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/hw1.html">Homework</a></li><li class="breadcrumb-item"><a href="../chapters/hw2.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -199,6 +199,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Seventh laboratory exercise: HIPV SoC tutorial</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-hipv-7seg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -213,13 +219,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/hw1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/hw2.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></span></a>
   </div>
 </li>
       </ul>
@@ -236,7 +242,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendix-oscilloscope.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
   </div>
 </li>
       </ul>
@@ -251,37 +263,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start"><span class="header-section-number">9.1</span> Before you start</a></li>
-  <li><a href="#what-is-provided" id="toc-what-is-provided" class="nav-link" data-scroll-target="#what-is-provided"><span class="header-section-number">9.2</span> What is provided</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start"><span class="header-section-number">10.1</span> Before you start</a></li>
+  <li><a href="#what-is-provided" id="toc-what-is-provided" class="nav-link" data-scroll-target="#what-is-provided"><span class="header-section-number">10.2</span> What is provided</a>
   <ul class="collapse">
-  <li><a href="#where-to-change-the-code" id="toc-where-to-change-the-code" class="nav-link" data-scroll-target="#where-to-change-the-code"><span class="header-section-number">9.2.1</span> Where to change the code</a></li>
+  <li><a href="#where-to-change-the-code" id="toc-where-to-change-the-code" class="nav-link" data-scroll-target="#where-to-change-the-code"><span class="header-section-number">10.2.1</span> Where to change the code</a></li>
   </ul></li>
-  <li><a href="#task-1-uart-with-fifos" id="toc-task-1-uart-with-fifos" class="nav-link" data-scroll-target="#task-1-uart-with-fifos"><span class="header-section-number">9.3</span> Task 1: UART with FIFOs</a>
+  <li><a href="#task-1-uart-with-fifos" id="toc-task-1-uart-with-fifos" class="nav-link" data-scroll-target="#task-1-uart-with-fifos"><span class="header-section-number">10.3</span> Task 1: UART with FIFOs</a>
   <ul class="collapse">
-  <li><a href="#the-problem" id="toc-the-problem" class="nav-link" data-scroll-target="#the-problem"><span class="header-section-number">9.3.1</span> The problem</a></li>
-  <li><a href="#the-fifo-module" id="toc-the-fifo-module" class="nav-link" data-scroll-target="#the-fifo-module"><span class="header-section-number">9.3.2</span> The FIFO module</a></li>
-  <li><a href="#the-new-uart-registers" id="toc-the-new-uart-registers" class="nav-link" data-scroll-target="#the-new-uart-registers"><span class="header-section-number">9.3.3</span> The new UART registers</a></li>
-  <li><a href="#what-to-change" id="toc-what-to-change" class="nav-link" data-scroll-target="#what-to-change"><span class="header-section-number">9.3.4</span> What to change</a></li>
-  <li><a href="#testing-task-1" id="toc-testing-task-1" class="nav-link" data-scroll-target="#testing-task-1"><span class="header-section-number">9.3.5</span> Testing Task 1</a></li>
+  <li><a href="#the-problem" id="toc-the-problem" class="nav-link" data-scroll-target="#the-problem"><span class="header-section-number">10.3.1</span> The problem</a></li>
+  <li><a href="#the-fifo-module" id="toc-the-fifo-module" class="nav-link" data-scroll-target="#the-fifo-module"><span class="header-section-number">10.3.2</span> The FIFO module</a></li>
+  <li><a href="#the-new-uart-registers" id="toc-the-new-uart-registers" class="nav-link" data-scroll-target="#the-new-uart-registers"><span class="header-section-number">10.3.3</span> The new UART registers</a></li>
+  <li><a href="#what-to-change" id="toc-what-to-change" class="nav-link" data-scroll-target="#what-to-change"><span class="header-section-number">10.3.4</span> What to change</a></li>
+  <li><a href="#testing-task-1" id="toc-testing-task-1" class="nav-link" data-scroll-target="#testing-task-1"><span class="header-section-number">10.3.5</span> Testing Task 1</a></li>
   </ul></li>
-  <li><a href="#task-2-spi-master-and-the-accelerometer" id="toc-task-2-spi-master-and-the-accelerometer" class="nav-link" data-scroll-target="#task-2-spi-master-and-the-accelerometer"><span class="header-section-number">9.4</span> Task 2: SPI master and the accelerometer</a>
+  <li><a href="#task-2-spi-master-and-the-accelerometer" id="toc-task-2-spi-master-and-the-accelerometer" class="nav-link" data-scroll-target="#task-2-spi-master-and-the-accelerometer"><span class="header-section-number">10.4</span> Task 2: SPI master and the accelerometer</a>
   <ul class="collapse">
-  <li><a href="#part-a-the-spi-master" id="toc-part-a-the-spi-master" class="nav-link" data-scroll-target="#part-a-the-spi-master"><span class="header-section-number">9.4.1</span> Part A: The SPI master</a></li>
-  <li><a href="#part-b-communication-with-the-accelerometer" id="toc-part-b-communication-with-the-accelerometer" class="nav-link" data-scroll-target="#part-b-communication-with-the-accelerometer"><span class="header-section-number">9.4.2</span> Part B: Communication with the accelerometer</a></li>
+  <li><a href="#part-a-the-spi-master" id="toc-part-a-the-spi-master" class="nav-link" data-scroll-target="#part-a-the-spi-master"><span class="header-section-number">10.4.1</span> Part A: The SPI master</a></li>
+  <li><a href="#part-b-communication-with-the-accelerometer" id="toc-part-b-communication-with-the-accelerometer" class="nav-link" data-scroll-target="#part-b-communication-with-the-accelerometer"><span class="header-section-number">10.4.2</span> Part B: Communication with the accelerometer</a></li>
   </ul></li>
-  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules"><span class="header-section-number">9.5</span> Rules</a></li>
-  <li><a href="#report" id="toc-report" class="nav-link" data-scroll-target="#report"><span class="header-section-number">9.6</span> Report</a></li>
-  <li><a href="#grading" id="toc-grading" class="nav-link" data-scroll-target="#grading"><span class="header-section-number">9.7</span> Grading</a></li>
-  <li><a href="#submission" id="toc-submission" class="nav-link" data-scroll-target="#submission"><span class="header-section-number">9.8</span> Submission</a></li>
+  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules"><span class="header-section-number">10.5</span> Rules</a></li>
+  <li><a href="#report" id="toc-report" class="nav-link" data-scroll-target="#report"><span class="header-section-number">10.6</span> Report</a></li>
+  <li><a href="#grading" id="toc-grading" class="nav-link" data-scroll-target="#grading"><span class="header-section-number">10.7</span> Grading</a></li>
+  <li><a href="#submission" id="toc-submission" class="nav-link" data-scroll-target="#submission"><span class="header-section-number">10.8</span> Submission</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/hw1.html">Homework</a></li><li class="breadcrumb-item"><a href="../chapters/hw2.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/hw1.html">Homework</a></li><li class="breadcrumb-item"><a href="../chapters/hw2.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-hw2" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></span></h1>
+<h1 class="title"><span id="sec-hw2" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Homework 2: Extending the HIPV SoC</span></span></h1>
 </div>
 
 
@@ -317,11 +329,11 @@ Homework
 <p>This is a graded homework (30 points), not a lab exercise. The code lives in the <code>HIPV-SoC</code> repository, branch <code>hw2-student</code>.</p>
 </div>
 </div>
-<section id="before-you-start" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="before-you-start"><span class="header-section-number">9.1</span> Before you start</h2>
+<section id="before-you-start" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="before-you-start"><span class="header-section-number">10.1</span> Before you start</h2>
 <p><strong>1. Update Anvil.</strong> Run <code>anvil update</code> once on your own computer. On the classroom computers you cannot do this; use the classroom patch from the <a href="../chapters/01-tools-intro.html">Tools introduction</a>.</p>
 <p><strong>2. Get the <code>hw2-student</code> branch.</strong></p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="op">&lt;</span>HIPV-SoC repository URL<span class="op">&gt;</span>     <span class="co"># skip if you already have a clone</span></span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/RatkoFri/HIPV-SoC.git     <span class="co"># skip if you already have a clone</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> HIPV-SoC</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout hw2-student                <span class="co"># or: git switch hw2-student</span></span>
@@ -340,8 +352,8 @@ Homework
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/soc <span class="kw">&amp;&amp;</span> <span class="fu">make</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/fpga <span class="kw">&amp;&amp;</span> <span class="fu">make</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
-<section id="what-is-provided" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="what-is-provided"><span class="header-section-number">9.2</span> What is provided</h2>
+<section id="what-is-provided" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="what-is-provided"><span class="header-section-number">10.2</span> What is provided</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -363,56 +375,60 @@ Homework
 <td>Testbench for the <code>fifo</code> module</td>
 </tr>
 <tr class="odd">
+<td><code>rtl/periph/spi.sv</code></td>
+<td>Task 2 draft of the SPI peripheral: the <strong>fixed ports</strong> of <code>spi</code>, the OBI slave interface, and the suggested <code>spibuffer</code>, <code>spiengine</code> and <code>spictrl</code> modules with numbered <code>TODO</code> blocks</td>
+</tr>
+<tr class="even">
 <td><code>tb/unit/uart/</code></td>
 <td>Testbench for the UART register interface, with a host-side serial model</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>tb/unit/spi/</code></td>
 <td>Testbench for the SPI master, with a Python SPI slave model</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>tb/common/spi_slave.py</code></td>
 <td>The SPI slave model, so that you can reuse it in your own tests</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>sw/hw2/uart_check/</code></td>
 <td>Self-checking C program for Task 1, run on the SoC</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>sw/hw2/spi_check/</code></td>
 <td>Self-checking C program for Task 2, run on the SoC with MOSI connected to MISO</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>sw/hw2/accel/</code></td>
 <td>Skeleton of the accelerometer program (Part B). It runs on the SoC in simulation, against a model of the sensor, and on the real board.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>tb/common/adxl362_model.py</code></td>
 <td>Python model of the ADXL362, used by the testbench of <code>sw/hw2/accel</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>fpga/anvil/Nexys-A7-100T-Master.xdc</code></td>
 <td>Already contains the accelerometer pin names, which you enable in Task 2</td>
 </tr>
 </tbody>
 </table>
-<section id="where-to-change-the-code" class="level3" data-number="9.2.1">
-<h3 data-number="9.2.1" class="anchored" data-anchor-id="where-to-change-the-code"><span class="header-section-number">9.2.1</span> Where to change the code</h3>
+<section id="where-to-change-the-code" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="where-to-change-the-code"><span class="header-section-number">10.2.1</span> Where to change the code</h3>
 <p>Every place you have to change is marked in the source with a comment starting with <code>HW2 Task 1</code> or <code>HW2 Task 2</code>. The comments say <em>where</em> to work, not <em>what</em> to write. List them with:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rn</span> <span class="st">"HW2 Task"</span> config rtl fpga sw</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>If you add another RTL file, add it to the <code>VERILOG_SOURCES</code> of every testbench that needs it (<code>tb/unit/*</code>, <code>tb/soc</code>, <code>tb/fpga</code>), and to the <code>RTL</code> list in <code>scripts/anvil_flow.py</code>. The build script does not search for sources.</p>
 <hr>
 </section>
 </section>
-<section id="task-1-uart-with-fifos" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="task-1-uart-with-fifos"><span class="header-section-number">9.3</span> Task 1: UART with FIFOs</h2>
-<section id="the-problem" class="level3" data-number="9.3.1">
-<h3 data-number="9.3.1" class="anchored" data-anchor-id="the-problem"><span class="header-section-number">9.3.1</span> The problem</h3>
+<section id="task-1-uart-with-fifos" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="task-1-uart-with-fifos"><span class="header-section-number">10.3</span> Task 1: UART with FIFOs</h2>
+<section id="the-problem" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="the-problem"><span class="header-section-number">10.3.1</span> The problem</h3>
 <p>The UART of the SoC receives one byte at a time and keeps it in a one-byte buffer until the program reads it. If a second byte arrives before the first is read, the first is lost. In the other direction, the program must wait until the transmitter is empty before it may write the next byte, so printing a 40-character line keeps the processor busy for the whole time of the transfer, which is about 0.5 ms for each character at 19200 baud (10 bits per frame).</p>
 <p>A <strong>FIFO</strong> (first in, first out buffer) decouples the two sides. The program writes characters into the transmit FIFO and carries on. The transmitter takes them out one by one. In the receive direction the receiver puts characters into the receive FIFO, and the program reads them when it has time.</p>
 </section>
-<section id="the-fifo-module" class="level3" data-number="9.3.2">
-<h3 data-number="9.3.2" class="anchored" data-anchor-id="the-fifo-module"><span class="header-section-number">9.3.2</span> The FIFO module</h3>
+<section id="the-fifo-module" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="the-fifo-module"><span class="header-section-number">10.3.2</span> The FIFO module</h3>
 <p>Write <code>fifo.sv</code> with the following fixed interface:</p>
 <table class="caption-top table">
 <colgroup>
@@ -480,8 +496,8 @@ Homework
 <li>After <code>reset</code> the FIFO is empty.</li>
 </ul>
 </section>
-<section id="the-new-uart-registers" class="level3" data-number="9.3.3">
-<h3 data-number="9.3.3" class="anchored" data-anchor-id="the-new-uart-registers"><span class="header-section-number">9.3.3</span> The new UART registers</h3>
+<section id="the-new-uart-registers" class="level3" data-number="10.3.3">
+<h3 data-number="10.3.3" class="anchored" data-anchor-id="the-new-uart-registers"><span class="header-section-number">10.3.3</span> The new UART registers</h3>
 <p>The register map of the UART keeps its first five registers. <code>TX</code> and <code>RX</code> now access the FIFOs, <code>STATUS</code> has new bits, and one register is added:</p>
 <table class="caption-top table">
 <colgroup>
@@ -510,7 +526,7 @@ Homework
 <tr class="odd">
 <td><code>0x08</code></td>
 <td><code>TX</code></td>
-<td><strong>Write:</strong> put bits 7:0 into the TX FIFO. If the FIFO is full, the byte is dropped and <code>TX_OVERFLOW</code> is set. <strong>Read:</strong> returns 0.</td>
+<td><strong>Write:</strong> put bits 7:0 into the TX FIFO. If the FIFO is full, the byte is dropped and <code>TX_OVERFLOW</code> is set. The transmitter takes the first byte out of the FIFO at once, so an idle UART accepts 17 writes in a row (one being sent, 16 waiting) before it drops one. <strong>Read:</strong> returns 0.</td>
 </tr>
 <tr class="even">
 <td><code>0x0C</code></td>
@@ -578,8 +594,8 @@ Homework
 </table>
 <p>Bits 0 and 1 keep their old meaning, so programs that only use them keep working.</p>
 </section>
-<section id="what-to-change" class="level3" data-number="9.3.4">
-<h3 data-number="9.3.4" class="anchored" data-anchor-id="what-to-change"><span class="header-section-number">9.3.4</span> What to change</h3>
+<section id="what-to-change" class="level3" data-number="10.3.4">
+<h3 data-number="10.3.4" class="anchored" data-anchor-id="what-to-change"><span class="header-section-number">10.3.4</span> What to change</h3>
 <ol type="1">
 <li><strong>The FIFO.</strong> Write <code>fifo.sv</code>. Think about the storage first. A read pointer, a write pointer and a small array is the usual structure. Decide how you tell <em>full</em> from <em>empty</em> when the pointers are equal.</li>
 <li><strong>The UART.</strong> Replace the one-byte buffers in <code>rtl/periph/uart_system.sv</code> and <code>rtl/periph/uart.sv</code> by two FIFOs. The transmitter takes a byte out of the TX FIFO whenever it is idle and the FIFO is not empty. The receiver pushes every byte it receives into the RX FIFO.</li>
@@ -593,11 +609,11 @@ Homework
 <li><strong>How large must the FIFO be?</strong> The program prints a line of 40 characters. Explain what happens with a 16-entry TX FIFO and the original <code>uart_putc</code>, and what happens with your <code>uart_putc</code>. How long does <code>uart_puts</code> take in each case?</li>
 </ol>
 </section>
-<section id="testing-task-1" class="level3" data-number="9.3.5">
-<h3 data-number="9.3.5" class="anchored" data-anchor-id="testing-task-1"><span class="header-section-number">9.3.5</span> Testing Task 1</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/fifo <span class="kw">&amp;&amp;</span> <span class="fu">make</span>                 <span class="co"># unit level: the FIFO alone</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/uart <span class="kw">&amp;&amp;</span> <span class="fu">make</span>                 <span class="co"># unit level: registers, FIFOs, serial side</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sw/hw2/uart_check <span class="kw">&amp;&amp;</span> <span class="fu">make</span> run        <span class="co"># SoC level: the C check</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="testing-task-1" class="level3" data-number="10.3.5">
+<h3 data-number="10.3.5" class="anchored" data-anchor-id="testing-task-1"><span class="header-section-number">10.3.5</span> Testing Task 1</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/fifo <span class="kw">&amp;&amp;</span> <span class="fu">make</span>              <span class="co"># unit level: the FIFO alone</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/uart <span class="kw">&amp;&amp;</span> <span class="fu">make</span>              <span class="co"># unit level: registers, FIFOs, serial side</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sw/hw2/uart_check <span class="kw">&amp;&amp;</span> <span class="fu">make</span> run     <span class="co"># SoC level: the C check</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -624,7 +640,7 @@ Homework
 </tr>
 <tr class="even">
 <td><code>tb/unit/uart</code>: <code>test_tx_overflow</code></td>
-<td>the 17th write is dropped and sets <code>TX_OVERFLOW</code>; the flag is sticky and cleared by writing 1</td>
+<td>with the transmitter busy, 16 writes fill the TX FIFO and the 17th is dropped and sets <code>TX_OVERFLOW</code>; the flag is sticky and cleared by writing 1</td>
 </tr>
 <tr class="odd">
 <td><code>tb/unit/uart</code>: <code>test_rx_burst</code></td>
@@ -651,13 +667,13 @@ Homework
 <hr>
 </section>
 </section>
-<section id="task-2-spi-master-and-the-accelerometer" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="task-2-spi-master-and-the-accelerometer"><span class="header-section-number">9.4</span> Task 2: SPI master and the accelerometer</h2>
+<section id="task-2-spi-master-and-the-accelerometer" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="task-2-spi-master-and-the-accelerometer"><span class="header-section-number">10.4</span> Task 2: SPI master and the accelerometer</h2>
 <p>Task 2 has two parts. In <strong>Part A</strong> you build the SPI master. In <strong>Part B</strong> you use it to communicate with the accelerometer on the board. Part B depends on Part A, so do them in this order.</p>
-<section id="part-a-the-spi-master" class="level3" data-number="9.4.1">
-<h3 data-number="9.4.1" class="anchored" data-anchor-id="part-a-the-spi-master"><span class="header-section-number">9.4.1</span> Part A: The SPI master</h3>
-<section id="background" class="level4" data-number="9.4.1.1">
-<h4 data-number="9.4.1.1" class="anchored" data-anchor-id="background"><span class="header-section-number">9.4.1.1</span> Background</h4>
+<section id="part-a-the-spi-master" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="part-a-the-spi-master"><span class="header-section-number">10.4.1</span> Part A: The SPI master</h3>
+<section id="background" class="level4" data-number="10.4.1.1">
+<h4 data-number="10.4.1.1" class="anchored" data-anchor-id="background"><span class="header-section-number">10.4.1.1</span> Background</h4>
 <p><strong>SPI</strong> (Serial Peripheral Interface) is the standard interface between a processor and a sensor, a flash memory, or a display. A <strong>master</strong> (your peripheral) drives the clock, and one or more <strong>slaves</strong> answer. It uses four wires:</p>
 <table class="caption-top table">
 <colgroup>
@@ -703,8 +719,8 @@ Homework
 </ul>
 <p>On the Nexys A7 board, the SPI master is connected to the ADXL362 accelerometer. The pins are <code>ACL_SCLK</code>, <code>ACL_MOSI</code>, <code>ACL_MISO</code> and <code>ACL_CSN</code> in the master constraints file.</p>
 </section>
-<section id="register-map" class="level4" data-number="9.4.1.2">
-<h4 data-number="9.4.1.2" class="anchored" data-anchor-id="register-map"><span class="header-section-number">9.4.1.2</span> Register map</h4>
+<section id="register-map" class="level4" data-number="10.4.1.2">
+<h4 data-number="10.4.1.2" class="anchored" data-anchor-id="register-map"><span class="header-section-number">10.4.1.2</span> Register map</h4>
 <p>The peripheral sits at base address <strong><code>0x2000_4000</code></strong> (slave index 6, 4 KiB). The address is fixed, so that the hidden tests find the peripheral. The branch already contains it in <code>config/hipv_soc_pkg.sv</code> and in the decoder, so you do <strong>not</strong> repeat that part of the previous exercise. You still have to connect the new slave in <code>hipv_soc.sv</code> and the board wrapper.</p>
 <table class="caption-top table">
 <colgroup>
@@ -723,7 +739,7 @@ Homework
 <tr class="odd">
 <td><code>0x00</code></td>
 <td><code>DIV</code></td>
-<td>Bits 15:0: clock divider. <code>SCLK</code> changes every <code>DIV + 1</code> SoC clock cycles, so <code>f_SCLK = f_clk / (2 · (DIV + 1))</code>. Reset value 24 (1 MHz at 50 MHz). Changing it while <code>BUSY</code> is 1 is not allowed.</td>
+<td>Bits 15:0: clock divider. <code>SCLK</code> changes every <code>DIV + 1</code> SoC clock cycles, so <code>f_SCLK = f_clk / (2 · (DIV + 1))</code>. For a wanted <code>SCLK</code> frequency, <code>DIV = f_clk / (2 · f_SCLK) − 1</code>, for example 50 MHz / (2 · 1 MHz) − 1 = 24. If the result is not an integer, round it up, so that <code>SCLK</code> is not faster than wanted. Reset value 24 (1 MHz at 50 MHz). Changing it while <code>BUSY</code> is 1 is not allowed.</td>
 </tr>
 <tr class="even">
 <td><code>0x04</code></td>
@@ -733,52 +749,55 @@ Homework
 <tr class="odd">
 <td><code>0x08</code></td>
 <td><code>DATA</code></td>
-<td><strong>Write:</strong> bits 7:0 are sent, and a transfer starts. Ignored while <code>BUSY</code> is 1. <strong>Read:</strong> the byte received in the last finished transfer.</td>
+<td><strong>Write:</strong> bits 7:0 go into the one-word <strong>TX buffer</strong>. The engine takes the byte from there as soon as it is idle and sends it. A write while a byte is still waiting in the buffer replaces that byte. <strong>Read:</strong> the one-word <strong>RX buffer</strong>, the byte received in the last finished transfer. The read empties the buffer and clears <code>RX_AVAIL</code>; the byte stays readable until the next transfer ends.</td>
 </tr>
 <tr class="even">
 <td><code>0x0C</code></td>
 <td><code>STATUS</code></td>
-<td>Bit 0 <code>BUSY</code>: a transfer is running. Bit 1 <code>DONE</code>: a transfer has finished since the last write to <code>DATA</code>. Cleared when a transfer starts.</td>
+<td>Bit 0 <code>BUSY</code>: a transfer is running, or a byte waits in the TX buffer. Bit 1 <code>RX_AVAIL</code>: the RX buffer holds a byte that has not been read yet. A new byte replaces one that was not read.</td>
 </tr>
 </tbody>
 </table>
-<p>All registers return 0 in the bits that are not listed. Every access, including a write that is ignored, gets a response from the OBI slave interface.</p>
+<p>All registers return 0 in the bits that are not listed. Every access gets a response from the OBI slave interface.</p>
+<p>The two buffers work like the ones in the original UART (<code>txbuf</code> and <code>rxbuf</code> in <code>uart.sv</code> on the <code>main</code> branch): each is an instance of the one-word buffer <code>interface_circuit</code> from <code>uart_system.sv</code>.</p>
 <p><code>CS</code> is controlled by software and is not part of the transfer. A typical transaction with the accelerometer has several bytes, with <code>CSN</code> low for the whole time.</p>
 </section>
-<section id="timing-of-one-transfer" class="level4" data-number="9.4.1.3">
-<h4 data-number="9.4.1.3" class="anchored" data-anchor-id="timing-of-one-transfer"><span class="header-section-number">9.4.1.3</span> Timing of one transfer</h4>
-<p>Let <code>T = DIV + 1</code> clock cycles. After the write to <code>DATA</code> is accepted:</p>
+<section id="timing-of-one-transfer" class="level4" data-number="10.4.1.3">
+<h4 data-number="10.4.1.3" class="anchored" data-anchor-id="timing-of-one-transfer"><span class="header-section-number">10.4.1.3</span> Timing of one transfer</h4>
+<p>Let <code>T = DIV + 1</code> clock cycles. Call the cycle in which the write to <code>DATA</code> is accepted cycle 0. With the engine idle:</p>
 <ul>
-<li><code>BUSY</code> goes high in the next cycle, and <code>MOSI</code> shows bit 7.</li>
+<li>In cycle 1 the byte is in the TX buffer, and <code>BUSY</code> is high. The engine takes the byte in this cycle, which empties the buffer.</li>
+<li>From cycle 2 the transfer runs, and <code>MOSI</code> shows bit 7.</li>
 <li>For each of the eight bits, from bit 7 down to bit 0: <code>MOSI</code> holds the bit for <code>T</code> cycles, then <code>SCLK</code> goes high for <code>T</code> cycles, then low. <code>MISO</code> is sampled in the cycle in which <code>SCLK</code> rises.</li>
 <li><code>MOSI</code> changes in the cycle in which <code>SCLK</code> falls, to the next bit.</li>
-<li>At the <strong>falling edge after the eighth bit</strong>, <code>BUSY</code> goes low, <code>DONE</code> goes high, and the received byte becomes visible in <code>DATA</code>.</li>
+<li>At the <strong>falling edge after the eighth bit</strong>, the received byte goes into the RX buffer, <code>BUSY</code> goes low and <code>RX_AVAIL</code> goes high.</li>
 </ul>
-<p>So one transfer takes exactly <code>16 · T</code> cycles, from the first cycle with <code>BUSY</code> high to the last. <code>SCLK</code> stays low while idle.</p>
+<p>So the transfer itself takes exactly <code>16 · T</code> cycles (cycles 2 to <code>16 · T + 1</code>), and <code>BUSY</code> is high for <code>16 · T + 1</code> cycles. <code>SCLK</code> stays low while idle.</p>
+<p>If a byte is written during a transfer, it waits in the TX buffer and <code>BUSY</code> stays high. The next transfer starts after one idle cycle with <code>SCLK</code> low.</p>
 </section>
-<section id="structure-of-the-peripheral" class="level4" data-number="9.4.1.4">
-<h4 data-number="9.4.1.4" class="anchored" data-anchor-id="structure-of-the-peripheral"><span class="header-section-number">9.4.1.4</span> Structure of the peripheral</h4>
-<p><a href="#fig-spi-block" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> shows what is inside <code>spi.sv</code>. It has the same three layers as the 7-segment peripheral from the previous exercise, plus a synchronizer on the input.</p>
+<section id="structure-of-the-peripheral" class="level4" data-number="10.4.1.4">
+<h4 data-number="10.4.1.4" class="anchored" data-anchor-id="structure-of-the-peripheral"><span class="header-section-number">10.4.1.4</span> Structure of the peripheral</h4>
+<p><a href="#fig-spi-block" class="quarto-xref">Figure&nbsp;<span>10.1</span></a> shows what is inside <code>spi.sv</code>. It has the same three layers as the 7-segment peripheral from the previous exercise, and two one-word buffers between the bus and the engine.</p>
 <div id="fig-spi-block" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../img/spi_block.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spi-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.1: Block diagram of the SPI peripheral. The OBI slave interface is the same as in the other peripherals. The engine does the serial work and knows nothing about the bus.
+Figure&nbsp;10.1: Block diagram of the SPI peripheral. The OBI slave interface is the same as in the other peripherals. The engine does the serial work and knows nothing about the bus.
 </figcaption>
 </figure>
 </div>
 <ul>
 <li><strong>OBI slave interface.</strong> It accepts every request in one cycle (<code>Gnt = 1</code>), remembers the register index and the write flag, and answers one cycle later with <code>Rvalid</code>. It also decodes writes into write enables and selects the read data. This is the block you copy from the other peripherals.</li>
 <li><strong>Registers.</strong> <code>DIV</code> and <code>CS</code> are ordinary registers written from the bus and read back. <code>CS</code> goes straight to the <code>CSN</code> pin, inverted, so a transaction can keep the chip selected across several transfers.</li>
-<li><strong>SPI engine.</strong> It contains the state machine, the two counters and the two shift registers. A write to <code>DATA</code> is not stored in a register of its own. It becomes a <code>Start</code> pulse with the byte, and the engine returns <code>Busy</code>, <code>Done</code> and the received byte, which the read mux puts in <code>STATUS</code> and <code>DATA</code>.</li>
-<li><strong>Synchronizer.</strong> <code>MISO</code> comes from the sensor and is not aligned with the SoC clock, so it passes through two flip-flops before the engine samples it.</li>
+<li><strong>TX and RX buffers.</strong> Two instances of a one-word buffer, as in the original UART. Copy <code>interface_circuit</code> from <code>uart_system.sv</code> into <code>spi.sv</code> under a new name (for example <code>spibuffer</code>), so that it does not clash with the original. The TX buffer is loaded by a write to <code>DATA</code> and emptied when the engine starts. The RX buffer is loaded when the engine finishes and emptied by a read of <code>DATA</code>. As in the UART, empty it in the <strong>response phase</strong> of the read.</li>
+<li><strong>SPI engine.</strong> It contains the state machine, the two counters and the two shift registers. It starts (<code>Start</code>) when it is idle and the TX buffer is not empty, and takes the byte from the buffer. At the end of the transfer it gives a one-cycle <code>Done</code> pulse with the received byte, which loads the RX buffer. <code>BUSY</code> in <code>STATUS</code> is the engine’s <code>Busy</code> or a byte waiting in the TX buffer; <code>RX_AVAIL</code> is the RX buffer not being empty.</li>
 </ul>
-<p>The bus side and the engine only meet at the <code>Start</code>, <code>Busy</code>, <code>Done</code> and data signals. You can therefore test the engine without the bus, and the bus interface without the engine.</p>
+<p>The bus side and the engine only meet at the buffers and the <code>Start</code>, <code>Busy</code> and <code>Done</code> signals. You can therefore test the engine without the bus, and the bus interface without the engine.</p>
 </section>
-<section id="a-suggested-control-unit" class="level4" data-number="9.4.1.5">
-<h4 data-number="9.4.1.5" class="anchored" data-anchor-id="a-suggested-control-unit"><span class="header-section-number">9.4.1.5</span> A suggested control unit</h4>
+<section id="a-suggested-control-unit" class="level4" data-number="10.4.1.5">
+<h4 data-number="10.4.1.5" class="anchored" data-anchor-id="a-suggested-control-unit"><span class="header-section-number">10.4.1.5</span> A suggested control unit</h4>
 <p>The timing above can be produced by a small state machine and two counters. The unit below is one straightforward way to do it. Other designs are fine as long as they keep the timing.</p>
 <div id="fig-spi-fsm" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -786,7 +805,7 @@ Figure&nbsp;9.1: Block diagram of the SPI peripheral. The OBI slave interface is
 <img src="../img/spi_fsm.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spi-fsm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.2: State diagram of the suggested SPI controller. <code>Cnt</code> counts the cycles of the current <code>SCLK</code> phase, and <code>Bit</code> counts the bits already sent.
+Figure&nbsp;10.2: State diagram of the suggested SPI controller. <code>Cnt</code> counts the cycles of the current <code>SCLK</code> phase, and <code>Bit</code> counts the bits already sent.
 </figcaption>
 </figure>
 </div>
@@ -808,7 +827,7 @@ Figure&nbsp;9.2: State diagram of the suggested SPI controller. <code>Cnt</code>
 <tbody>
 <tr class="odd">
 <td><code>IDLE</code></td>
-<td>no transfer; waiting for a write to <code>DATA</code></td>
+<td>no transfer; waiting for a byte in the TX buffer</td>
 <td>0</td>
 <td>0</td>
 </tr>
@@ -828,30 +847,29 @@ Figure&nbsp;9.2: State diagram of the suggested SPI controller. <code>Cnt</code>
 </table>
 <p>Transitions:</p>
 <ul>
-<li><strong><code>IDLE → LOW</code> on a write to <code>DATA</code>.</strong> The transmit shift register is loaded with the written byte, and both counters are cleared. <code>MOSI</code> is the top bit of the shift register, so bit 7 is on the pin from the first cycle in <code>LOW</code>. A write is accepted only in <code>IDLE</code>.</li>
+<li><strong><code>IDLE → LOW</code> on <code>Start</code>, when the TX buffer holds a byte.</strong> The transmit shift register is loaded with the byte from the buffer, the buffer is emptied, and both counters are cleared. <code>MOSI</code> is the top bit of the shift register, so bit 7 is on the pin from the first cycle in <code>LOW</code>.</li>
 <li><strong><code>LOW → LOW</code> while <code>Cnt</code> ≠ <code>DIV</code>.</strong> The state lasts <code>DIV + 1</code> cycles, which is <code>T</code>.</li>
 <li><strong><code>LOW → HIGH</code> when <code>Cnt</code> = <code>DIV</code>.</strong> <code>SCLK</code> rises. In this same cycle <code>MISO</code> is sampled into the receive shift register.</li>
 <li><strong><code>HIGH → HIGH</code> while <code>Cnt</code> ≠ <code>DIV</code>.</strong> The same counter again.</li>
 <li><strong><code>HIGH → LOW</code> when <code>Cnt</code> = <code>DIV</code> and <code>Bit</code> ≠ 7.</strong> <code>SCLK</code> falls, the transmit shift register shifts left so the next bit appears on <code>MOSI</code>, and <code>Bit</code> is incremented.</li>
-<li><strong><code>HIGH → IDLE</code> when <code>Cnt</code> = <code>DIV</code> and <code>Bit</code> = 7.</strong> The eighth bit is complete. <code>SCLK</code> falls, <code>BUSY</code> goes low, <code>DONE</code> is set, and the received byte becomes the value that a read of <code>DATA</code> returns.</li>
+<li><strong><code>HIGH → IDLE</code> when <code>Cnt</code> = <code>DIV</code> and <code>Bit</code> = 7.</strong> The eighth bit is complete. <code>SCLK</code> falls, and the <code>Done</code> pulse writes the received byte into the RX buffer. <code>BUSY</code> goes low, unless the next byte already waits in the TX buffer.</li>
 </ul>
 <p>Count the cycles to check the diagram against the timing rules: the machine spends <code>T</code> cycles in <code>LOW</code> and <code>T</code> cycles in <code>HIGH</code> for each of the eight bits, which is the required <code>16 · T</code> cycles in total.</p>
-<p>The three outputs of the state machine are the enable for the shift registers, the <code>SCLK</code> level, and the clear for the counters. <code>BUSY</code> is high in every state except <code>IDLE</code>, so it does not need a register of its own.</p>
+<p>The outputs of the state machine are the enable for the shift registers, the <code>SCLK</code> level, the clear for the counters and the <code>Done</code> pulse. The engine’s <code>Busy</code> is high in every state except <code>IDLE</code>, so it does not need a register of its own.</p>
 </section>
-<section id="what-to-change-1" class="level4" data-number="9.4.1.6">
-<h4 data-number="9.4.1.6" class="anchored" data-anchor-id="what-to-change-1"><span class="header-section-number">9.4.1.6</span> What to change</h4>
+<section id="what-to-change-1" class="level4" data-number="10.4.1.6">
+<h4 data-number="10.4.1.6" class="anchored" data-anchor-id="what-to-change-1"><span class="header-section-number">10.4.1.6</span> What to change</h4>
 <ol type="1">
-<li><strong>The module.</strong> Write <code>rtl/periph/spi.sv</code>. It has the OBI slave interface of the other peripherals, the register logic, and a shift register with a clock divider and a bit counter. Reuse <code>flopenr</code> and the <code>counter</code> from <code>rtl/generic/</code>. Use the same OBI slave interface block as in the previous exercise, and the same coding conventions as the other files in <code>rtl/periph/</code>.</li>
+<li><strong>The module.</strong> Complete the draft in <code>rtl/periph/spi.sv</code>, following its <code>TODO</code> blocks. It has the OBI slave interface of the other peripherals, the register logic, the two one-word buffers (the copy of <code>interface_circuit</code>), and a shift register with a clock divider and a bit counter. Reuse <code>flopenr</code> and the <code>counter</code> from <code>rtl/generic/</code>. Use the same OBI slave interface block as in the previous exercise, and the same coding conventions as the other files in <code>rtl/periph/</code>.</li>
 <li><strong>The SoC.</strong> Instantiate <code>spi</code> in <code>rtl/top/hipv_soc.sv</code> at slave index <code>SLAVE_SPI</code>, and add the four pin ports to the module.</li>
 <li><strong>The board.</strong> Add the ports to <code>fpga/anvil/top.sv</code>, and enable the accelerometer pins in <code>fpga/anvil/Nexys-A7-100T-Master.xdc</code>. Take the pin locations from the comment lines for <code>ACL_*</code> in that file. Remember that <code>spi.sv</code> must be added to the file list of the build script.</li>
-<li><strong>The driver.</strong> Write <code>spi_init</code>, <code>spi_cs</code> and <code>spi_transfer(byte)</code> in the BSP (<code>sw/bsp/</code>). <code>spi_transfer</code> must wait for <code>BUSY</code> to go low and return the received byte. The accelerometer driver in Part B is built on these functions.</li>
+<li><strong>The driver.</strong> Write <code>spi_init</code>, <code>spi_cs</code> and <code>spi_transfer(byte)</code> in the BSP (<code>sw/bsp/</code>). <code>spi_transfer</code> writes the byte to <code>DATA</code>, waits for <code>BUSY</code> to go low, and returns the received byte by reading <code>DATA</code>. The accelerometer driver in Part B is built on these functions.</li>
 </ol>
-<p>The input <code>MISO</code> comes from outside the FPGA and is not synchronous to the SoC clock. <strong>Synchronize it</strong> before it reaches your logic. Explain in the report where and why.</p>
 </section>
-<section id="testing-part-a" class="level4" data-number="9.4.1.7">
-<h4 data-number="9.4.1.7" class="anchored" data-anchor-id="testing-part-a"><span class="header-section-number">9.4.1.7</span> Testing Part A</h4>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/spi <span class="kw">&amp;&amp;</span> <span class="fu">make</span>                  <span class="co"># unit level: the SPI master with a slave model</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sw/hw2/spi_check <span class="kw">&amp;&amp;</span> <span class="fu">make</span> run         <span class="co"># SoC level: loopback test from C</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="testing-part-a" class="level4" data-number="10.4.1.7">
+<h4 data-number="10.4.1.7" class="anchored" data-anchor-id="testing-part-a"><span class="header-section-number">10.4.1.7</span> Testing Part A</h4>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tb/unit/spi <span class="kw">&amp;&amp;</span> <span class="fu">make</span>              <span class="co"># unit level: SPI master with a slave model</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sw/hw2/spi_check <span class="kw">&amp;&amp;</span> <span class="fu">make</span> run     <span class="co"># SoC level: loopback test from C</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -890,21 +908,25 @@ Figure&nbsp;9.2: State diagram of the suggested SPI controller. <code>Cnt</code>
 </tr>
 <tr class="odd">
 <td><code>test_busy_timing</code></td>
-<td><code>BUSY</code> is high for exactly <code>16 · (DIV + 1)</code> cycles</td>
+<td><code>BUSY</code> is high for exactly <code>16 · (DIV + 1) + 1</code> cycles, <code>RX_AVAIL</code> rises as it falls</td>
 </tr>
 <tr class="even">
+<td><code>test_rx_buffer</code></td>
+<td><code>RX_AVAIL</code> is set by a finished transfer, cleared only by a read of <code>DATA</code>; an unread byte is replaced by the next one</td>
+</tr>
+<tr class="odd">
 <td><code>test_write_while_busy</code></td>
-<td>a write to <code>DATA</code> during a transfer changes nothing</td>
-</tr>
-<tr class="odd">
-<td><code>test_back_to_back</code></td>
-<td>a new write in the cycle after <code>BUSY</code> falls</td>
+<td>a write during a transfer does not disturb it and waits in the TX buffer; a later write replaces it</td>
 </tr>
 <tr class="even">
-<td><code>test_async_miso</code></td>
-<td><code>MISO</code> changes asynchronously in the test; the received byte must still be a valid sample</td>
+<td><code>test_back_to_back</code></td>
+<td>a byte written during a transfer is sent after one idle cycle; <code>BUSY</code> stays high in between</td>
 </tr>
 <tr class="odd">
+<td><code>test_async_miso</code></td>
+<td><code>MISO</code> changes at times that are not aligned with the clock edge; the received bytes must still be right</td>
+</tr>
+<tr class="even">
 <td><code>sw/hw2/spi_check</code></td>
 <td>the testbench connects <code>MOSI</code> to <code>MISO</code>. The program sends every byte value and checks that it receives the same value.</td>
 </tr>
@@ -912,11 +934,11 @@ Figure&nbsp;9.2: State diagram of the suggested SPI controller. <code>Cnt</code>
 </table>
 </section>
 </section>
-<section id="part-b-communication-with-the-accelerometer" class="level3" data-number="9.4.2">
-<h3 data-number="9.4.2" class="anchored" data-anchor-id="part-b-communication-with-the-accelerometer"><span class="header-section-number">9.4.2</span> Part B: Communication with the accelerometer</h3>
+<section id="part-b-communication-with-the-accelerometer" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="part-b-communication-with-the-accelerometer"><span class="header-section-number">10.4.2</span> Part B: Communication with the accelerometer</h3>
 <p>The Nexys A7 has an <strong>ADXL362</strong> three-axis accelerometer, wired to the SPI pins that you connected in Part A. In this part you write the driver for it and a program that reads the acceleration. This is the final assignment of the homework: it shows that your SPI master works with a real device, and not only with the testbench.</p>
-<section id="the-adxl362-protocol" class="level4" data-number="9.4.2.1">
-<h4 data-number="9.4.2.1" class="anchored" data-anchor-id="the-adxl362-protocol"><span class="header-section-number">9.4.2.1</span> The ADXL362 protocol</h4>
+<section id="the-adxl362-protocol" class="level4" data-number="10.4.2.1">
+<h4 data-number="10.4.2.1" class="anchored" data-anchor-id="the-adxl362-protocol"><span class="header-section-number">10.4.2.1</span> The ADXL362 protocol</h4>
 <p>The sensor uses SPI mode 0, as your master does. Every transaction starts with <code>CSN</code> going low and ends with <code>CSN</code> going high. In between, the master sends:</p>
 <table class="caption-top table">
 <colgroup>
@@ -983,29 +1005,29 @@ Figure&nbsp;9.2: State diagram of the suggested SPI controller. <code>Cnt</code>
 </tbody>
 </table>
 <p><code>CSN</code> stays low for <strong>all five transfers</strong>. If it goes high between two bytes, the sensor ends the transaction and starts waiting for a new command.</p>
-<p><a href="#fig-spi-sensor-read" class="quarto-xref">Figure&nbsp;<span>9.3</span></a> shows the whole transaction on the pins, for a board that reads X = 1, Y = −2 and Z = 64:</p>
+<p><a href="#fig-spi-sensor-read" class="quarto-xref">Figure&nbsp;<span>10.3</span></a> shows the whole transaction on the pins, for a board that reads X = 1, Y = −2 and Z = 64:</p>
 <div id="fig-spi-sensor-read" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-sensor-read-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../img/spi_sensor_read.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spi-sensor-read-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.3: Burst read of the three axes from the ADXL362. <code>CSN</code> stays low for all five bytes. The small gaps between the bytes are the time that the program needs to see <code>BUSY</code> fall and to write the next byte to <code>DATA</code>. <code>MOSI</code> carries the command, the address and three dummy bytes. <code>MISO</code> carries nothing useful during the first two bytes, and then the three axes, most significant bit first.
+Figure&nbsp;10.3: Burst read of the three axes from the ADXL362. <code>CSN</code> stays low for all five bytes. The small gaps between the bytes are the time that the program needs to see <code>BUSY</code> fall and to write the next byte to <code>DATA</code>. <code>MOSI</code> carries the command, the address and three dummy bytes. <code>MISO</code> carries nothing useful during the first two bytes, and then the three axes, most significant bit first.
 </figcaption>
 </figure>
 </div>
-<p>Look at the timing of one byte in detail in <a href="#fig-spi-sensor-zoom" class="quarto-xref">Figure&nbsp;<span>9.4</span></a>. It is the third byte of the transaction, in which the master sends the dummy byte <code>0x00</code> and the sensor answers with the X axis (<code>0x01</code>):</p>
+<p>Look at the timing of one byte in detail in <a href="#fig-spi-sensor-zoom" class="quarto-xref">Figure&nbsp;<span>10.4</span></a>. It is the third byte of the transaction, in which the master sends the dummy byte <code>0x00</code> and the sensor answers with the X axis (<code>0x01</code>):</p>
 <div id="fig-spi-sensor-zoom" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spi-sensor-zoom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../img/spi_sensor_zoom.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spi-sensor-zoom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO</code> after each falling edge of <code>SCLK</code>, and the master samples it on the rising edge, in the middle of the bit. <code>T</code> is <code>DIV + 1</code> clock cycles, so the bit period is <code>2T</code>.
+Figure&nbsp;10.4: The third byte of the burst read. The sensor changes <code>MISO</code> after each falling edge of <code>SCLK</code>, and the master samples it on the rising edge, in the middle of the bit. <code>T</code> is <code>DIV + 1</code> clock cycles, so the bit period is <code>2T</code>.
 </figcaption>
 </figure>
 </div>
-<p>Notice that <code>MISO</code> is <strong>not</strong> synchronous to the SoC clock. This is why the master synchronizes it and then samples it only at the rising edge of <code>SCLK</code>, when the value is stable.</p>
+<p>The sensor changes <code>MISO</code> after the falling edge of <code>SCLK</code>, and the master samples it at the rising edge, <code>T</code> cycles later, when the value is stable.</p>
 <p>The registers that you need:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1065,8 +1087,8 @@ Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO
 </table>
 <p>In the default range of ±2 g, one unit is about 16 mg, so a board lying flat reads about 64 on the Z axis.</p>
 </section>
-<section id="what-to-write" class="level4" data-number="9.4.2.2">
-<h4 data-number="9.4.2.2" class="anchored" data-anchor-id="what-to-write"><span class="header-section-number">9.4.2.2</span> What to write</h4>
+<section id="what-to-write" class="level4" data-number="10.4.2.2">
+<h4 data-number="10.4.2.2" class="anchored" data-anchor-id="what-to-write"><span class="header-section-number">10.4.2.2</span> What to write</h4>
 <ol type="1">
 <li><p><strong>The driver</strong>, in <code>sw/bsp/accel.c</code> and <code>sw/bsp/accel.h</code>, on top of <code>spi_cs</code> and <code>spi_transfer</code> from Part A:</p>
 <table class="caption-top table">
@@ -1106,22 +1128,22 @@ Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO
 <p>Use <code>delay_cycles</code> for the waits. The data are signed, so cast the received bytes to <code>int8_t</code>.</p></li>
 <li><p><strong>The program</strong>, in <code>sw/hw2/accel/main.c</code>. It initializes the UART, the SPI master and the sensor, and then:</p>
 <ul>
-<li>prints the identification line, for example <code>ADXL362 ID: AD 1D F2</code>. If <code>accel_init</code> fails, it prints <code>ADXL362 ID: ERROR</code> and stops;</li>
+<li>prints the identification line, for example <code>ADXL362 ID: ad 1d f2</code> (<code>print_hex8</code> prints lowercase hex digits). If <code>accel_init</code> fails, it prints <code>ADXL362 ID: ERROR</code> and stops;</li>
 <li>twice a second prints one line with the three axes in signed decimal, in exactly this format: <code>X=1 Y=-2 Z=64</code>.</li>
 </ul>
 <p>Use <code>print_hex8</code> and <code>print_dec</code> from the BSP.</p></li>
 <li><p><strong>Demonstrate it on the board.</strong> Flash the program and open the serial terminal. Tilt the board and check that the numbers follow. You show the working demonstration to the instructor (see “Grading of Part B” below), and you also put a screenshot or a photo of the terminal in the report.</p></li>
 </ol>
 </section>
-<section id="testing-part-b-in-simulation-not-graded" class="level4" data-number="9.4.2.3">
-<h4 data-number="9.4.2.3" class="anchored" data-anchor-id="testing-part-b-in-simulation-not-graded"><span class="header-section-number">9.4.2.3</span> Testing Part B in simulation (not graded)</h4>
+<section id="testing-part-b-in-simulation-not-graded" class="level4" data-number="10.4.2.3">
+<h4 data-number="10.4.2.3" class="anchored" data-anchor-id="testing-part-b-in-simulation-not-graded"><span class="header-section-number">10.4.2.3</span> Testing Part B in simulation (not graded)</h4>
 <p>The part is graded on the real board, but you do not have to debug on the board. The testbench of <code>sw/hw2/accel</code> connects the SPI pins of the SoC to <code>adxl362_model.py</code> instead of to the real sensor. The model implements the protocol above: the read and write commands, the automatic address increase, the three identification registers, <code>SOFT_RESET</code> and <code>POWER_CTL</code>. The acceleration registers return the values of a script that the test defines, but only after measurement mode has been selected. Before that they return 0.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sw/hw2/accel <span class="kw">&amp;&amp;</span> <span class="fu">make</span> run             <span class="co"># simulation: program and sensor model</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>The simulation checks the identification line, the error line when the model answers with wrong identification bytes, that measurement mode was selected, the printed sample lines (including negative values and the order of the axes), and that <code>CSN</code> stayed low for the whole of every transaction. Run it before you flash the board: a failure here is much easier to find than on the board.</p>
 <p>For a quick simulation run, you can temporarily make the delays in <code>accel_init</code> and in the program small. Set them back before you flash the board.</p>
 </section>
-<section id="grading-of-part-b" class="level4" data-number="9.4.2.4">
-<h4 data-number="9.4.2.4" class="anchored" data-anchor-id="grading-of-part-b"><span class="header-section-number">9.4.2.4</span> Grading of Part B</h4>
+<section id="grading-of-part-b" class="level4" data-number="10.4.2.4">
+<h4 data-number="10.4.2.4" class="anchored" data-anchor-id="grading-of-part-b"><span class="header-section-number">10.4.2.4</span> Grading of Part B</h4>
 <p>Part B is worth 7 points and is graded on the <strong>real board</strong>. You show the program running to the instructor, using your own board and your own build. The points are given for:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1136,7 +1158,7 @@ Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO
 </thead>
 <tbody>
 <tr class="odd">
-<td>the identification line shows <code>AD 1D F2</code></td>
+<td>the identification line shows <code>ad 1d f2</code></td>
 <td>2</td>
 </tr>
 <tr class="even">
@@ -1157,8 +1179,8 @@ Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO
 </section>
 </section>
 </section>
-<section id="rules" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="rules"><span class="header-section-number">9.5</span> Rules</h2>
+<section id="rules" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="rules"><span class="header-section-number">10.5</span> Rules</h2>
 <ul>
 <li>Use only the modules in the repository and the SystemVerilog constructs already used in it. Keep the coding conventions of the project (the same as in the previous exercises): active-high synchronous reset, <code>flopenr</code> for registers, no latches.</li>
 <li>The testbenches run Verilator with <code>-Wall</code>, and every warning is an error. Do not switch warnings off globally.</li>
@@ -1168,19 +1190,18 @@ Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO
 <li>The design must still go through the FPGA flow (<code>make APP=hw2/uart_check fpga</code>, and also for <code>hw2/accel</code>) and meet the timing at the default 50 MHz.</li>
 </ul>
 </section>
-<section id="report" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="report"><span class="header-section-number">9.6</span> Report</h2>
+<section id="report" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="report"><span class="header-section-number">10.6</span> Report</h2>
 <p>Submit a PDF of at most <strong>2 pages</strong>. Describe your design choices and the results of your tests. It must contain:</p>
 <ul>
 <li>the answers to the three questions in Task 1,</li>
-<li>the explanation of the synchronizer for <code>MISO</code> in Part A,</li>
 <li>the explanation of why <code>CSN</code> must stay low between the bytes of a transaction in Part B, and the terminal screenshot or photo from the board,</li>
 <li>a short description of your own tests and the cases they cover,</li>
 <li>the output of the benchmark of <code>uart_puts</code> for the old and the new UART, as a small table.</li>
 </ul>
 </section>
-<section id="grading" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="grading"><span class="header-section-number">9.7</span> Grading</h2>
+<section id="grading" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="grading"><span class="header-section-number">10.7</span> Grading</h2>
 <p>The homework is worth <strong>30 points</strong>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1225,8 +1246,8 @@ Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO
 </tbody>
 </table>
 </section>
-<section id="submission" class="level2" data-number="9.8">
-<h2 data-number="9.8" class="anchored" data-anchor-id="submission"><span class="header-section-number">9.8</span> Submission</h2>
+<section id="submission" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="submission"><span class="header-section-number">10.8</span> Submission</h2>
 <ul>
 <li>Submit a single ZIP file with your <strong>modified RTL and newly created testbench files</strong>, the <strong>modified BSP and software files</strong>, and the <strong>report PDF</strong>. Do not include the provided tests, the rest of the SoC, or the FPGA flow.</li>
 <li>The ZIP file must be named <code>hw2_team_&lt;team_name&gt;.zip</code>, for example <code>hw2_team_H.zip</code>.</li>
@@ -1638,12 +1659,12 @@ Figure&nbsp;9.4: The third byte of the burst read. The sensor changes <code>MISO
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/hw1.html" class="pagination-link" aria-label="Homework 1: Extending the HIPV core">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/appendix-oscilloscope.html" class="pagination-link" aria-label="Appendix: Using the Oscilloscope and Signal Generator">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
