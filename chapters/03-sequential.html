@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Third exercise: Designing sequential circuits with SystemVerilog – Digital Design Lab</title>
+<title>3&nbsp; Third exercise: Designing sequential circuits with SystemVerilog – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -266,7 +272,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#common-mistakes" id="toc-common-mistakes" class="nav-link" data-scroll-target="#common-mistakes"><span class="header-section-number">3.3</span> Common mistakes</a></li>
   <li><a href="#task-implement-a-4-bit-gray-code-counter" id="toc-task-implement-a-4-bit-gray-code-counter" class="nav-link" data-scroll-target="#task-implement-a-4-bit-gray-code-counter"><span class="header-section-number">3.4</span> Task: Implement a 4-bit Gray Code Counter</a>
   <ul class="collapse">
-  <li><a href="#example-code-structure" id="toc-example-code-structure" class="nav-link" data-scroll-target="#example-code-structure"><span class="header-section-number">3.4.1</span> Example Code Structure:</a></li>
+  <li><a href="#example-code-structure" id="toc-example-code-structure" class="nav-link" data-scroll-target="#example-code-structure"><span class="header-section-number">3.4.1</span> Example Code Structure</a></li>
   </ul></li>
   <li><a href="#implementation-guidelines" id="toc-implementation-guidelines" class="nav-link" data-scroll-target="#implementation-guidelines"><span class="header-section-number">3.5</span> Implementation guidelines</a>
   <ul class="collapse">
@@ -301,10 +307,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Vivado recognizes certain idioms and transforms them into specific sequential circuits. Other coding styles may simulate correctly but may synthesize into circuits with obvious or subtle errors. We will present the proper idioms to describe registers and latches.</p>
+<p>Synthesis tools recognize certain coding idioms and transform them into specific sequential circuits. Other coding styles may simulate correctly but synthesize into circuits with obvious or subtle errors. In this exercise we present the proper idioms for describing registers, and the common mistakes that lead to unwanted latches.</p>
 <section id="designing-d-flip-flop-in-systemverilog" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="designing-d-flip-flop-in-systemverilog"><span class="header-section-number">3.1</span> Designing D Flip-Flop in SystemVerilog</h2>
-<p>The Verilog code for a D flip-flop (DFF) active on the positive clock edge with a synchronous reset is given below:</p>
+<p>The SystemVerilog code for a D flip-flop (DFF) that is active on the positive clock edge and has a synchronous reset is given below:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> DFF <span class="op">(</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic clk<span class="op">,</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic reset<span class="op">,</span></span>
@@ -318,11 +324,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>            q <span class="op">&lt;=</span> d<span class="op">;</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The <code>always_ff</code> has it roots from Verilog language. In Verilog we have <code>always</code> statement, written in form:</p>
+<p>The <code>always_ff</code> construct has its roots in the Verilog language, which has a general <code>always</code> statement of the form:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">always</span> <span class="op">@(</span>sensitivity_list<span class="op">)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    statement<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In the previous code, the statement is executed only when the event specified in the sensitivity list occurs. For the D-FF example, the event is <code>posedge clk</code>, meaning the statements inside <code>always_ff</code> will execute on the positive edge of the clock. Inside the <code>always_ff</code> block, we use an <code>if/else</code> statement for conditional operations. Notice that the non-blocking operator <code>&lt;=</code> is used inside the <code>always_ff</code> block. On every positive edge of the clock, the block checks if the reset is active. If the reset is active, the output will be set to zero; otherwise, the input will be copied to the output. The <code>always_ff</code> construct behaves like the <code>always</code> construct but is specifically used to imply flip-flops and allows tools to produce a warning if anything else is implied.</p>
-<p>Let us design 4-bit counter, which counts on positive edge and has active high reset</p>
+<p>The statement is executed only when an event from the sensitivity list occurs. For the DFF, the event is <code>posedge clk</code>, so the statements inside <code>always_ff</code> execute on every positive edge of the clock. Inside the block, an <code>if</code>/<code>else</code> statement checks whether the reset is active. If it is, the output is set to zero, otherwise the input is copied to the output. Note that the nonblocking operator <code>&lt;=</code> is used inside the <code>always_ff</code> block. The <code>always_ff</code> construct behaves like <code>always</code>, but it is meant specifically for flip-flops, and the tools produce a warning if the block implies anything else.</p>
+<p>Let us now design a 4-bit counter that counts on the positive clock edge and has an active-high reset:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> Counter4Bit <span class="op">(</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic clk<span class="op">,</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic reset<span class="op">,</span></span>
@@ -339,11 +345,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">assign</span> out <span class="op">=</span> counter<span class="op">;</span></span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>As in the previous example, every time <code>posedge clk</code> occurs, the counter will increment the value of the internal counter <code>counter</code> if <code>reset</code> is low. Otherwise, the counter will start counting from zero. Finally, we output the state of the internal counter to the output. Note that <code>assign</code> and <code>always_ff</code> work in parallel.</p>
+<p>As in the previous example, the block runs on every positive edge of <code>clk</code>. If <code>reset</code> is high, the internal register <code>counter</code> is cleared, otherwise it is incremented. Finally, the state of the internal counter is connected to the output. Note that <code>assign</code> and <code>always_ff</code> describe hardware that works in parallel, so the order in which they are written does not matter.</p>
 </section>
 <section id="combinational-logic-with-always-statement" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="combinational-logic-with-always-statement"><span class="header-section-number">3.2</span> Combinational logic with always statement</h2>
-<p>We can design the combinational logic using <code>always</code> constructs. Let us first describe an inverter using <code>always</code> constructs.</p>
+<p>We can also describe combinational logic with an <code>always</code> construct. Let us first describe an inverter:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> Inverter <span class="op">(</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic a<span class="op">,</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">output</span> logic y</span>
@@ -352,12 +358,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> <span class="op">~</span>a<span class="op">;</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In this example, the <code>always_comb</code> block is used to describe combinational logic. The output <code>y</code> is always the logical NOT of the input <code>a</code>. The <code>always_comb</code> construct ensures that the block is always executed whenever any of its inputs change, making it suitable for combinational logic. In the inverter code we use the blocking operator <code>=</code>.</p>
+<p>Here the <code>always_comb</code> block describes combinational logic: the output <code>y</code> is always the logical NOT of the input <code>a</code>. The <code>always_comb</code> construct re-evaluates the block whenever any of its inputs changes, which makes it suitable for combinational logic. Note that the inverter uses the blocking operator <code>=</code>.</p>
 <blockquote class="blockquote">
 <p><strong>Note:</strong></p>
-<p>In SystemVerilog, a group blocking assignments (<code>=</code>) are evaluated in order they appear. They are used for combinational logic. Non-blocking assignments (<code>&lt;=</code>) are used in sequential logic. A group of non-blocking statements is evaluated concurently.</p>
+<p>In SystemVerilog, a group of blocking assignments (<code>=</code>) is evaluated in the order in which the assignments appear. Blocking assignments are used for combinational logic. Nonblocking assignments (<code>&lt;=</code>) are used for sequential logic, and a group of nonblocking assignments is evaluated concurrently.</p>
 </blockquote>
-<p>Let us construct 4-to-1 MUX using <code>always_comb</code> and <code>case</code> construct</p>
+<p>Let us now construct a 4-to-1 MUX with <code>always_comb</code> and a <code>case</code> statement:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> Mux4to1 <span class="op">(</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">1</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> sel<span class="op">,</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> d<span class="op">,</span></span>
@@ -373,13 +379,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">endcase</span></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In this example, the <code>always_comb</code> block is used to describe the combinational logic for a 4-to-1 multiplexer. The <code>case</code> statement selects one of the four input bits <code>d</code> based on the 2-bit selector <code>sel</code> and assigns it to the output <code>y</code>. The <code>default</code> case ensures that <code>y</code> is set to <code>0</code> if <code>sel</code> has an unexpected value. Be sure to always give <code>default</code> option in the <code>case</code> construct, otherwise you will infer a latch in your design.</p>
+<p>The <code>case</code> statement selects one of the four input bits <code>d</code> based on the 2-bit selector <code>sel</code> and assigns it to the output <code>y</code>. The <code>default</code> branch sets <code>y</code> to <code>0</code> if <code>sel</code> has an unexpected value. Always give a <code>default</code> branch in a <code>case</code> statement, otherwise you may infer a latch in your design.</p>
 </section>
 <section id="common-mistakes" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="common-mistakes"><span class="header-section-number">3.3</span> Common mistakes</h2>
-<ol type="1">
-<li>There is no assign construct in always block:</li>
-</ol>
+<p>Three mistakes appear again and again in student designs. The first is an <code>assign</code> statement inside an <code>always</code> block. A continuous assignment is a construct of its own and does not belong in a procedural block:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> WrongModule1 <span class="op">(</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic a<span class="op">,</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic b<span class="op">,</span></span>
@@ -389,12 +393,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assign</span> c <span class="op">=</span> a <span class="op">&amp;</span> b<span class="op">;</span></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="2" type="1">
-<li>Having multiple blocks driving the same net</li>
-</ol>
+<p>The second mistake is driving the same net from several blocks. Each signal must be driven from exactly one place, either one <code>always</code> block or one <code>assign</code> statement:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> WrongModule2</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    ....</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    always_ff<span class="op">(@</span>posedge clock<span class="op">)</span> <span class="kw">begin</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    always_ff <span class="op">@(</span><span class="kw">posedge</span> clock<span class="op">)</span> <span class="kw">begin</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        ......</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        c <span class="op">&lt;=</span> <span class="op">{</span>x<span class="op">,</span><span class="bn">1'b0</span><span class="op">};</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
@@ -406,47 +408,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    ....</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">assign</span> c <span class="op">=</span> in1 <span class="op">+</span> in2<span class="op">;</span></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="3" type="1">
-<li>Infering latch in combinational design:</li>
-</ol>
+<p>The third mistake is inferring a latch in a combinational design:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>logic result<span class="op">;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>logic status<span class="op">;</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>always_comb <span class="kw">begin</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">if</span> <span class="op">(</span>input_button<span class="op">)</span> <span class="kw">begin</span> </span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> <span class="dv">1</span>’b1<span class="op">;</span> </span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="dv">1</span>’b0<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> <span class="bn">1'b1</span><span class="op">;</span> </span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="bn">1'b0</span><span class="op">;</span></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span>done_signal<span class="op">)</span> <span class="kw">begin</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> <span class="dv">1</span>’b0<span class="op">;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> <span class="bn">1'b0</span><span class="op">;</span></span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end</span> </span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>What is the value of <code>result</code> when <code>done_signal</code> is high? What will happen when <code>input_button</code> and <code>done_signal</code> are low? The hardware synthesizer will assume the old value, thereby inferring a latch. You do not want a latch in a combinational design.</p>
-<p>Correct answer would be:</p>
+<p>What is the value of <code>result</code> when <code>done_signal</code> is high? What happens when both <code>input_button</code> and <code>done_signal</code> are low? In both cases the block does not assign some of the signals, so the synthesis tool must keep their old values, and it infers a latch to do so. A latch has no place in a combinational design. The correct code assigns every signal on every path through the block:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>logic result<span class="op">;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>logic status<span class="op">;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>always_comb <span class="kw">begin</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">if</span> <span class="op">(</span>input_button<span class="op">)</span> <span class="kw">begin</span> </span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> <span class="dv">1</span>’b1<span class="op">;</span> </span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="dv">1</span>’b0<span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> <span class="bn">1'b1</span><span class="op">;</span> </span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="bn">1'b0</span><span class="op">;</span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span>done_signal<span class="op">)</span> <span class="kw">begin</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> <span class="dv">1</span>’b1<span class="op">;</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>            result <span class="op">=</span> <span class="dv">1</span>’b0<span class="op">;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> <span class="bn">1'b1</span><span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>            result <span class="op">=</span> <span class="bn">1'b0</span><span class="op">;</span></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end</span></span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">else</span> <span class="kw">begin</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> <span class="dv">1</span>’b0<span class="op">;</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>            result <span class="op">=</span> <span class="dv">1</span>’b0<span class="op">;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> <span class="bn">1'b0</span><span class="op">;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>            result <span class="op">=</span> <span class="bn">1'b0</span><span class="op">;</span></span>
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end</span></span>
 <span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Remember cover all your cases!</p>
+<p>The lesson is simple: cover all your cases!</p>
 </section>
 <section id="task-implement-a-4-bit-gray-code-counter" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="task-implement-a-4-bit-gray-code-counter"><span class="header-section-number">3.4</span> Task: Implement a 4-bit Gray Code Counter</h2>
-<p>Your task is to implement a 4-bit Gray Code counter, that changes its state with the frequency of 1 Hz.</p>
-<p>Steps required: 1. Start with two counters: a modulo 100<em>10^6 counter and a classical binary counter that counts from 0 to 15. 2. The first counter increments its value every system clock cycle. 3. The other counter changes its value when the first counter reaches the value 100</em>10^6-1. When the input <em>up_down</em> is equal to 0, the counter increments its value; otherwise it decreases. 4. Convert the state of the binary counter to Gray Code.</p>
-<p>Python code snippet that illustrates the behaviour of gray code counter</p>
+<p>Your task is to implement a 4-bit Gray code counter that changes its state with a frequency of 1 Hz. Follow these steps:</p>
+<ol type="1">
+<li>Start with two counters: a modulo 100·10^6 counter and an ordinary binary counter that counts from 0 to 15.</li>
+<li>The first counter increments its value in every cycle of the system clock.</li>
+<li>The second counter changes its value when the first counter reaches 100·10^6 − 1. When the input <em>up_down</em> is 0, the counter increments its value, otherwise it decrements it.</li>
+<li>Convert the state of the binary counter to Gray code.</li>
+</ol>
+<p>The Python code below illustrates the behavior of the Gray code counter:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>binary_count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span>(<span class="dv">1</span>):</span>
@@ -458,6 +462,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>                binary_count <span class="op">=</span> binary_count <span class="op">-</span> <span class="dv">1</span></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    gray_code <span class="op">=</span> bin2gray(binary_count )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The function <code>bin2gray</code> maps each binary value to its Gray code:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bin2gray(binary):</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">match</span> binary:</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> <span class="dv">0</span>: <span class="cf">return</span> <span class="dv">0</span></span>
@@ -478,7 +483,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> <span class="dv">15</span>: <span class="cf">return</span> <span class="dv">8</span></span>
 <span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> _: <span class="cf">return</span> <span class="dv">0</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="example-code-structure" class="level3" data-number="3.4.1">
-<h3 data-number="3.4.1" class="anchored" data-anchor-id="example-code-structure"><span class="header-section-number">3.4.1</span> Example Code Structure:</h3>
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="example-code-structure"><span class="header-section-number">3.4.1</span> Example Code Structure</h3>
+<p>Start from the following skeleton:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> gray_code_counter <span class="op">(</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic clk<span class="op">,</span> </span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic rst<span class="op">,</span> <span class="co">// Button </span></span>
@@ -499,49 +505,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span>
 <span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Tip: <a href="https://www.javatpoint.com/binary-to-gray-code-cconversion-in-digital-electronics">Binary to graycode converter</a></p>
+<p>The page <a href="https://www.javatpoint.com/binary-to-gray-code-cconversion-in-digital-electronics">Binary to Gray code converter</a> explains the conversion in more detail.</p>
 </section>
 </section>
 <section id="implementation-guidelines" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="implementation-guidelines"><span class="header-section-number">3.5</span> Implementation guidelines</h2>
-<p>Structural modeling, splitting a design into separate modules and instantiating them, is introduced in the next exercise. For now <code>gray_code_counter</code> stays a single module, so the three pieces below are not separate modules with their own ports, but three cooperating pieces of behavioral code inside <code>gray_code_counter</code>, sharing the internal signals <code>en</code> and <code>binary_count</code> already declared in the skeleton above. These three pieces of code are actually three separate <code>always</code> blocks, where first two are <code>always_ff</code> and the last one is <code>always_comb</code>. The first two blocks are sequential, the last one is combinational. The three pieces are described below.</p>
+<p>Structural modeling, which splits a design into separate modules and instantiates them, is introduced in the next exercise. For now, <code>gray_code_counter</code> stays a single module. The three pieces described below are therefore not separate modules with their own ports, but three cooperating pieces of behavioral code inside <code>gray_code_counter</code>, which share the internal signals <code>en</code> and <code>binary_count</code> already declared in the skeleton. Each piece is a separate <code>always</code> block. The first two are sequential <code>always_ff</code> blocks, and the last one is a combinational <code>always_comb</code> block.</p>
 <section id="divider" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="divider"><span class="header-section-number">3.5.1</span> Divider</h3>
-<p>The divider turns the 100 MHz system clock into a single, once-per-second pulse on <code>en</code>. It is a free running counter, the same idea you will meet again as the standalone <code>prescaler</code> module in the next exercise.</p>
-<p>Declare an internal register wide enough to count up to 100,000,000:</p>
+<p>The divider turns the 100 MHz system clock into a single pulse on <code>en</code> once per second. It is a free-running counter, the same idea that we meet again as the standalone <code>prescaler</code> module in the next exercise. Declare an internal register wide enough to count up to 100 000 000:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">26</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> div_count<span class="op">;</span> <span class="co">// 2^27 &gt; 100,000,000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Behavior:</p>
-<ul>
-<li>On every rising edge of <code>clk</code>, if <code>rst</code> is high, reset <code>div_count</code> to zero.</li>
-<li>Otherwise, increment <code>div_count</code> by one on every rising edge. This is step 2 from above, the first counter incrementing every system clock cycle.</li>
-<li>When <code>div_count</code> reaches 100,000,000 - 1, drive <code>en</code> high for that clock cycle and let <code>div_count</code> wrap back to zero on the next edge, restarting the count.</li>
-<li>The result is a single clock cycle pulse on <code>en</code> once every 100,000,000 clock cycles. At 100 MHz that is exactly once per second.</li>
-</ul>
+<p>On every rising edge of <code>clk</code>, if <code>rst</code> is high, the divider resets <code>div_count</code> to zero. Otherwise it increments <code>div_count</code> by one, which is step 2 of the task above, the first counter incrementing in every cycle of the system clock. When <code>div_count</code> reaches 100 000 000 − 1, the divider drives <code>en</code> high for that clock cycle, and <code>div_count</code> wraps back to zero on the next edge, which restarts the count. The result is a pulse on <code>en</code> that lasts one clock cycle and repeats every 100 000 000 clock cycles, which at 100 MHz is exactly once per second.</p>
 </section>
 <section id="updown-binary-counter" class="level3" data-number="3.5.2">
 <h3 data-number="3.5.2" class="anchored" data-anchor-id="updown-binary-counter"><span class="header-section-number">3.5.2</span> Up/down binary counter</h3>
-<p><code>binary_count</code> is the 4-bit counter whose value eventually gets Gray encoded for the LEDs. Unlike <code>div_count</code>, it does not advance on every clock edge. It only advances once per second, on a clock edge where <code>en</code> is high.</p>
-<p>Behavior:</p>
-<ul>
-<li>On every rising edge of <code>clk</code>, if <code>rst</code> is high, reset <code>binary_count</code> to zero.</li>
-<li>Otherwise, only change <code>binary_count</code> on a clock edge where <code>en</code> is high. When <code>up_down</code> is 0, increment <code>binary_count</code>, wrapping from 15 back to 0. When <code>up_down</code> is 1, decrement it, wrapping from 0 back to 15.</li>
-<li>On a clock edge where <code>en</code> is low, hold <code>binary_count</code> at its current value.</li>
-<li>Because <code>en</code> pulses only once per second, <code>binary_count</code> also only changes once per second, which is where the counter’s 1 Hz update rate comes from.</li>
-</ul>
+<p>The signal <code>binary_count</code> is the 4-bit counter whose value is eventually encoded in Gray code for the LEDs. Unlike <code>div_count</code>, it does not advance on every clock edge, but only on a clock edge where <code>en</code> is high, which happens once per second.</p>
+<p>On every rising edge of <code>clk</code>, if <code>rst</code> is high, the counter resets <code>binary_count</code> to zero. Otherwise it changes <code>binary_count</code> only on a clock edge where <code>en</code> is high. When <code>up_down</code> is 0, it increments <code>binary_count</code>, wrapping from 15 back to 0, and when <code>up_down</code> is 1, it decrements it, wrapping from 0 back to 15. On a clock edge where <code>en</code> is low, it holds <code>binary_count</code> at its current value. Because <code>en</code> pulses only once per second, <code>binary_count</code> also changes only once per second, and this is where the 1 Hz update rate of the counter comes from.</p>
 </section>
 <section id="gray-code-converter" class="level3" data-number="3.5.3">
 <h3 data-number="3.5.3" class="anchored" data-anchor-id="gray-code-converter"><span class="header-section-number">3.5.3</span> Gray code converter</h3>
-<p>The converter has no state of its own. It is a purely combinational function of <code>binary_count</code>, mapping each of the 16 possible values to the corresponding Gray code word from the <code>bin2gray</code> table above.</p>
-<p>Behavior:</p>
-<ul>
-<li>Use <code>always_comb</code> with a <code>case</code> statement on <code>binary_count</code>, one branch per value 0 through 15, assigning the matching Gray code word to <code>gray_code</code> in each branch.</li>
-<li>Always include a <code>default</code> branch, even though cases 0 through 15 already cover every possible 4-bit value. The Common mistakes section earlier in this chapter explains why an incomplete <code>case</code> without a <code>default</code> infers a latch instead of the combinational logic you intended.</li>
-<li>Because the conversion is combinational, <code>gray_code</code> updates immediately whenever <code>binary_count</code> changes. No separate clocking is needed here. <code>binary_count</code> already only changes once per second, so <code>gray_code</code> will too.</li>
-</ul>
+<p>The converter has no state of its own. It is a purely combinational function of <code>binary_count</code>, which maps each of the 16 possible values to the corresponding Gray code word from the <code>bin2gray</code> table above.</p>
+<p>Describe it with <code>always_comb</code> and a <code>case</code> statement on <code>binary_count</code>, with one branch for each value from 0 to 15 that assigns the matching Gray code word to <code>gray_code</code>. Always include a <code>default</code> branch, even though the cases 0 to 15 already cover every possible 4-bit value. The section on common mistakes explains why an incomplete <code>case</code> without a <code>default</code> infers a latch instead of the intended combinational logic. Because the conversion is combinational, <code>gray_code</code> updates immediately whenever <code>binary_count</code> changes, and no separate clocking is needed. Since <code>binary_count</code> changes only once per second, so does <code>gray_code</code>.</p>
 </section>
 <section id="pin-mapping" class="level3" data-number="3.5.4">
 <h3 data-number="3.5.4" class="anchored" data-anchor-id="pin-mapping"><span class="header-section-number">3.5.4</span> Pin mapping</h3>
-<p>Connect the <code>clk</code> signal to the system clock (100 MHz), the <code>rst</code> signal to the middle button, the <code>up_down</code> signal to the switch, and the <code>gray_code</code> signal to the LEDs.</p>
+<p>Connect the <code>clk</code> signal to the 100 MHz system clock, the <code>rst</code> signal to the middle button, the <code>up_down</code> signal to a switch, and the <code>gray_code</code> signal to the LEDs:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode tcl code-with-copy"><code class="sourceCode tcl"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Clock signal</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>set_property -<span class="kw">dict</span> <span class="kw">{</span> PACKAGE_PIN E3    IOSTANDARD LVCMOS33 <span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span> clk <span class="kw">}]</span>; <span class="co">#IO_L12P_T1_MRCC_35 Sch=clk100mhz</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>create_clock -<span class="ot">add</span> -<span class="ot">name</span> sys_clk_pin -period <span class="fl">10.00</span> -waveform <span class="kw">{</span><span class="dv">0</span> <span class="dv">5</span><span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span>clk<span class="kw">}]</span>;</span>
@@ -558,6 +546,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co">##Buttons</span></span>
 <span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>set_property -<span class="kw">dict</span> <span class="kw">{</span> PACKAGE_PIN N17   IOSTANDARD LVCMOS33 <span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span> rst <span class="kw">}]</span>; <span class="co">#IO_L9P_T1_DQS_14 Sch=btnc</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>create_clock</code> line tells the timing analyzer that <code>clk</code> is a 100 MHz clock, with a period of 10 ns. The tools use it to check that every path between two flip-flops is fast enough for this clock.</p>
 <!-- 
 ## Blocking vs Non-blocking Assignment in Verilog
 
@@ -1098,6 +1087,19 @@ In this example, both [`a`](command:_github.copilot.openSymbolFromReferences?%5B
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

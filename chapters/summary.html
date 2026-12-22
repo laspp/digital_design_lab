@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>12&nbsp; Project Assignments: HIPV SoC – Digital Design Lab</title>
+<title>Summary – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/appendix-oscilloscope.html" rel="prev">
+<link href="../chapters/hw1.html" rel="next">
+<link href="../chapters/08-hipv-7seg.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -44,10 +45,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -88,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix-oscilloscope.html">Appendix</a></li><li class="breadcrumb-item"><a href="../chapters/appendix-project-assignments.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-tools-intro.html">Lab Exercises</a></li><li class="breadcrumb-item"><a href="../chapters/summary.html">Summary</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -103,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -116,7 +117,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -173,6 +174,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,8 +216,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -220,29 +227,15 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#assignment-2-i²c-master-controller" id="toc-assignment-2-i²c-master-controller" class="nav-link active" data-scroll-target="#assignment-2-i²c-master-controller"><span class="header-section-number">12.1</span> Assignment 2: I²C master controller</a></li>
-  <li><a href="#taken-assignment-3-keyboard-controller" id="toc-taken-assignment-3-keyboard-controller" class="nav-link" data-scroll-target="#taken-assignment-3-keyboard-controller"><span class="header-section-number">12.2</span> (TAKEN) Assignment 3: Keyboard controller</a></li>
-  <li><a href="#assignment-4-audio-subsystem" id="toc-assignment-4-audio-subsystem" class="nav-link" data-scroll-target="#assignment-4-audio-subsystem"><span class="header-section-number">12.3</span> Assignment 4: Audio subsystem</a></li>
-  <li><a href="#assignment-5-sd-card-controller" id="toc-assignment-5-sd-card-controller" class="nav-link" data-scroll-target="#assignment-5-sd-card-controller"><span class="header-section-number">12.4</span> Assignment 5: SD card controller</a></li>
-  <li><a href="#assignment-6-quad-spi-flash-controller" id="toc-assignment-6-quad-spi-flash-controller" class="nav-link" data-scroll-target="#assignment-6-quad-spi-flash-controller"><span class="header-section-number">12.5</span> Assignment 6: Quad-SPI flash controller</a></li>
-  <li><a href="#assignment-7-dma-engine" id="toc-assignment-7-dma-engine" class="nav-link" data-scroll-target="#assignment-7-dma-engine"><span class="header-section-number">12.6</span> Assignment 7: DMA engine</a></li>
-  <li><a href="#assignment-8-crc-and-hash-accelerator" id="toc-assignment-8-crc-and-hash-accelerator" class="nav-link" data-scroll-target="#assignment-8-crc-and-hash-accelerator"><span class="header-section-number">12.7</span> Assignment 8: CRC and hash accelerator</a></li>
-  <li><a href="#assignment-9-trace-buffer" id="toc-assignment-9-trace-buffer" class="nav-link" data-scroll-target="#assignment-9-trace-buffer"><span class="header-section-number">12.8</span> Assignment 9: Trace buffer</a></li>
-  <li><a href="#assignment-10-your-project-idea" id="toc-assignment-10-your-project-idea" class="nav-link" data-scroll-target="#assignment-10-your-project-idea"><span class="header-section-number">12.9</span> Assignment 10: Your project idea</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix-oscilloscope.html">Appendix</a></li><li class="breadcrumb-item"><a href="../chapters/appendix-project-assignments.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-tools-intro.html">Lab Exercises</a></li><li class="breadcrumb-item"><a href="../chapters/summary.html">Summary</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-project-assignments" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></h1>
+<h1 class="title">Summary</h1>
 </div>
 
 
@@ -259,175 +252,13 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This appendix lists the project assignments for the semester.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Project assignments substitute oral exams. If you do not complete a project assignment, you will need to take an oral exam to pass the course.</p>
-</div>
-</div>
-<p>Assignments 2–9 have the same shape: you design a custom peripheral from scratch, attach it to the HIPV SoC crossbar as a new OBI slave, write a driver for it, and demonstrate it on the FPGA. Assignment 10 may instead propose a peripheral, a processor-core extension, or an implementation-flow investigation. The SoC, the core, the crossbar and the build flow are otherwise given.</p>
-<p>Common requirements for all assignments:</p>
-<ul>
-<li>The target board is the Digilent Nexys A7-100T.</li>
-<li>The RTL is written in SystemVerilog and follows <code>NamingConvention.md</code>.</li>
-<li>Verification uses cocotb and Verilator.</li>
-<li>The peripheral must be your own RTL. Xilinx IP cores and third-party HDL are not allowed.</li>
-<li>Groups have up to 2 students.</li>
-</ul>
-<section id="assignment-2-i²c-master-controller" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="assignment-2-i²c-master-controller"><span class="header-section-number">12.1</span> Assignment 2: I²C master controller</h2>
-<p>Implement an I²C master peripheral and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
-<ul>
-<li>Standard mode (100 kHz) and fast mode (400 kHz), selected by a clock divider.</li>
-<li>Correct generation of START, repeated START and STOP conditions.</li>
-<li>7-bit addressing, read and write transfers, and ACK/NACK handling in both directions.</li>
-<li>Open-drain behaviour on SCL and SDA. The master drives low, releases high, and never drives high. Internal modules use separate <code>in</code>/<code>out</code>/<code>oe</code> signals. The tri-state buffers belong in <code>top.sv</code>.</li>
-<li>Clock stretching. The master must tolerate a slave holding SCL low.</li>
-<li>A unit testbench that includes a behavioural I²C slave model and covers a NACK case and a clock-stretch case.</li>
-<li>A driver for the core and an application that reads the onboard ADT7420 temperature sensor and prints degrees Celsius over the UART.</li>
-</ul>
-</section>
-<section id="taken-assignment-3-keyboard-controller" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="taken-assignment-3-keyboard-controller"><span class="header-section-number">12.2</span> (TAKEN) Assignment 3: Keyboard controller</h2>
-<p>Implement a keyboard controller and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
-<ul>
-<li>A PS/2 protocol receiver for 11-bit frames, with data sampled on the falling edge of the keyboard clock, and parity and framing checks.</li>
-<li>Glitch filtering on both PS/2 lines. The signals come off a connector and are not clean.</li>
-<li>Scan-code to ASCII translation in hardware, including shift and caps-lock handling.</li>
-<li>A receive FIFO at least 8 entries deep, so keystrokes are not lost while the CPU is busy, with full/empty/overflow status.</li>
-<li>Both the translated character and the raw scan code readable via MMIO.</li>
-<li>A driver for the core and an interactive application. The application echoes keystrokes over the UART and implements a small command interpreter (<code>led on</code>, <code>temp</code>, <code>help</code>).</li>
-</ul>
-</section>
-<section id="assignment-4-audio-subsystem" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="assignment-4-audio-subsystem"><span class="header-section-number">12.3</span> Assignment 4: Audio subsystem</h2>
-<p>Implement an audio subsystem and integrate it into the HIPV SoC. The subsystem should have the following functionality:</p>
-<ul>
-<li>An audio buffer in block RAM, large enough to hold one short recording, loaded by the CPU through a memory-mapped window.</li>
-<li>A playback engine that walks the buffer in hardware at a programmable sample rate. The CPU loads the buffer and starts playback. It does not feed samples one by one.</li>
-<li>A PWM (or sigma-delta) output stage driving the mono audio jack, with a programmable output level.</li>
-<li>Start/stop/loop control and a sample-position counter readable via MMIO.</li>
-<li>A smoothing filter, implemented as a simple FIR low-pass on the output stream, with coefficients settable via MMIO and a bypass bit.</li>
-<li>A unit testbench that plays a known waveform out of the buffer and checks the output stream against a golden model computed in the testbench.</li>
-<li>A driver for the core and an application that loads a waveform generated in C and plays it back. The slide switches select the sample rate and the filter bypass.</li>
-</ul>
-</section>
-<section id="assignment-5-sd-card-controller" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="assignment-5-sd-card-controller"><span class="header-section-number">12.4</span> Assignment 5: SD card controller</h2>
-<p>Implement an SD card controller and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
-<ul>
-<li>The SPI-mode SD protocol, with the full initialisation sequence (CMD0, CMD8, ACMD41, CMD58), including the switch from 400 kHz to the fast clock.</li>
-<li>Single-block read (CMD17) and single-block write (CMD24) of 512-byte blocks.</li>
-<li>CRC7 for commands and CRC16 for data blocks, computed in hardware.</li>
-<li>A 512-byte block buffer inside the peripheral, readable and writable by the CPU as MMIO words. A block transfer then costs one command rather than 512 register pokes.</li>
-<li>Timeout detection with a reported error code, so a missing or faulty card cannot hang the CPU.</li>
-<li>A unit testbench that includes a behavioural SD card model. The model responds to the initialisation sequence and serves block reads. The testbench covers a CRC error and a timeout.</li>
-<li>A driver for the core and an application that reads the master boot record, prints the partition table over the UART, and reads a named file from a FAT16/32 filesystem. A read-only FAT parser in C is part of the assignment.</li>
-</ul>
-</section>
-<section id="assignment-6-quad-spi-flash-controller" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="assignment-6-quad-spi-flash-controller"><span class="header-section-number">12.5</span> Assignment 6: Quad-SPI flash controller</h2>
-<p>Implement a Quad-SPI flash controller and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
-<ul>
-<li>Single-SPI command mode for the housekeeping commands: read JEDEC ID (0x9F), read status, write enable, sector erase and page program.</li>
-<li>Quad read mode (0xEB or 0x6B) with the correct number of dummy cycles. This is the heart of the assignment.</li>
-<li>Page programming with the busy-polling loop in hardware, so software issues one write command rather than babysitting the flash.</li>
-<li>Sector erase with progress status.</li>
-<li>A unit testbench that includes a behavioural flash model with a programmable dummy cycle count, and proves the controller reads correctly at two different settings.</li>
-<li>A driver for the core and an application that writes a data block, survives a power cycle, and reads the block back intact.</li>
-</ul>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The FPGA configuration bitstream lives in the same flash. Erase only sectors well above the bitstream.</p>
-</div>
-</div>
-</section>
-<section id="assignment-7-dma-engine" class="level2" data-number="12.6">
-<h2 data-number="12.6" class="anchored" data-anchor-id="assignment-7-dma-engine"><span class="header-section-number">12.6</span> Assignment 7: DMA engine</h2>
-<p>Implement a DMA engine and integrate it into the HIPV SoC. The engine should have the following functionality:</p>
-<ul>
-<li>An OBI slave port for its registers and an OBI master port for moving data. This makes it the third master on the crossbar, so <code>NUM_MASTERS</code> and the arbiter instantiation change as well.</li>
-<li>Memory-to-memory block copy with programmable source, destination and length.</li>
-<li>Programmable transfer width (byte, half-word, word) and address increment, including a fixed-destination mode so a block can be pushed to a peripheral register.</li>
-<li>A completion status bit and a transferred-byte count, so software can poll progress.</li>
-<li>Graceful handling of lost arbitration. The engine must stall, not drop transactions.</li>
-<li>A unit testbench that verifies master-port protocol compliance (no address change before grant, exactly one response consumed per request). The testbench also runs the engine against the crossbar with the CPU ports kept busy, so arbitration conflicts actually occur.</li>
-<li>A driver for the core and an application that copies a block with the DMA and with a C loop, verifies that the two agree, and times both with the SoC timer.</li>
-</ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This is the only assignment that modifies the interconnect. Read <code>docs/INTERCONNECT.md</code> carefully, in particular the section on pending-slave response routing.</p>
-</div>
-</div>
-</section>
-<section id="assignment-8-crc-and-hash-accelerator" class="level2" data-number="12.7">
-<h2 data-number="12.7" class="anchored" data-anchor-id="assignment-8-crc-and-hash-accelerator"><span class="header-section-number">12.7</span> Assignment 8: CRC and hash accelerator</h2>
-<p>Implement a data-integrity accelerator and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
-<ul>
-<li>CRC-32 (the Ethernet/zlib polynomial) and CRC-16-CCITT, selectable via MMIO.</li>
-<li>A configurable polynomial, initial value, input and output bit reflection, and final XOR, so the core can be made to match any standard CRC variant.</li>
-<li>Byte, half-word and word feed modes, giving the same result regardless of how a given byte stream is fed.</li>
-<li>A multi-bit-per-cycle implementation that processes at least 8 bits per clock. Compare its area and timing against a 1-bit-per-clock version.</li>
-<li>A unit testbench that checks against Python’s <code>zlib.crc32</code> over random data of every length from 0 to 64 bytes, and against published check values (<code>"123456789"</code> → <code>0xCBF43926</code> for CRC-32).</li>
-<li>A driver for the core and an application that computes the CRC of a block of memory in hardware and in software, checks that they agree, and times both. Report the cost in LUTs from the synthesis log.</li>
-</ul>
-</section>
-<section id="assignment-9-trace-buffer" class="level2" data-number="12.8">
-<h2 data-number="12.8" class="anchored" data-anchor-id="assignment-9-trace-buffer"><span class="header-section-number">12.8</span> Assignment 9: Trace buffer</h2>
-<p>Implement an on-chip trace buffer, a miniature logic analyser, and integrate it into the HIPV SoC. The peripheral should have the following functionality:</p>
-<ul>
-<li>A capture buffer in block RAM that records a configurable set of signals once per clock cycle, readable by the CPU through a memory-mapped window.</li>
-<li>A trigger unit. Capture starts when the observed signals match a programmable value/mask pair. A programmable number of pre-trigger samples is kept, so you can see what happened before the event.</li>
-<li>A sample-rate divider, for capturing slow activity over a long window.</li>
-<li>Run/stop/armed status and a sample counter.</li>
-<li>Probe inputs wired at the SoC top level to something worth watching, such as the IFU’s <code>ObiReqF</code>/<code>ObiGntF</code>/<code>ObiRvalidF</code>/<code>ValidF</code>/<code>PCSrcE</code> or the crossbar’s arbitration grants.</li>
-<li>A unit testbench that verifies the trigger logic, including the pre-trigger window, and checks that the buffer wraps correctly.</li>
-<li>A driver for the core and an application that captures the fetch handshake around a taken branch and dumps the buffer over the UART. A host script that converts the dump into a VCD file for GTKWave is part of the deliverable. The captured waveform must match the Verilator simulation of the same program.</li>
-</ul>
-</section>
-<section id="assignment-10-your-project-idea" class="level2" data-number="12.9">
-<h2 data-number="12.9" class="anchored" data-anchor-id="assignment-10-your-project-idea"><span class="header-section-number">12.9</span> Assignment 10: Your project idea</h2>
-<p>Propose your own peripheral or extension for the HIPV SoC. The instructor must approve the proposal before you start. The proposal must state what the peripheral does, its register map, how you will verify it, and what the hardware demo will be.</p>
-<p>Ideas that would be accepted:</p>
-<ul>
-<li>An Ethernet MAC for the onboard PHY, with a loopback demo.</li>
-<li>A stepper-motor or BLDC commutation controller on a Pmod.</li>
-<li>A quadrature-encoder interface with velocity estimation.</li>
-<li>An XADC interface that reads the internal temperature and voltage sensors.</li>
-<li>A fixed-point vector/dot-product accelerator, with a benchmark against C.</li>
-<li>An interrupt controller. This is a natural fit, but the core has no trap support yet, so it becomes a core assignment as well as a peripheral one. Discuss it with the instructor first.</li>
-<li>Wireless interface through a Pmod, such as Bluetooth or LoRa. The demo can be a simple chat application between two boards.</li>
-<li>A VGA graphics system with a sprite. Generate VGA timing, display a background, and draw at least one independently movable sprite whose image is stored in on-chip memory. Include a way for the CPU to control the sprite position and demonstrate movement on a monitor.</li>
-<li>An improvement to the HIPV processor core. Choose a focused enhancement with the instructor (for example, a small branch predictor or a datapath optimization), compare it against the unmodified core, and verify functional correctness with simulation and a measurable performance or resource comparison.</li>
-<li>ASIC synthesis of the HIPV core. Prepare the core for an ASIC synthesis flow, document the target library and constraints, run synthesis, and report area and timing results. The proposal should identify the available flow and technology library up front; physical design or fabrication is not required unless agreed with the instructor.</li>
-</ul>
+<p>In these exercises we have travelled the whole digital design cycle many times, from a specification to a circuit running on the board. The circuits grew from three switches driving four LEDs to a RISC-V system on chip with a peripheral of our own, but a few lessons stayed the same throughout.</p>
+<p>The first lesson is that hardware description is not programming. A continuous assignment describes a wire, not a statement that runs once, and every <code>always</code> block describes a piece of hardware that works in parallel with all the others. An <code>always_comb</code> block that does not assign a signal on every path does not keep the old value for free: it infers a latch. Thinking in terms of the circuit that the code describes, rather than the order in which the lines are written, avoids most of these mistakes.</p>
+<p>The second lesson is to build bottom up and to test each piece on its own. A prescaler, a shift register or a bus wrapper is small enough to be checked completely in a short simulation, while the same bug inside a complete system shows up only as a wrong number on the display after a long synthesis run. Unit testbenches, from simple ones that print values to self-checking cocotb tests, find bugs in seconds and tell us where they are.</p>
+<p>The third lesson is that everything in a synchronous design is counted in clock cycles. A second, a baud period and the refresh period of a display all become counters with a limit derived from the clock frequency, and a slow event is a one-cycle enable pulse, never a separate clock. The same rule appears in software: the C program must know the clock frequency of the hardware it runs on.</p>
+<p>The last lesson is that interfaces make systems composable. The OBI wrapper of a peripheral follows the same short pattern in every slave, the handshake between two state machines lets one wait for the other without knowing how long it takes, and a small driver hides the register map from the application. With these patterns, adding a new peripheral to the HIPV SoC is a matter of a few well-defined steps rather than a redesign.</p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -908,14 +739,30 @@ Note
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/appendix-oscilloscope.html" class="pagination-link" aria-label="Appendix: Using the Oscilloscope and Signal Generator">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Appendix: Using the Oscilloscope and Signal Generator</span></span>
+      <a href="../chapters/08-hipv-7seg.html" class="pagination-link" aria-label="Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../chapters/hw1.html" class="pagination-link" aria-label="Homework 1: Extending the HIPV core">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

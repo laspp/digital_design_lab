@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1&nbsp; First exercise: Tools and the Digital Design Cycle – Digital Design Lab</title>
+<title>1&nbsp; First exercise: Tools and the Digital Design Cycle – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -292,25 +298,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This first lab has two goals. First, to introduce the <strong>digital design cycle</strong> — the sequence of steps every digital circuit goes through, from an idea to a working bitstream on real hardware — so that you understand <em>why</em> each later lab does what it does. Second, to get your machine set up with the toolchain we use throughout the course, so the remaining labs are about designing hardware rather than fighting installers.</p>
+<p>This first exercise has two goals. The first is to introduce the <strong>digital design cycle</strong>, the sequence of steps that every digital circuit goes through on its way from an idea to a working bitstream on real hardware. Knowing the cycle explains <em>why</em> each later exercise does what it does. The second goal is to set up the toolchain that we use throughout the course, so that the remaining exercises are about designing hardware rather than fighting installers.</p>
 <section id="the-digital-design-cycle" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="the-digital-design-cycle"><span class="header-section-number">1.1</span> The digital design cycle</h2>
-<p>Every design in this course, however small, passes through the same stages:</p>
-<ol type="1">
-<li><strong>Specification</strong> — describe, in plain language, what the circuit must do: its inputs, its outputs, and the relationship between them.</li>
-<li><strong>RTL design entry</strong> — write that behavior in a hardware description language. In this course, that language is SystemVerilog.</li>
-<li><strong>Functional verification (simulation)</strong> — before touching real hardware, simulate the design against a testbench to check it behaves as specified. Bugs are far cheaper to find here than on a board.</li>
-<li><strong>Synthesis</strong> — translate the RTL description into a gate-level netlist: a graph of primitive logic cells and the wires connecting them.</li>
-<li><strong>Place &amp; route (implementation)</strong> — map that netlist onto the FPGA’s actual resources (logic cells, routing wires, I/O pins), respecting the timing and pin constraints you provide.</li>
-<li><strong>Bitstream generation</strong> — package the placed-and-routed design into the binary configuration file the FPGA fabric loads on power-up.</li>
-<li><strong>Programming</strong> — load the bitstream onto the physical board.</li>
-<li><strong>Hardware validation</strong> — check that the programmed board actually does what you specified in step 1. If it doesn’t, you go back to step 1 or 2 and iterate.</li>
-</ol>
-<p>Steps 3–7 are exactly what a toolchain automates for you. Knowing this sequence matters because when something goes wrong, the first useful question is <em>which stage failed</em> — a syntax error is a design-entry problem, a mismatch with the testbench is a verification problem, an unroutable design is a place &amp; route problem, and an LED that doesn’t light despite a clean build is a hardware/pin-constraint problem. Each points you to a different fix.</p>
+<p>Every design in this course, however small, passes through the same stages. It starts with a <strong>specification</strong>, a plain-language description of what the circuit must do: its inputs, its outputs and the relationship between them. In <strong>RTL design entry</strong> we write that behavior in a hardware description language, which in this course is SystemVerilog. Before touching real hardware, we perform <strong>functional verification</strong>, simulating the design against a testbench to check that it behaves as specified. Bugs are far cheaper to find here than on a board.</p>
+<p><strong>Synthesis</strong> then translates the RTL description into a gate-level netlist, a graph of primitive logic cells and the wires that connect them. <strong>Place and route</strong>, also called implementation, maps that netlist onto the actual resources of the FPGA (logic cells, routing wires and I/O pins), respecting the timing and pin constraints we provide. <strong>Bitstream generation</strong> packages the placed and routed design into the binary configuration file that the FPGA fabric loads at power-up, and <strong>programming</strong> loads this bitstream onto the physical board. The last stage is <strong>hardware validation</strong>, where we check that the programmed board actually does what the specification asked for. If it does not, we go back to the specification or to the RTL and iterate.</p>
+<p>The stages from simulation to programming are exactly what a toolchain automates for us. Knowing the sequence matters because, when something goes wrong, the first useful question is <em>which stage failed</em>. A syntax error is a design-entry problem, a mismatch with the testbench is a verification problem, an unroutable design is a place-and-route problem, and an LED that does not light despite a clean build is a problem with the hardware or the pin constraints. Each of them points to a different fix.</p>
 </section>
 <section id="tools-used-in-this-course" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="tools-used-in-this-course"><span class="header-section-number">1.2</span> Tools used in this course</h2>
-<p>In previous years this course used <strong>Xilinx Vivado</strong>, a proprietary, vendor-specific design suite. <strong>Starting this year, we use <a href="https://logismith.github.io/Anvil/">Anvil</a></strong> — a small, open-source CLI that drives an entirely open FPGA flow (no license, no account, no multi-GB installer). Anvil orchestrates the same stages described above using open tools:</p>
+<p>In previous years this course used <strong>Xilinx Vivado</strong>, a proprietary design suite from the FPGA vendor. <strong>Starting this year, we use <a href="https://logismith.github.io/Anvil/">Anvil</a></strong>, a small open-source command-line tool that drives an entirely open FPGA flow, with no license, no account and no installer of several gigabytes. Anvil orchestrates the stages of the design cycle with open tools, as the table below shows.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -333,7 +330,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>Place &amp; route</td>
-<td><strong>VPR</strong> (part of the <a href="https://f4pga.org">F4PGA</a> project — Yosys + VPR together)</td>
+<td><strong>VPR</strong> (part of the <a href="https://f4pga.org">F4PGA</a> project, Yosys + VPR together)</td>
 </tr>
 <tr class="odd">
 <td>Bitstream generation</td>
@@ -345,8 +342,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Anvil itself just wires these tools together behind a handful of commands (<code>anvil init</code>, <code>anvil build</code>, <code>anvil test</code>, <code>anvil program</code>) so you don’t invoke each one by hand.</p>
-<p>Anvil supports two FPGA boards, the <strong>Digilent Nexys A7 100T</strong> and the <strong>Nexys A7 50T</strong>. Both boards are used across the exercises in this course.</p>
+<p>Anvil itself only wires these tools together behind a handful of commands (<code>anvil init</code>, <code>anvil build</code>, <code>anvil test</code> and <code>anvil program</code>), so that we do not have to invoke each tool by hand. It supports two FPGA boards, the <strong>Digilent Nexys A7 100T</strong> and the <strong>Nexys A7 50T</strong>, and both boards are used in the exercises of this course.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -357,30 +353,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Anvil supports both the <strong>Nexys A7 100T</strong> and the <strong>Nexys A7 50T</strong> (support for the 50T was added in Anvil 1.1.0).</p>
+<p>Anvil supports both the <strong>Nexys A7 100T</strong> and the <strong>Nexys A7 50T</strong>. Support for the 50T was added in Anvil 1.1.0.</p>
 <p><strong>Your own computer:</strong> a normal installation works out of the box. If you installed Anvil before the 50T was added, run <code>anvil update</code> once.</p>
-<p><strong>Classroom computers:</strong> these have an older Anvil and you cannot run <code>anvil update</code> there (it needs <code>sudo</code>). Apply the classroom patch instead; it needs no administrator rights and changes only files in your home directory:</p>
+<p><strong>Classroom computers:</strong> these have an older Anvil, and you cannot run <code>anvil update</code> there because it needs <code>sudo</code>. Apply the classroom patch instead. It needs no administrator rights and changes only files in your home directory:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://gist.githubusercontent.com/RatkoFri/d12d34610a58260a58a803eec74e7185/raw/anvil-nexys50t.sh</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> anvil-nexys50t.sh</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run it once per account; running it again does no harm. Check the result with <code>anvil boards</code> (both boards should be listed) and <code>anvil doctor</code>. Then start a 50T project with:</p>
+<p>Run it once per account. Running it again does no harm. Check the result with <code>anvil boards</code>, which should list both boards, and with <code>anvil doctor</code>. Then start a 50T project with:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> init <span class="at">--board</span> Nexys-A7-50T <span class="at">--example</span> switches-leds</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
 <section id="installing-anvil" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="installing-anvil"><span class="header-section-number">1.3</span> Installing Anvil</h2>
-<p><strong>Prerequisites</strong>: a native <strong>Ubuntu 22.04 LTS</strong> machine, or <strong>WSL2</strong> on Windows (the docs call out the handful of WSL-only steps, mainly around forwarding the board’s USB connection, as “WSL only”). Docker support is not available yet.</p>
-<p>The recommended path is the automated setup script:</p>
+<p>Anvil needs a native <strong>Ubuntu 22.04 LTS</strong> machine or <strong>WSL2</strong> on Windows. The documentation marks the few steps that apply only to WSL, mainly the forwarding of the USB connection to the board, as “WSL only”. Docker is not supported yet. The recommended way to install is the automated setup script:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/LogiSmith/toolchain-setup/main/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you’d rather review the script before running it (always a reasonable instinct when piping a script into a shell):</p>
+<p>Piping a script from the internet into a shell deserves some caution, so it is a reasonable instinct to review the script before running it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/LogiSmith/toolchain-setup.git</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> toolchain-setup</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> install.sh</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./install.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A successful run ends with a green <code>✓ Toolchain installed and all tests passed</code> banner. Open a <strong>new</strong> shell afterward (so your updated <code>PATH</code>/aliases take effect) and verify with:</p>
+<p>A successful run ends with a green <code>✓ Toolchain installed and all tests passed</code> banner. Open a <strong>new</strong> shell afterwards, so that the updated <code>PATH</code> and aliases take effect, and verify the installation with:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> doctor</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For manual, tool-by-tool installation steps, WSL2-specific USB forwarding, and troubleshooting, see the full <a href="https://logismith.github.io/Docs/installation/">LogiSmith installation docs</a> — that page is the canonical reference and is more likely to stay current than a copy pasted here.</p>
+<p>The full <a href="https://logismith.github.io/Docs/installation/">LogiSmith installation documentation</a> describes the manual installation of each tool, the USB forwarding on WSL2 and the troubleshooting. That page is the canonical reference and is more likely to stay current than a copy pasted here.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -391,17 +386,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Plain <code>.sv</code> files have no syntax highlighting in VS Code out of the box. Install <a href="https://marketplace.visualstudio.com/items?itemName=mshr-h.VerilogHDL">Verilog-HDL/SystemVerilog</a> (publisher <code>mshr-h</code>) for SystemVerilog syntax highlighting and snippets, plus linting that reports syntax and elaboration errors directly in the editor as you type, instead of only after running <code>anvil build</code> or <code>iverilog</code>.</p>
-<p>The extension needs to be pointed at a linter. Since this course already installs <strong>Icarus Verilog</strong> as part of the Anvil toolchain, set <code>verilog.linting.linter</code> to <code>iverilog</code> in the extension’s settings rather than installing a separate tool like Verilator or Verible just for this. The <code>iverilog</code> executable needs to be on your <code>PATH</code>, which the Anvil installer already takes care of.</p>
+<p>Plain <code>.sv</code> files have no syntax highlighting in VS Code out of the box. Install the <a href="https://marketplace.visualstudio.com/items?itemName=mshr-h.VerilogHDL">Verilog-HDL/SystemVerilog</a> extension (publisher <code>mshr-h</code>). It provides syntax highlighting and snippets for SystemVerilog, as well as linting that reports syntax and elaboration errors in the editor as you type, instead of only after running <code>anvil build</code> or <code>iverilog</code>.</p>
+<p>The extension needs to be pointed at a linter. Since the Anvil toolchain already installs <strong>Icarus Verilog</strong>, set <code>verilog.linting.linter</code> to <code>iverilog</code> in the settings of the extension, rather than installing a separate tool such as Verilator or Verible only for this purpose. The <code>iverilog</code> executable must be on your <code>PATH</code>, which the Anvil installer already takes care of.</p>
 </div>
 </div>
 </section>
 <section id="your-first-design-basic_comb" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="your-first-design-basic_comb"><span class="header-section-number">1.4</span> Your first design: basic_comb</h2>
-<p>With <code>anvil doctor</code> passing, build a first design that exercises switches and LEDs directly, with no clock involved: a small combinational circuit.</p>
+<p>With <code>anvil doctor</code> passing, we build a first design that uses the switches and LEDs directly, with no clock involved: a small combinational circuit.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> basic_comb <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> basic_comb</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> init <span class="at">--board</span> Nexys-A7-100T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This scaffolds a project:</p>
+<p>This command creates the skeleton of a project:</p>
 <pre><code>basic_comb/
 ├── config.json    # board + module configuration
 ├── top.sv         # top-level design — edit this
@@ -410,7 +405,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 └── Makefile</code></pre>
 <section id="whats-in-config.json" class="level4" data-number="1.4.0.1">
 <h4 data-number="1.4.0.1" class="anchored" data-anchor-id="whats-in-config.json"><span class="header-section-number">1.4.0.1</span> What’s in <code>config.json</code></h4>
-<p><code>config.json</code> is the per-project manifest every <code>anvil</code> command reads (<code>build</code>, <code>test</code>, <code>program</code>). <code>anvil init --board Nexys-A7-100T</code> fills it in for you, so you won’t normally hand-edit it in this lab — but it’s worth knowing what’s there:</p>
+<p>The file <code>config.json</code> is the project manifest that every <code>anvil</code> command (<code>build</code>, <code>test</code> and <code>program</code>) reads. The command <code>anvil init --board Nexys-A7-100T</code> fills it in, so we will not normally edit it by hand in this exercise, but it is worth knowing what it contains:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"project"</span><span class="fu">:</span> <span class="st">"basic_comb"</span><span class="fu">,</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"board"</span><span class="fu">:</span> <span class="st">"Nexys-A7-100T"</span><span class="fu">,</span></span>
@@ -421,14 +416,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"ofl_board"</span><span class="fu">:</span> <span class="st">"nexys_a7_100"</span><span class="fu">,</span></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"xdc"</span><span class="fu">:</span> <span class="st">"Nexys-A7-100T-Master.xdc"</span></span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><strong><code>project</code></strong> — the project’s name, defaulting to the directory name.</li>
-<li><strong><code>board</code></strong> — which entry of Anvil’s board registry (<code>boards.json</code>) this project targets; everything below <code>top</code> is copied in from that registry at <code>anvil init</code> time.</li>
-<li><strong><code>top</code></strong> — the top-level module name Anvil looks for when it builds your design. It defaults to <code>top</code>, which is exactly why the module in <code>top.sv</code> needs to be named <code>top</code> rather than <code>basic_comb</code>.</li>
-<li><strong><code>partname</code></strong>, <strong><code>device</code></strong>, <strong><code>target</code></strong>, <strong><code>ofl_board</code></strong>, <strong><code>xdc</code></strong> — board-specific details (exact FPGA part, device family, Makefile build target, <code>openFPGALoader</code> board identifier, and master constraints filename) that synthesis, place &amp; route, and programming each need. You won’t touch these directly for the Nexys A7 100T.</li>
-<li><strong><code>modules</code></strong> (not shown above, since this design has none) — a list of reusable RTL module dependencies with pinned versions, e.g.&nbsp;<code>"uart@1.0.0"</code>, added automatically by <code>anvil addmodule</code>. You’ll meet this once a later lab pulls in a shared peripheral block.</li>
-</ul>
-<p>Replace the contents of <code>top.sv</code> with three switch inputs feeding four LED outputs through simple boolean logic. Anvil expects the top-level module in <code>top.sv</code> to be named <code>top</code>, so the logic below is the same as the <a href="../code/01_lab/basic_comb.sv">basic_comb.sv starter file</a>, just renamed from <code>basic_comb</code> to <code>top</code>:</p>
+<p>The field <strong><code>project</code></strong> holds the name of the project, which defaults to the name of the directory. The field <strong><code>board</code></strong> selects the entry of the Anvil board registry (<code>boards.json</code>) that the project targets, and every field below <code>top</code> is copied from that registry when <code>anvil init</code> runs. The field <strong><code>top</code></strong> is the name of the top-level module that Anvil looks for when it builds the design. It defaults to <code>top</code>, which is exactly why the module in <code>top.sv</code> must be named <code>top</code> and not <code>basic_comb</code>.</p>
+<p>The fields <strong><code>partname</code></strong>, <strong><code>device</code></strong>, <strong><code>target</code></strong>, <strong><code>ofl_board</code></strong> and <strong><code>xdc</code></strong> hold the board-specific details that synthesis, place and route, and programming each need: the exact FPGA part, the device family, the Makefile build target, the board identifier for <code>openFPGALoader</code> and the name of the master constraints file. We do not touch them for the Nexys A7 100T. A further field, <strong><code>modules</code></strong>, is not shown above because this design has no dependencies. It lists reusable RTL modules with pinned versions, such as <code>"uart@1.0.0"</code>, and is filled in automatically by <code>anvil addmodule</code>. We will meet it when a later exercise pulls in a shared peripheral block.</p>
+<p>Now replace the contents of <code>top.sv</code> with three switch inputs that drive four LED outputs through simple Boolean logic. Anvil expects the top-level module in <code>top.sv</code> to be named <code>top</code>, so the logic below is the same as in the <a href="../code/01_lab/basic_comb.sv">basic_comb.sv starter file</a>, with the module renamed from <code>basic_comb</code> to <code>top</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// basic_comb — simple 3-input combinational logic</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> top (</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">input</span>  <span class="kw">logic</span> a,        <span class="co">// SW0</span></span>
@@ -444,12 +434,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="explanation" class="level4" data-number="1.4.0.2">
 <h4 data-number="1.4.0.2" class="anchored" data-anchor-id="explanation"><span class="header-section-number">1.4.0.2</span> Explanation</h4>
-<ul>
-<li><strong>Continuous assignment</strong>: each <code>assign</code> statement drives its output from a boolean expression of the inputs, re-evaluated any time <code>a</code>, <code>b</code>, or <code>c</code> changes. There is no clock and no memory — the outputs are a pure function of the current switch positions, which is exactly what “combinational logic” means.</li>
-<li><strong>This is the design-entry stage</strong>: <code>assign</code> is the idiomatic way to describe combinational logic in SystemVerilog, the same way <code>always_ff</code> (which you’ll meet in the next lab) is the idiom for sequential logic.</li>
-<li><strong>Four independent outputs</strong>: <code>y[0]</code>–<code>y[3]</code> are four separate circuits sharing the same three inputs — nothing requires a module to have only one output bit.</li>
-</ul>
-<p>Uncomment (or check) the pins for <code>a</code>, <code>b</code>, <code>c</code>, and <code>y</code> in the generated <code>.xdc</code> file — they should look like this:</p>
+<p>Each <code>assign</code> statement is a <strong>continuous assignment</strong>: it drives its output from a Boolean expression of the inputs, and the expression is re-evaluated whenever <code>a</code>, <code>b</code> or <code>c</code> changes. There is no clock and no memory, so the outputs are a pure function of the current switch positions, which is exactly what “combinational logic” means. The <code>assign</code> statement is the idiomatic way to describe combinational logic in SystemVerilog, in the same way that <code>always_ff</code>, which we meet in a later exercise, is the idiom for sequential logic. Writing it is the design-entry stage of the cycle. Note also that the outputs <code>y[0]</code> to <code>y[3]</code> are four separate circuits that share the same three inputs. Nothing requires a module to have only one output bit.</p>
+<p>Next, uncomment or check the pins for <code>a</code>, <code>b</code>, <code>c</code> and <code>y</code> in the generated <code>.xdc</code> file. They should look like this:</p>
 <pre><code>set_property PACKAGE_PIN J15 [get_ports {a}]
 set_property IOSTANDARD LVCMOS33 [get_ports {a}]
 
@@ -470,25 +456,22 @@ set_property IOSTANDARD LVCMOS33 [get_ports {y[2]}]
 
 set_property PACKAGE_PIN N14 [get_ports {y[3]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {y[3]}]</code></pre>
-<p>This maps <code>a</code>, <code>b</code>, <code>c</code> to switches SW0–SW2 and <code>y[0]</code>–<code>y[3]</code> to LED0–LED3 on the Nexys A7 100T. Unlike Blinky, there’s no <code>create_clock</code> line here — a purely combinational design has no clock port for the timing analyzer to check.</p>
-<p>Then build and program the board:</p>
+<p>These constraints map <code>a</code>, <code>b</code> and <code>c</code> to the switches SW0 to SW2, and <code>y[0]</code> to <code>y[3]</code> to the LEDs LED0 to LED3 of the Nexys A7 100T. There is no <code>create_clock</code> line, because a purely combinational design has no clock port for the timing analyzer to check. Then build the design and program the board:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> build       <span class="co"># sv2v → Yosys → VPR → bitstream, a few seconds</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> program     <span class="co"># flash the bitstream to the board via openFPGALoader</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If everything worked, flipping SW0–SW2 should change the LED0–LED3 pattern according to the four equations above.</p>
+<p>If everything worked, flipping the switches SW0 to SW2 changes the pattern on LED0 to LED3 according to the four equations above.</p>
 </section>
 </section>
 <section id="starter-files" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">1.5</span> Starter files</h2>
-<ul>
-<li><a href="../code/01_lab/basic_comb.sv">basic_comb.sv</a> — the same design used in the walkthrough above, as a ready-to-copy file (module named <code>basic_comb</code>; rename to <code>top</code> when you copy it into <code>top.sv</code>, as noted above).</li>
-</ul>
+<p>The file <a href="../code/01_lab/basic_comb.sv">basic_comb.sv</a> contains the design used in the walkthrough above, ready to copy. Its module is named <code>basic_comb</code>, so rename it to <code>top</code> when you copy it into <code>top.sv</code>.</p>
 </section>
 <section id="assignment" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="assignment"><span class="header-section-number">1.6</span> Assignment</h2>
 <ol type="1">
-<li>Run <code>anvil doctor</code> and confirm every check passes. If something fails, consult the <a href="https://logismith.github.io/Docs/troubleshooting/">troubleshooting guide</a> before asking for help.</li>
-<li>Build and program the <code>basic_comb</code> design above, and confirm the LED pattern matches the equations for every switch combination.</li>
-<li>Extend the design with a fifth output, <code>y[4] = a ^ b ^ c</code> (XOR of all three switches), wired to LED4. Rebuild, reprogram, and confirm the new output on hardware.</li>
+<li>Run <code>anvil doctor</code> and confirm that every check passes. If something fails, consult the <a href="https://logismith.github.io/Docs/troubleshooting/">troubleshooting guide</a> before asking for help.</li>
+<li>Build and program the <code>basic_comb</code> design above, and confirm that the LED pattern matches the equations for every combination of the switches.</li>
+<li>Extend the design with a fifth output, <code>y[4] = a ^ b ^ c</code> (the XOR of all three switches), connected to LED4. Rebuild, reprogram and confirm the new output on the hardware.</li>
 </ol>
 
 
@@ -973,8 +956,8 @@ set_property IOSTANDARD LVCMOS33 [get_ports {y[3]}]</code></pre>
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../index.html" class="pagination-link" aria-label="Preface">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      <a href="../index.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Introduction</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -984,6 +967,19 @@ set_property IOSTANDARD LVCMOS33 [get_ports {y[3]}]</code></pre>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

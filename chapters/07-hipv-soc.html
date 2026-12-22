@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; Seventh laboratory exercise: HIPV SoC tutorial – Digital Design Lab</title>
+<title>7&nbsp; Seventh laboratory exercise: HIPV SoC tutorial – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -316,12 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Until now every design in this course was hardware that you described in SystemVerilog. This time the hardware is already written. What you write is <strong>software</strong>: a C program that the processor executes.</p>
 <section id="software-and-firmware" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="software-and-firmware"><span class="header-section-number">7.1</span> Software and firmware</h2>
-<p>Two words are used throughout this chapter:</p>
-<ul>
-<li><strong>Software</strong> is the C code you write, together with the toolchain that compiles it. It lives in the <code>sw/</code> directory of the HIPV repository.</li>
-<li><strong>Firmware</strong> is the finished memory image (<code>firmware.hex</code>) that is built into the FPGA bitstream. After the build, the program is part of the hardware, much like the program of a router or a microcontroller.</li>
-</ul>
-<p>You write software, and the build turns it into firmware.</p>
+<p>Two words are used throughout this chapter. <strong>Software</strong> is the C code you write, together with the toolchain that compiles it, and it lives in the <code>sw/</code> directory of the HIPV repository. <strong>Firmware</strong> is the finished memory image (<code>firmware.hex</code>) that is built into the FPGA bitstream. After the build, the program is part of the hardware, much like the program of a router or a microcontroller. You write software, and the build turns it into firmware.</p>
 </section>
 <section id="the-hipv-soc" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="the-hipv-soc"><span class="header-section-number">7.2</span> The HIPV SoC</h2>
@@ -336,13 +337,7 @@ Figure&nbsp;7.1: Block diagram of the HIPV SoC. Green blocks are inside the FPGA
 </figcaption>
 </figure>
 </div>
-<ul>
-<li>The <strong>core</strong> executes the RV32I instruction set (32-bit RISC-V, integer instructions only) in a five-stage pipeline.</li>
-<li>The <strong>crossbar</strong> routes the core’s two bus ports, one for instructions and one for data, to the right peripheral, based on the address.</li>
-<li>The <strong>RAM</strong> holds both the program and its data. It is initialized with the firmware when the FPGA is configured.</li>
-<li>The <strong>UART</strong>, <strong>timer</strong> and <strong>GPIO</strong> are the peripherals. The program uses them by reading and writing addresses, which is called <em>memory-mapped I/O</em>.</li>
-</ul>
-<p>On the board, the GPIO connects to the 8 slide switches and the 8 LEDs, and the UART connects to the USB cable that you also use to program the board.</p>
+<p>The <strong>core</strong> executes the RV32I instruction set (32-bit RISC-V, integer instructions only) in a five-stage pipeline. It has two bus ports, one for instructions and one for data, and the <strong>crossbar</strong> routes each access to the right peripheral based on its address. The <strong>RAM</strong> holds both the program and its data, and it is initialized with the firmware when the FPGA is configured. The <strong>UART</strong>, the <strong>timer</strong> and the <strong>GPIO</strong> are the peripherals. The program uses them by reading and writing addresses, which is called <em>memory-mapped I/O</em>. On the board, the GPIO connects to the 8 slide switches and the 8 LEDs, and the UART connects to the USB cable that you also use to program the board.</p>
 </section>
 <section id="step-1-get-the-project-and-the-tools" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="step-1-get-the-project-and-the-tools"><span class="header-section-number">7.3</span> Step 1: Get the project and the tools</h2>
@@ -372,7 +367,7 @@ Figure&nbsp;7.1: Block diagram of the HIPV SoC. Green blocks are inside the FPGA
 </tr>
 </tbody>
 </table>
-<p>The repository provides a Docker image that contains all the tools. Every <code>make</code> target in this chapter can be run inside the container by prefixing it with <code>docker-</code>, for example <code>make docker-sw APP=blink</code>. Build the image once with <code>make docker-build</code>; it downloads several gigabytes. See <code>README.md</code> in the repository for details.</p>
+<p>The repository provides a Docker image that contains all the tools. Every <code>make</code> target in this chapter can be run inside the container by prefixing it with <code>docker-</code>, for example <code>make docker-sw APP=blink</code>. Build the image once with <code>make docker-build</code>. It downloads several gigabytes. See <code>README.md</code> in the repository for details.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -734,12 +729,8 @@ sw    a0,0(a5)        # store the pattern into GPIO_OUT</code></pre>
 <p>You should see <code>blink</code> followed by the changing patterns, and the LEDs should chase one another at one step per second.</p>
 <section id="what-is-different-from-a-normal-program" class="level3" data-number="7.7.1">
 <h3 data-number="7.7.1" class="anchored" data-anchor-id="what-is-different-from-a-normal-program"><span class="header-section-number">7.7.1</span> What is different from a normal program</h3>
-<p>Compare this to a PC, or to the Microblaze flow of earlier years, where a program was downloaded to the running system:</p>
-<ul>
-<li><strong>The firmware is part of the bitstream.</strong> The RAM is initialized with <code>blink.hex</code> while the FPGA is configured (the <code>INIT_FILE</code> parameter of the RAM). There is no separate program download.</li>
-<li><strong>Every change to the C program means a new bitstream</strong>, and so another synthesis run. This is why simulation first is worth the time.</li>
-<li><strong>The clock must match.</strong> The software knows the clock frequency from <code>CPU_HZ</code> (50 MHz by default, which is what the SoC runs at) and uses it to compute the UART speed and the delays. If you change the clock in the hardware, you have to give the same <code>CPU_HZ</code> to the software build. A mismatch does not stop the build. It shows up as garbled text in the terminal and wrong delays.</li>
-</ul>
+<p>On a PC, or in the MicroBlaze flow of earlier years, a program is downloaded to a running system. On HIPV, <strong>the firmware is part of the bitstream</strong>. The RAM is initialized with <code>blink.hex</code> while the FPGA is configured, through the <code>INIT_FILE</code> parameter of the RAM, and there is no separate program download. As a consequence, <strong>every change to the C program means a new bitstream</strong>, and so another synthesis run. This is why simulating first is worth the time.</p>
+<p><strong>The clock must also match.</strong> The software knows the clock frequency from <code>CPU_HZ</code>, which is 50 MHz by default, the frequency at which the SoC runs, and uses it to compute the UART speed and the delays. If you change the clock in the hardware, you have to give the same <code>CPU_HZ</code> to the software build. A mismatch does not stop the build. It shows up as garbled text in the terminal and wrong delays.</p>
 </section>
 </section>
 <section id="laboratory-exercise" class="level2" data-number="7.8">
@@ -761,10 +752,7 @@ LED=FF SW=A1</code></pre>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> main.c Makefile sw/examples/lab07/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>Makefile</code> expects to be one level below <code>sw/examples/</code>, like the other examples.</p></li>
 <li><p>Complete the three <code>TODO</code> items in <code>main.c</code>. The functions you need are in the table in Step 2.</p>
-<ul>
-<li>For the toggle, remember that the GPIO output register should always be written a full word at a time.</li>
-<li><code>print_hex8</code> takes a <code>uint8_t</code>, so cast the 32-bit values.</li>
-</ul></li>
+<p>For the toggle, remember that the GPIO output register should always be written a full word at a time. The function <code>print_hex8</code> takes a <code>uint8_t</code>, so cast the 32-bit values.</p></li>
 <li><p>Build and try it in the simulator. In <code>main.c</code>, temporarily set <code>DELAY_CYCLES</code> to a small value such as <code>1000</code> (a full second is too long to simulate), then run <code>make run</code> in <code>sw/examples/lab07</code>. There is no <code>expected.txt</code> for this program, so the run only prints what the program sent over the UART. In simulation the switches are not pressed, so expect <code>SW=00</code>. Set <code>DELAY_CYCLES</code> back to <code>CPU_HZ</code> before going on.</p></li>
 <li><p>Run it on the board from the repository root: <code>make APP=lab07 all</code>. Open the serial terminal, move the switches, and check that the printed <code>SW=</code> value follows them within a second.</p></li>
 </ol>
@@ -780,20 +768,12 @@ LED=FF SW=A1</code></pre>
 </section>
 <section id="optional-extensions" class="level3" data-number="7.8.3">
 <h3 data-number="7.8.3" class="anchored" data-anchor-id="optional-extensions"><span class="header-section-number">7.8.3</span> Optional extensions</h3>
-<ul>
-<li>Print the switches in binary instead of hexadecimal (eight <code>0</code> and <code>1</code> characters).</li>
-<li>Let the switches choose the behavior: for example, <code>SW[0]</code> stops the toggling, and <code>SW[2:1]</code> selects the period (0.25, 0.5, 1 or 2 seconds).</li>
-<li>Use <code>timer_get()</code> to print the time since start-up in each line.</li>
-<li>Read <code>docs/ADDING_A_SLAVE.md</code> in the repository and sketch how you would add a new peripheral, such as a seven-segment display, to the SoC.</li>
-</ul>
+<p>If you finish early, you can extend the program in several ways. Print the switches in binary instead of hexadecimal, as eight <code>0</code> and <code>1</code> characters. Let the switches choose the behavior, so that, for example, <code>SW[0]</code> stops the toggling and <code>SW[2:1]</code> selects the period (0.25, 0.5, 1 or 2 seconds). Use <code>timer_get()</code> to print the time since start-up in each line. Finally, read <code>docs/ADDING_A_SLAVE.md</code> in the repository and sketch how you would add a new peripheral, such as a seven-segment display, to the SoC. The next exercise does exactly that.</p>
 </section>
 </section>
 <section id="starter-files" class="level2" data-number="7.9">
 <h2 data-number="7.9" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">7.9</span> Starter files</h2>
-<ul>
-<li><a href="../code/07_lab/main.c">main.c</a></li>
-<li><a href="../code/07_lab/Makefile">Makefile</a></li>
-</ul>
+<p>The starter files for this exercise are the program skeleton <a href="../code/07_lab/main.c">main.c</a> and its <a href="../code/07_lab/Makefile">Makefile</a>.</p>
 
 
 </section>
@@ -1288,6 +1268,19 @@ LED=FF SW=A1</code></pre>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

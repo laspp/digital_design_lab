@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Second exercise: Introduction to (System)Verilog – Digital Design Lab</title>
+<title>2&nbsp; Second exercise: Introduction to (System)Verilog – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -263,10 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#types" id="toc-types" class="nav-link active" data-scroll-target="#types"><span class="header-section-number">2.1</span> Types</a>
   <ul class="collapse">
-  <li><a href="#logic-netlist-types" id="toc-logic-netlist-types" class="nav-link" data-scroll-target="#logic-netlist-types"><span class="header-section-number">2.1.1</span> Logic (NetList) Types</a></li>
-  <li><a href="#vector-types" id="toc-vector-types" class="nav-link" data-scroll-target="#vector-types"><span class="header-section-number">2.1.2</span> Vector Types</a></li>
-  <li><a href="#variable-types" id="toc-variable-types" class="nav-link" data-scroll-target="#variable-types"><span class="header-section-number">2.1.3</span> Variable Types</a></li>
-  <li><a href="#expressing-numbers-using-different-bases" id="toc-expressing-numbers-using-different-bases" class="nav-link" data-scroll-target="#expressing-numbers-using-different-bases"><span class="header-section-number">2.1.4</span> Expressing Numbers Using Different Bases</a></li>
+  <li><a href="#expressing-numbers-using-different-bases" id="toc-expressing-numbers-using-different-bases" class="nav-link" data-scroll-target="#expressing-numbers-using-different-bases"><span class="header-section-number">2.1.1</span> Expressing Numbers Using Different Bases</a></li>
   </ul></li>
   <li><a href="#module" id="toc-module" class="nav-link" data-scroll-target="#module"><span class="header-section-number">2.2</span> Module</a></li>
   <li><a href="#operators" id="toc-operators" class="nav-link" data-scroll-target="#operators"><span class="header-section-number">2.3</span> Operators</a>
@@ -279,12 +282,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#conditional-operator" id="toc-conditional-operator" class="nav-link" data-scroll-target="#conditional-operator"><span class="header-section-number">2.3.6</span> Conditional Operator</a></li>
   <li><a href="#concatenation-and-replication-operators" id="toc-concatenation-and-replication-operators" class="nav-link" data-scroll-target="#concatenation-and-replication-operators"><span class="header-section-number">2.3.7</span> Concatenation and Replication Operators</a></li>
   </ul></li>
-  <li><a href="#modeling-concurent-functionality-in-systemverilog" id="toc-modeling-concurent-functionality-in-systemverilog" class="nav-link" data-scroll-target="#modeling-concurent-functionality-in-systemverilog"><span class="header-section-number">2.4</span> Modeling Concurent functionality in SystemVerilog</a>
+  <li><a href="#modeling-concurrent-functionality-in-systemverilog" id="toc-modeling-concurrent-functionality-in-systemverilog" class="nav-link" data-scroll-target="#modeling-concurrent-functionality-in-systemverilog"><span class="header-section-number">2.4</span> Modeling Concurrent functionality in SystemVerilog</a>
   <ul class="collapse">
   <li><a href="#continuous-assignment" id="toc-continuous-assignment" class="nav-link" data-scroll-target="#continuous-assignment"><span class="header-section-number">2.4.1</span> Continuous assignment</a></li>
   <li><a href="#bit-41-multiplexer" id="toc-bit-41-multiplexer" class="nav-link" data-scroll-target="#bit-41-multiplexer"><span class="header-section-number">2.4.2</span> 4-bit 4:1 Multiplexer</a></li>
   <li><a href="#bit-adder" id="toc-bit-adder" class="nav-link" data-scroll-target="#bit-adder"><span class="header-section-number">2.4.3</span> 4-bit adder</a></li>
-  <li><a href="#user-constraints-files-and-pin-planning-in-vivado" id="toc-user-constraints-files-and-pin-planning-in-vivado" class="nav-link" data-scroll-target="#user-constraints-files-and-pin-planning-in-vivado"><span class="header-section-number">2.4.4</span> User Constraints Files and Pin Planning in Vivado</a></li>
+  <li><a href="#pin-constraints" id="toc-pin-constraints" class="nav-link" data-scroll-target="#pin-constraints"><span class="header-section-number">2.4.4</span> Pin constraints</a></li>
   </ul></li>
   <li><a href="#assignment" id="toc-assignment" class="nav-link" data-scroll-target="#assignment"><span class="header-section-number">2.5</span> Assignment</a></li>
   </ul>
@@ -312,7 +315,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<!-- ## SystemVerilog 
+<!-- ## SystemVerilog
 
 SystemVerilog offers several advantages for hardware design and verification:
 
@@ -327,37 +330,48 @@ SystemVerilog offers several advantages for hardware design and verification:
 9. **Tool Support**: Widely supported by major EDA tools, ensuring robust simulation and synthesis capabilities.
 
 These advantages make SystemVerilog a powerful and efficient choice for both designing and verifying complex digital systems. In this course, we will cover only a subset of SystemVerilog constructs, focusing on basic Verilog.  -->
+<p>In this exercise we meet the basic constructs of SystemVerilog: its data types, modules, operators and continuous assignments. We use them to describe two combinational circuits, a multiplexer and an adder, and then design a small arithmetic logic unit (ALU) and run it on the board.</p>
 <section id="types" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="types"><span class="header-section-number">2.1</span> Types</h2>
-<p>Commonly used types in SystemVerilog include:</p>
-<section id="logic-netlist-types" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="logic-netlist-types"><span class="header-section-number">2.1.1</span> Logic (NetList) Types</h3>
-<ul>
-<li><code>logic</code>: A 4-state data type (0, 1, X, Z) used for modeling combinational and sequential logic.</li>
-<li><code>bit</code>: A 2-state data type (0, 1) used for modeling binary data.</li>
-</ul>
-</section>
-<section id="vector-types" class="level3" data-number="2.1.2">
-<h3 data-number="2.1.2" class="anchored" data-anchor-id="vector-types"><span class="header-section-number">2.1.2</span> Vector Types</h3>
-<ul>
-<li><code>bit [n-1:0]</code>: An n-bit unsigned integer.</li>
-<li><code>logic [n-1:0]</code>: An n-bit unsigned integer with 4-state logic.</li>
-</ul>
-</section>
-<section id="variable-types" class="level3" data-number="2.1.3">
-<h3 data-number="2.1.3" class="anchored" data-anchor-id="variable-types"><span class="header-section-number">2.1.3</span> Variable Types</h3>
-<ul>
-<li><code>logic</code>: A 4-state data type (0, 1, X, Z) used for modeling combinational and sequential logic.</li>
-<li><code>byte</code>: An 8-bit signed integer.</li>
-<li><code>shortint</code>: A 16-bit signed integer.</li>
-<li><code>int</code>: A 32-bit signed integer.</li>
-<li><code>longint</code>: A 64-bit signed integer.</li>
-<li><code>integer</code>: A general-purpose 32-bit signed integer (legacy from Verilog).</li>
-<li><code>real</code>: A 64-bit floating point variable.</li>
-</ul>
-</section>
-<section id="expressing-numbers-using-different-bases" class="level3" data-number="2.1.4">
-<h3 data-number="2.1.4" class="anchored" data-anchor-id="expressing-numbers-using-different-bases"><span class="header-section-number">2.1.4</span> Expressing Numbers Using Different Bases</h3>
+<p>The most important type in SystemVerilog is <code>logic</code>. It is a 4-state type, which means that a signal can take the values 0, 1, X (unknown) and Z (high impedance), and we use it to model both combinational and sequential logic. The type <code>bit</code> is its 2-state counterpart, with only the values 0 and 1. Both types can be declared as vectors: <code>logic [n-1:0]</code> and <code>bit [n-1:0]</code> declare an n-bit unsigned value, with 4-state and 2-state bits respectively.</p>
+<p>SystemVerilog also offers several integer and floating-point variable types, summarized in the table below. In this course we use them mainly in testbenches, while the hardware itself is described with <code>logic</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>byte</code></td>
+<td>8-bit signed integer</td>
+</tr>
+<tr class="even">
+<td><code>shortint</code></td>
+<td>16-bit signed integer</td>
+</tr>
+<tr class="odd">
+<td><code>int</code></td>
+<td>32-bit signed integer</td>
+</tr>
+<tr class="even">
+<td><code>longint</code></td>
+<td>64-bit signed integer</td>
+</tr>
+<tr class="odd">
+<td><code>integer</code></td>
+<td>32-bit signed integer, 4-state (legacy from Verilog)</td>
+</tr>
+<tr class="even">
+<td><code>real</code></td>
+<td>64-bit floating-point variable</td>
+</tr>
+</tbody>
+</table>
+<section id="expressing-numbers-using-different-bases" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="expressing-numbers-using-different-bases"><span class="header-section-number">2.1.1</span> Expressing Numbers Using Different Bases</h3>
+<p>A constant is written as its width in bits, an apostrophe, a letter for the base and the value. The example below writes the decimal number 10 in all four bases.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Binary representation (base 2)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> binary_num <span class="op">=</span> <span class="bn">4'b1010</span><span class="op">;</span> <span class="co">// 4-bit binary number 1010 (decimal 10)</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -373,14 +387,14 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 </section>
 <section id="module" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="module"><span class="header-section-number">2.2</span> Module</h2>
-<p>All system modules in Verilog are encapsulated inside a module. Modules can include instantiation of lower-level modules to support hierarchical designs. The keywords <code>module</code> and <code>endmodule</code> mark the beginning and the end of the system description.</p>
+<p>Every design in SystemVerilog is encapsulated in a module. A module can instantiate lower-level modules, which supports hierarchical designs. The keywords <code>module</code> and <code>endmodule</code> mark the beginning and the end of the description, and the module header lists its ports:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> ModuleName<span class="op">(</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    portType signalType Port1_name<span class="op">,</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    portType signalType Port2_name<span class="op">,</span> Port3_name<span class="op">,</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    .......</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    portType signalType PortN_name</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>where the <code>portType</code> specifies the direction of the port (input, output, or inout), and <code>signalType</code> defines the type of the signal, as described in the previous section.</p>
+<p>Here <code>portType</code> specifies the direction of the port, as described in the table below, and <code>signalType</code> defines the type of the signal, as described in the previous section.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 45%">
@@ -410,16 +424,10 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 </section>
 <section id="operators" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="operators"><span class="header-section-number">2.3</span> Operators</h2>
-<p>SystemVerilog supports a variety of operators that are used for different purposes, including arithmetic, logical, relational, and bitwise operations. Here are some common operators with examples:</p>
+<p>SystemVerilog supports a variety of operators for arithmetic, logical, relational and bitwise operations. In the following sections we list the common groups of operators, each with a short example.</p>
 <section id="numerical-operators" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="numerical-operators"><span class="header-section-number">2.3.1</span> Numerical Operators</h3>
-<ul>
-<li><code>+</code> : Addition</li>
-<li><code>-</code> : Subtraction</li>
-<li><code>*</code> : Multiplication</li>
-<li><code>/</code> : Division</li>
-<li><code>%</code> : Modulus</li>
-</ul>
+<p>The numerical operators are addition <code>+</code>, subtraction <code>-</code>, multiplication <code>*</code>, division <code>/</code> and modulus <code>%</code>. In hardware, addition and subtraction are cheap, while multiplication, division and modulus produce large circuits, so we use the latter with care.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">5</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> c<span class="op">;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">// in1 and in2 inputs of module </span></span>
@@ -427,11 +435,7 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 </section>
 <section id="logical-operators" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="logical-operators"><span class="header-section-number">2.3.2</span> Logical Operators</h3>
-<ul>
-<li><code>&amp;&amp;</code> : Logical AND</li>
-<li><code>||</code> : Logical OR</li>
-<li><code>!</code> : Logical NOT</li>
-</ul>
+<p>The logical operators are AND <code>&amp;&amp;</code>, OR <code>||</code> and NOT <code>!</code>. They treat each operand as a single truth value, so their result is always one bit.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>logic c<span class="op">;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">// in1 and in2 inputs of module </span></span>
@@ -439,32 +443,15 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 </section>
 <section id="relational-operators" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="relational-operators"><span class="header-section-number">2.3.3</span> Relational Operators</h3>
-<ul>
-<li><code>==</code> : Equality</li>
-<li><code>!=</code> : Inequality</li>
-<li><code>&lt;</code> : Less than</li>
-<li><code>&lt;=</code> : Less than or equal to</li>
-<li><code>&gt;</code> : Greater than</li>
-<li><code>&gt;=</code> : Greater than or equal to</li>
-</ul>
+<p>The relational operators compare two operands and return one bit: equality <code>==</code>, inequality <code>!=</code>, less than <code>&lt;</code>, less than or equal to <code>&lt;=</code>, greater than <code>&gt;</code> and greater than or equal to <code>&gt;=</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>logic c<span class="op">;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">// in1 and in2 inputs of module </span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> c</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> c <span class="op">=</span> in1 <span class="op">&gt;=</span> in2<span class="op">;</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">// in1 and in2 inputs of module</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> c <span class="op">=</span> in1 <span class="op">&gt;=</span> in2<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="bitwise-operators" class="level3" data-number="2.3.4">
 <h3 data-number="2.3.4" class="anchored" data-anchor-id="bitwise-operators"><span class="header-section-number">2.3.4</span> Bitwise Operators</h3>
-<ul>
-<li><code>&amp;</code> : Bitwise AND</li>
-<li><code>|</code> : Bitwise OR</li>
-<li><code>^</code> : Bitwise XOR</li>
-<li><code>~</code> : Bitwise NOT</li>
-<li><code>&lt;&lt;</code> : Logical shift left</li>
-<li><code>&gt;&gt;</code> : Logical shift right</li>
-<li><code>&lt;&lt;&lt;</code> : Arithmetic shift left</li>
-<li><code>&gt;&gt;&gt;</code> : Arithmetic shift right</li>
-</ul>
+<p>The bitwise operators work on each bit of the operands separately, so their result is as wide as the operands. They are AND <code>&amp;</code>, OR <code>|</code>, XOR <code>^</code> and NOT <code>~</code>. The shift operators also belong to this group: <code>&lt;&lt;</code> and <code>&gt;&gt;</code> are logical shifts to the left and to the right, while <code>&lt;&lt;&lt;</code> and <code>&gt;&gt;&gt;</code> are arithmetic shifts, which preserve the sign of a signed operand when shifting to the right.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">5</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> c<span class="op">;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">// in1 and in2 inputs of module </span></span>
@@ -472,14 +459,7 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 </section>
 <section id="reduction-operators" class="level3" data-number="2.3.5">
 <h3 data-number="2.3.5" class="anchored" data-anchor-id="reduction-operators"><span class="header-section-number">2.3.5</span> Reduction Operators</h3>
-<ul>
-<li><code>&amp;</code> : Reduction AND</li>
-<li><code>|</code> : Reduction OR</li>
-<li><code>^</code> : Reduction XOR</li>
-<li><code>~&amp;</code> : Reduction NAND</li>
-<li><code>~|</code> : Reduction NOR</li>
-<li><code>~^</code> or <code>^~</code> : Reduction XNOR</li>
-</ul>
+<p>A reduction operator takes a single vector and combines all of its bits into one bit. The reduction operators are AND <code>&amp;</code>, OR <code>|</code>, XOR <code>^</code>, NAND <code>~&amp;</code>, NOR <code>~|</code> and XNOR <code>~^</code> (also written <code>^~</code>). Note that they use the same symbols as the bitwise operators, but with only one operand.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">5</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> a<span class="op">;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>logic c<span class="op">,</span>d<span class="op">;</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> a <span class="op">=</span> <span class="bn">6'b101010</span><span class="op">;</span></span>
@@ -490,9 +470,7 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 </section>
 <section id="conditional-operator" class="level3" data-number="2.3.6">
 <h3 data-number="2.3.6" class="anchored" data-anchor-id="conditional-operator"><span class="header-section-number">2.3.6</span> Conditional Operator</h3>
-<ul>
-<li><code>? :</code> : Conditional (ternary) operator</li>
-</ul>
+<p>The conditional (ternary) operator <code>? :</code> selects one of two values depending on a condition. In hardware it describes a two-input multiplexer.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">5</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> a<span class="op">,</span>b<span class="op">;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>logic c<span class="op">;</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -500,14 +478,14 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 </section>
 <section id="concatenation-and-replication-operators" class="level3" data-number="2.3.7">
 <h3 data-number="2.3.7" class="anchored" data-anchor-id="concatenation-and-replication-operators"><span class="header-section-number">2.3.7</span> Concatenation and Replication Operators</h3>
-<p>The concatenation operator <code>{}</code> in SystemVerilog is used to join multiple bits, vectors, or expressions into a single vector.</p>
+<p>The concatenation operator <code>{}</code> joins multiple bits, vectors or expressions into a single vector.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> a <span class="op">=</span> <span class="bn">4'b1010</span><span class="op">;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> b <span class="op">=</span> <span class="bn">4'b0101</span><span class="op">;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">7</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> c<span class="op">;</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Concatenate a and b to form an 8-bit vector</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> c <span class="op">=</span> <span class="op">{</span>a<span class="op">,</span> b<span class="op">};</span> <span class="co">// c = 8'b10100101</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You can also use the replication operator <code>{n{}}</code> to replicate a bit or vector <code>n</code> times.</p>
+<p>The replication operator <code>{n{}}</code> repeats a bit or a vector <code>n</code> times.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">1</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> d <span class="op">=</span> <span class="bn">2'b11</span><span class="op">;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>logic <span class="op">[</span><span class="dv">5</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> e<span class="op">;</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -515,25 +493,23 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> e <span class="op">=</span> <span class="op">{</span><span class="dv">3</span><span class="op">{</span>d<span class="op">}};</span> <span class="co">// e = 6'b111111</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="modeling-concurent-functionality-in-systemverilog" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="modeling-concurent-functionality-in-systemverilog"><span class="header-section-number">2.4</span> Modeling Concurent functionality in SystemVerilog</h2>
+<section id="modeling-concurrent-functionality-in-systemverilog" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="modeling-concurrent-functionality-in-systemverilog"><span class="header-section-number">2.4</span> Modeling Concurrent functionality in SystemVerilog</h2>
 <section id="continuous-assignment" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="continuous-assignment"><span class="header-section-number">2.4.1</span> Continuous assignment</h3>
-<p>Continuous assignment in SystemVerilog allows for the assignment of values to nets using the <code>assign</code> keyword, ensuring that the assigned value is continuously updated whenever the right-hand side expression changes. A continuous assignment models combinational logic. For example:</p>
+<p>A continuous assignment, written with the keyword <code>assign</code>, drives a net with the value of an expression, and the value is updated whenever the right-hand side changes. A continuous assignment therefore models combinational logic. For example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> out <span class="op">=</span> a <span class="op">&amp;</span> b<span class="op">;</span> <span class="co">// 'out' is continuously assigned the result of 'a &amp; b'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We need to differ continous assignment from assignment in programming languages.</p>
-<p>First example:</p>
+<p>We must distinguish a continuous assignment from an assignment in a programming language. Consider first the following example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> b <span class="op">=</span> a<span class="op">;</span> </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> c <span class="op">=</span> b<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In programming languages, a similar construct will first assign the value of <code>a</code> to <code>b</code>, and then pass the value of <code>b</code> to <code>c</code>. During synthesis, the tool will remove signal <code>b</code> and infer <code>assign c = a</code>.</p>
-<p>Second example:</p>
+<p>In a programming language, a similar construct would first assign the value of <code>a</code> to <code>b</code>, and then pass the value of <code>b</code> to <code>c</code>. In hardware, both statements describe wires that exist at the same time, and the order of the lines does not matter. During synthesis, the tool removes the signal <code>b</code> and infers <code>assign c = a</code>. Consider now the second example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> c <span class="op">=</span> a<span class="op">;</span> </span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">assign</span> c <span class="op">=</span> b<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In programming languages, a similar construct will first assign the value of <code>a</code> to <code>c</code>, and then assign the value of <code>b</code> to <code>c</code>. The final value of <code>c</code> will be determined by the last assignment. During synthesis, the tool will create a net driven by two signals. As these signals by have different values, the net <code>c</code> will have an unknown value <code>X</code>. This situation must be avoided at all costs.</p>
+<p>In a programming language, the second assignment would overwrite the first one, and the final value of <code>c</code> would be determined by the last assignment. In hardware, the synthesis tool creates a net that is driven by two signals at the same time. When the two signals have different values, the net <code>c</code> takes the unknown value <code>X</code>. This situation must be avoided at all costs.</p>
 </section>
 <section id="bit-41-multiplexer" class="level3" data-number="2.4.2">
 <h3 data-number="2.4.2" class="anchored" data-anchor-id="bit-41-multiplexer"><span class="header-section-number">2.4.2</span> 4-bit 4:1 Multiplexer</h3>
-<p>The 4-bit multiplexer (MUX) selects one of the four 4-bit inputs to pass to the output based on the 2-bit selection signal.</p>
+<p>A 4-bit 4:1 multiplexer (MUX) passes one of its four 4-bit inputs to the output, selected by a 2-bit selection signal.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> mux4to1 <span class="op">(</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> in0<span class="op">,</span> <span class="co">// 4-bit input 0</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> in1<span class="op">,</span> <span class="co">// 4-bit input 1</span></span>
@@ -553,17 +529,12 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 <span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="explanation" class="level4" data-number="2.4.2.1">
 <h4 data-number="2.4.2.1" class="anchored" data-anchor-id="explanation"><span class="header-section-number">2.4.2.1</span> Explanation</h4>
-<ul>
-<li><strong>Module Declaration</strong>: The module <code>mux4to1</code> is declared with inputs and outputs.</li>
-<li><strong>Inputs</strong>: Four 4-bit inputs (<code>in0</code>, <code>in1</code>, <code>in2</code>, <code>in3</code>) and a 2-bit selection signal (<code>sel</code>).</li>
-<li><strong>Output</strong>: One 4-bit output (<code>out</code>).</li>
-<li><strong>Conditional Statement</strong>: The <code>assign</code> statement uses a series of conditional (ternary) operators to select one of the four inputs based on the value of the 2-bit selection signal (<code>sel</code>).</li>
-</ul>
+<p>The module <code>mux4to1</code> has four 4-bit inputs, <code>in0</code> to <code>in3</code>, a 2-bit selection signal <code>sel</code> and one 4-bit output <code>out</code>. A single <code>assign</code> statement describes the whole circuit with a chain of conditional operators. Each condition compares <code>sel</code> with one of its four values and, if it matches, selects the corresponding input. The last value, <code>4'b0000</code>, would be selected only if none of the conditions matched.</p>
 </section>
 </section>
 <section id="bit-adder" class="level3" data-number="2.4.3">
 <h3 data-number="2.4.3" class="anchored" data-anchor-id="bit-adder"><span class="header-section-number">2.4.3</span> 4-bit adder</h3>
-<p>The 4-bit adder adds two 4-bit binary numbers and produces a 4-bit sum and a carry-out bit.</p>
+<p>A 4-bit adder adds two 4-bit binary numbers and produces a 4-bit sum and a carry-out bit. We build it here explicitly from its gates.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> adder4bit <span class="op">(</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> a<span class="op">,</span> <span class="co">// 4-bit input a</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> b<span class="op">,</span> <span class="co">// 4-bit input b</span></span>
@@ -592,19 +563,13 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 <span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="explanation-1" class="level4" data-number="2.4.3.1">
 <h4 data-number="2.4.3.1" class="anchored" data-anchor-id="explanation-1"><span class="header-section-number">2.4.3.1</span> Explanation</h4>
-<ul>
-<li><strong>Module Declaration</strong>: The module <code>adder4bit</code> is declared with two 4-bit inputs (<code>a</code> and <code>b</code>), a 4-bit output (<code>sum</code>), and a carry-out bit (<code>carry_out</code>).</li>
-<li><strong>Intermediate Carry Bits</strong>: Three intermediate carry bits (<code>c1</code>, <code>c2</code>, <code>c3</code>) are used to store the carry from each adder stage.</li>
-<li><strong>Half Adder</strong>: The least significant bit is added using a half adder, which produces the sum and the first carry bit (<code>c1</code>).</li>
-<li><strong>Full Adders</strong>: The next three bits are added using full adders, which take into account the carry from the previous stage.</li>
-<li><strong>Final Carry-Out</strong>: The carry-out from the most significant bit is assigned to <code>carry_out</code>.</li>
-</ul>
+<p>The module <code>adder4bit</code> has two 4-bit inputs, <code>a</code> and <code>b</code>, a 4-bit output <code>sum</code> and a carry-out bit <code>carry_out</code>. Three intermediate signals, <code>c1</code>, <code>c2</code> and <code>c3</code>, carry the carry from one bit position to the next. The least significant bit is added with a half adder, which produces the first sum bit and the carry <code>c1</code>. The remaining three bits are added with full adders, each of which also takes into account the carry from the previous position. The carry from the most significant bit becomes the output <code>carry_out</code>. Because each carry depends on the previous one, this structure is called a ripple-carry adder.</p>
 </section>
 </section>
-<section id="user-constraints-files-and-pin-planning-in-vivado" class="level3" data-number="2.4.4">
-<h3 data-number="2.4.4" class="anchored" data-anchor-id="user-constraints-files-and-pin-planning-in-vivado"><span class="header-section-number">2.4.4</span> User Constraints Files and Pin Planning in Vivado</h3>
-<p>In Vivado, User Constraints Files (UCF) or Xilinx Design Constraints (XDC) files are used to define the physical constraints of the design, such as pin assignments, timing constraints, and other implementation-specific parameters. Pin planning involves mapping the logical signals in your design to the physical pins on the FPGA. This process ensures that the design interfaces correctly with external components and meets the required performance criteria. Proper pin planning and constraint management are crucial for successful FPGA implementation, as they directly impact signal integrity, timing closure, and overall design functionality.</p>
-<p>The <a href="https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc">XDC file for Nexys A7</a> defines the pin placement for external signals of modules. To map the inputs of our <code>adder4bit</code> to the switches and the outputs to LEDs, we need to make the following changes:</p>
+<section id="pin-constraints" class="level3" data-number="2.4.4">
+<h3 data-number="2.4.4" class="anchored" data-anchor-id="pin-constraints"><span class="header-section-number">2.4.4</span> Pin constraints</h3>
+<p>A design must also be connected to the outside world. The physical constraints of a design, such as pin assignments and timing constraints, are described in a Xilinx Design Constraints (XDC) file. Pin planning maps the logical signals of the design to the physical pins of the FPGA, so that the design connects correctly to the switches, LEDs and other components on the board. Anvil copies the master XDC file for the board into the project when it runs <code>anvil init</code>. The file lists every pin of the board, with all lines commented out, so we only uncomment the lines for the pins we use and rename the ports after <code>get_ports</code> to match the top-level signals of the design.</p>
+<p>The same master file for the Nexys A7 is also available from <a href="https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc">Digilent</a>. To map the inputs of <code>adder4bit</code> to the switches and its outputs to the LEDs, the relevant lines of the file must look as follows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode tcl code-with-copy"><code class="sourceCode tcl"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">##Switches</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>set_property -<span class="kw">dict</span> <span class="kw">{</span> PACKAGE_PIN J15   IOSTANDARD LVCMOS33 <span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span> a<span class="kw">[</span><span class="dv">0</span><span class="kw">]</span> <span class="kw">}]</span>; <span class="co">#IO_L24N_T3_RS0_15 Sch=sw[0]</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>set_property -<span class="kw">dict</span> <span class="kw">{</span> PACKAGE_PIN L16   IOSTANDARD LVCMOS33 <span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span> a<span class="kw">[</span><span class="dv">1</span><span class="kw">]</span> <span class="kw">}]</span>; <span class="co">#IO_L3N_T0_DQS_EMCCLK_14 Sch=sw[1]</span></span>
@@ -622,12 +587,12 @@ These advantages make SystemVerilog a powerful and efficient choice for both des
 <span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>set_property -<span class="kw">dict</span> <span class="kw">{</span> PACKAGE_PIN J13   IOSTANDARD LVCMOS33 <span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span> sum<span class="kw">[</span><span class="dv">2</span><span class="kw">]</span> <span class="kw">}]</span>; <span class="co">#IO_L17N_T2_A25_15 Sch=led[2]</span></span>
 <span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>set_property -<span class="kw">dict</span> <span class="kw">{</span> PACKAGE_PIN N14   IOSTANDARD LVCMOS33 <span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span> sum<span class="kw">[</span><span class="dv">3</span><span class="kw">]</span> <span class="kw">}]</span>; <span class="co">#IO_L8P_T1_D11_14 Sch=led[3]</span></span>
 <span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>set_property -<span class="kw">dict</span> <span class="kw">{</span> PACKAGE_PIN R18   IOSTANDARD LVCMOS33 <span class="kw">}</span> <span class="kw">[</span>get_ports <span class="kw">{</span> carry_out <span class="kw">}]</span>; <span class="co">#IO_L7P_T1_D09_14 Sch=led[4]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It is important to assign the appropriate pin to the <code>get_ports</code> function.</p>
+<p>The name inside <code>get_ports</code> must match the name of the port in the top-level module exactly, including the bit index.</p>
 </section>
 </section>
 <section id="assignment" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="assignment"><span class="header-section-number">2.5</span> Assignment</h2>
-<p>Your task is to implement a “dummy” 4-bit Arithmetic Logic Unit (ALU) with the following interface: - <strong>a, b</strong>: 4-bit inputs - <strong>alu_control</strong>: 3-bit input for selecting the operation - <strong>c</strong>: 4-bit output</p>
+<p>Your task is to implement a simple 4-bit arithmetic logic unit (ALU). It has two 4-bit data inputs, <code>a</code> and <code>b</code>, a 3-bit input <code>alu_control</code> that selects the operation, and a 4-bit output <code>c</code>. The operations are listed in the table below.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -680,10 +645,15 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The ALU is 4-bit rather than 6-bit specifically to keep addition/subtraction small. The open-source Artix-7 flow (F4PGA: Yosys + VPR) that Anvil uses has known weak spots mapping inferred carry-chain arithmetic (<code>+</code>/<code>-</code>) — the same <code>CARRY4</code> logic behind the <code>adder4bit</code> example above — and wider inferred adders can blow up synthesis time and resource usage. Staying at 4 bits, matching <code>adder4bit</code>’s width, keeps you well clear of that.</p>
+<p>The ALU is 4 bits wide, rather than wider, specifically to keep addition and subtraction small. The open-source Artix-7 flow that Anvil uses (F4PGA, that is Yosys and VPR) has known weak spots in mapping inferred carry-chain arithmetic (<code>+</code> and <code>-</code>), the same <code>CARRY4</code> logic that implements the <code>adder4bit</code> example above. Wider inferred adders can blow up the synthesis time and the resource usage. Staying at 4 bits, the width of <code>adder4bit</code>, keeps us well clear of that.</p>
 </div>
 </div>
-<p>Tips: 1. Employ operators and intermediate signals to obtain the results of each operation. 2. Connect input signals to the rightmost switches (SW0 to SW7), and selection signals to the leftmost switches (SW13 to SW15). The output signal should be connected to LEDs (LED0 to LED3). 3. Employ nested conditionals.</p>
+<p>Follow these steps:</p>
+<ol type="1">
+<li>Use the operators and an intermediate signal for the result of each operation.</li>
+<li>Connect the data inputs to the rightmost switches (SW0 to SW7) and the selection signal to the leftmost switches (SW13 to SW15). Connect the output to the LEDs LED0 to LED3.</li>
+<li>Select the result with nested conditional operators.</li>
+</ol>
 
 
 </section>
@@ -1178,6 +1148,19 @@ Note
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

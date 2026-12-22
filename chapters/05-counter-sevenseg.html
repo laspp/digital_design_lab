@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Fifth exercise: Counter and seven segment display – Digital Design Lab</title>
+<title>5&nbsp; Fifth exercise: Counter and seven segment display – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -307,6 +313,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<p>In this exercise we build a seconds counter and show its value on the seven-segment display of the Nexys A7. Along the way we meet time multiplexing, a technique that lets a few shared signals drive many digits, and we practice building a design bottom up from small, separately tested modules.</p>
 <section id="seven-segment-display" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="seven-segment-display"><span class="header-section-number">5.1</span> Seven segment display</h2>
 <p>A seven-segment display is an electronic display device used to show decimal digits and some letters. It consists of seven bar-shaped LEDs arranged in a figure eight. Each LED is called a segment because, when lit, it forms one part of the character being displayed. Most displays also include an eighth LED, the decimal point (DP), in the lower right corner.</p>
@@ -324,10 +331,8 @@ Figure&nbsp;5.1: Segment layout of a seven-segment display. Segments are labeled
 <section id="common-anode-vs-common-cathode-configuration" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="common-anode-vs-common-cathode-configuration"><span class="header-section-number">5.1.1</span> Common anode vs common cathode configuration</h3>
 <p>Each segment is an LED, and an LED lights up only when current flows from its anode (positive terminal) to its cathode (negative terminal). To save pins, the eight LEDs of one digit share a common terminal. Which terminal they share determines the logic level that turns a segment on.</p>
-<ul>
-<li><strong>Common anode (CA).</strong> All anodes are tied together and held at logic 1. Each cathode has its own control signal. Driving a cathode to logic 0 lets current flow, so the segment lights. Driving it to logic 1 leaves both terminals at the same level, so the segment stays dark. The segments are therefore <strong>active low</strong>.</li>
-<li><strong>Common cathode (CC).</strong> All cathodes are tied together and held at logic 0. Each anode has its own control signal. Driving an anode to logic 1 lights the segment, and driving it to logic 0 turns it off. The segments are therefore <strong>active high</strong>.</li>
-</ul>
+<p>In a <strong>common anode (CA)</strong> display, all anodes are tied together and held at logic 1, and each cathode has its own control signal. Driving a cathode to logic 0 lets current flow, so the segment lights. Driving it to logic 1 leaves both terminals at the same level, so the segment stays dark. The segments are therefore <strong>active low</strong>.</p>
+<p>In a <strong>common cathode (CC)</strong> display, all cathodes are tied together and held at logic 0, and each anode has its own control signal. Driving an anode to logic 1 lights the segment, and driving it to logic 0 turns it off. The segments are therefore <strong>active high</strong>. The table below summarizes both configurations.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 26%">
@@ -362,20 +367,11 @@ Figure&nbsp;5.1: Segment layout of a seven-segment display. Segments are labeled
 </section>
 <section id="nexys-a7-and-seven-segment-display" class="level3" data-number="5.1.2">
 <h3 data-number="5.1.2" class="anchored" data-anchor-id="nexys-a7-and-seven-segment-display"><span class="header-section-number">5.1.2</span> Nexys A7 and seven-segment display</h3>
-<p>The Nexys A7 has eight common anode seven-segment digits. They are wired to the FPGA with two groups of signals:</p>
-<ul>
-<li><strong>Cathodes CA to CG (and DP).</strong> These are shared by all eight digits. Segment CA on digit 0 is wired to segment CA on every other digit. A cathode at logic 0 lights its segment.</li>
-<li><strong>Anodes AN0 to AN7.</strong> Each digit has its own anode signal, which switches that digit on or off. An anode at logic 0 turns its digit on.</li>
-</ul>
+<p>The Nexys A7 has eight common anode seven-segment digits. They are wired to the FPGA with two groups of signals. The <strong>cathodes CA to CG</strong>, together with DP, are shared by all eight digits, so segment CA of digit 0 is wired to segment CA of every other digit. A cathode at logic 0 lights its segment. The <strong>anodes AN0 to AN7</strong> are separate for each digit, and each of them switches its digit on or off. An anode at logic 0 turns its digit on.</p>
 <blockquote class="blockquote">
 <p><strong>Note:</strong> You might expect the anode signals to be active high, since they drive the common anode. On the board, however, each ANx signal controls a transistor that switches the supply to its digit. That transistor conducts when ANx is at logic 0. So both the anodes and the cathodes are active low. See Figure 9.1 in the <a href="https://digilent.com/reference/programmable-logic/nexys-a7/reference-manual">Nexys A7 reference manual</a>.</p>
 </blockquote>
-<p>The board has only one set of cathode signals, so at any moment all enabled digits show the same pattern. To display eight different digits, the design uses <strong>time multiplexing</strong>. It enables one digit at a time and puts that digit’s pattern on the shared cathodes. Then it moves on to the next digit, and so on in a continuous loop:</p>
-<ol type="1">
-<li>Set AN0 to logic 0 and all other anodes to logic 1. Drive the cathodes with the pattern for digit 0. Only digit 0 lights.</li>
-<li>After a short time, set AN1 to logic 0 and the rest to logic 1. Drive the cathodes with the pattern for digit 1. Only digit 1 lights.</li>
-<li>Continue the same way up to AN7, then start again at AN0.</li>
-</ol>
+<p>The board has only one set of cathode signals, so at any moment all enabled digits show the same pattern. To display eight different digits, the design uses <strong>time multiplexing</strong>. It enables one digit at a time and puts the pattern of that digit on the shared cathodes, then moves on to the next digit, and so on in a continuous loop. First, AN0 is set to logic 0 and all other anodes to logic 1, while the cathodes carry the pattern for digit 0, so only digit 0 lights. After a short time, AN1 is set to logic 0 and the rest to logic 1, while the cathodes carry the pattern for digit 1, so only digit 1 lights. The design continues in the same way up to AN7, and then starts again at AN0.</p>
 <div id="fig-sevenseg-multiplex" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sevenseg-multiplex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -531,11 +527,7 @@ Figure&nbsp;5.4: Inside SevSegDisplay. The anode pattern from anode_assert both 
 </section>
 <section id="step-6-digit_to_segments" class="level3" data-number="5.2.7">
 <h3 data-number="5.2.7" class="anchored" data-anchor-id="step-6-digit_to_segments"><span class="header-section-number">5.2.7</span> Step 6: <code>digit_to_segments</code></h3>
-<p>This purely combinational module converts a 4-bit hex digit into the seven cathode signals. Two rules from the introduction apply here:</p>
-<ul>
-<li>The bit order is <code>segs[6:0] = {G, F, E, D, C, B, A}</code>. So <code>segs[0]</code> drives segment A and <code>segs[6]</code> drives segment G (see <a href="#fig-sevenseg-layout" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>).</li>
-<li>The cathodes are active low. A segment that should light needs a <strong>0</strong>.</li>
-</ul>
+<p>This purely combinational module converts a 4-bit hex digit into the seven cathode signals. Two rules from the introduction apply here. The bit order is <code>segs[6:0] = {G, F, E, D, C, B, A}</code>, so <code>segs[0]</code> drives segment A and <code>segs[6]</code> drives segment G (see <a href="#fig-sevenseg-layout" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>). And the cathodes are active low, so a segment that should light needs a <strong>0</strong>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> digit_to_segments <span class="op">(</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">3</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> digit<span class="op">,</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">output</span> logic <span class="op">[</span><span class="dv">6</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> segs</span>
@@ -688,17 +680,12 @@ Figure&nbsp;5.4: Inside SevSegDisplay. The anode pattern from anode_assert both 
 </section>
 <section id="step-9-simulate" class="level3" data-number="5.2.10">
 <h3 data-number="5.2.10" class="anchored" data-anchor-id="step-9-simulate"><span class="header-section-number">5.2.10</span> Step 9: Simulate</h3>
-<p>Simulate before you build. Finding a bug in GTKWave takes minutes. Finding it on the board takes much longer.</p>
+<p>Simulate before you build. Finding a bug in GTKWave takes minutes, while finding it on the board takes much longer.</p>
 <p>With the real limits, one second of hardware time is 100 million clock cycles, which is far too slow to simulate. Temporarily shrink the limits instead. For example, make the 2 ms timer tick every 4 cycles and the 1 s timer every 64 cycles. A parametrized timer from Step 2 makes this a one-line change. Remember to restore the real values before you build.</p>
 <p>Use <a href="../code/05_lab/top_tb.sv">top_tb.sv</a> as a starting point. Put it in the project’s <code>tb/</code> folder and run it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> test tb/top_tb.sv</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gtkwave</span> tb/top_tb.vcd <span class="kw">&amp;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In the waveform, check that:</p>
-<ul>
-<li><code>anode_assert</code> steps through <code>FE</code>, <code>FD</code>, <code>FB</code>, … <code>7F</code> and then starts again at <code>FE</code>.</li>
-<li><code>segs</code> shows the correct pattern for the nibble selected by each anode value.</li>
-<li><code>count</code> increases only while <code>enable</code> is high, and returns to 0 when <code>reset</code> is pressed.</li>
-</ul>
+<p>In the waveform, check that <code>anode_assert</code> steps through <code>FE</code>, <code>FD</code>, <code>FB</code>, … <code>7F</code> and then starts again at <code>FE</code>, that <code>segs</code> shows the correct pattern for the nibble selected by each anode value, and that <code>count</code> increases only while <code>enable</code> is high and returns to 0 when <code>reset</code> is pressed.</p>
 <p>It also helps to test <code>digit_to_segments</code> on its own with a small testbench that loops through all 16 digits.</p>
 </section>
 <section id="step-10-pin-constraints" class="level3" data-number="5.2.11">
@@ -758,20 +745,12 @@ set_property IOSTANDARD LVCMOS33 [get_ports {anode_assert[7]}]</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> build</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> program</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>All eight digits should show <code>00000000</code>. Turn on SW0, and the rightmost digit should count up once per second: 1, 2, … 9, A, b, … F. Then the next digit increments to 1. Turning SW0 off freezes the value, and pressing BTNC clears it to zero.</p>
-<p>If the display looks wrong, use these hints:</p>
-<ul>
-<li><strong>All segments lit, or the digits look like garbled 8s:</strong> the segment patterns are probably inverted. Remember that a lit segment needs a 0.</li>
-<li><strong>The same digit appears on every position:</strong> check the <code>case</code> in <code>value_to_digit</code> and the connection from <code>anode_select</code> to it.</li>
-<li><strong>The digits flicker visibly:</strong> the 2 ms timer is too slow. Check the limit in <code>timer_002s</code>.</li>
-</ul>
+<p>If the display looks wrong, the symptom usually points to the cause. If all segments are lit, or the digits look like garbled 8s, the segment patterns are probably inverted, so remember that a lit segment needs a 0. If the same digit appears in every position, check the <code>case</code> in <code>value_to_digit</code> and the connection from <code>anode_select</code> to it. If the digits flicker visibly, the 2 ms timer is too slow, so check the limit in <code>timer_002s</code>.</p>
 </section>
 </section>
 <section id="starter-files" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">5.3</span> Starter files</h2>
-<ul>
-<li><a href="../code/05_lab/top_draft.sv">top_draft.sv</a></li>
-<li><a href="../code/05_lab/top_tb.sv">top_tb.sv</a></li>
-</ul>
+<p>The starter files for this exercise are the module skeletons in <a href="../code/05_lab/top_draft.sv">top_draft.sv</a> and the testbench <a href="../code/05_lab/top_tb.sv">top_tb.sv</a>.</p>
 
 
 </section>
@@ -1266,6 +1245,19 @@ set_property IOSTANDARD LVCMOS33 [get_ports {anode_assert[7]}]</code></pre>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

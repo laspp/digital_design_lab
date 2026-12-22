@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC – Digital Design Lab</title>
+<title>8&nbsp; Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/hw1.html" rel="next">
+<link href="../chapters/summary.html" rel="next">
 <link href="../chapters/07-hipv-soc.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -418,11 +424,7 @@ Figure&nbsp;8.1: The <code>seg7</code> wrapper. In the address phase, <code>Acce
 </section>
 <section id="the-display-core" class="level3" data-number="8.1.3">
 <h3 data-number="8.1.3" class="anchored" data-anchor-id="the-display-core"><span class="header-section-number">8.1.3</span> The display core</h3>
-<p>The display core is provided in <a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a>, so that you can concentrate on the bus side. It has the same structure as the <code>SevSegDisplay</code> you built in the fifth exercise (<code>anode_assert</code>, <code>value_to_digit</code> and <code>digit_to_segments</code>), with two differences:</p>
-<ul>
-<li>It has an extra input, <code>enable_7seg</code>, that turns all digits off. The <code>CONFIG</code> register drives it.</li>
-<li>The digit tick comes from a parametrized counter, <code>GP_counter</code>, instead of <code>timer_002s</code>. Its limit is 40 000 clock cycles, chosen for the 50 MHz SoC clock.</li>
-</ul>
+<p>The display core is provided in <a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a>, so that you can concentrate on the bus side. It has the same structure as the <code>SevSegDisplay</code> you built in the fifth exercise (<code>anode_assert</code>, <code>value_to_digit</code> and <code>digit_to_segments</code>), with two differences. It has an extra input, <code>enable_7seg</code>, which turns all digits off and is driven by the <code>CONFIG</code> register. And the digit tick comes from a parametrized counter, <code>GP_counter</code>, instead of <code>timer_002s</code>, with a limit of 40 000 clock cycles chosen for the 50 MHz SoC clock.</p>
 <p>Its ports are:</p>
 <table class="caption-top table">
 <colgroup>
@@ -483,12 +485,7 @@ Figure&nbsp;8.1: The <code>seg7</code> wrapper. In the address phase, <code>Acce
 <section id="step-1-write-the-obi-wrapper" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="step-1-write-the-obi-wrapper"><span class="header-section-number">8.2</span> Step 1: Write the OBI wrapper</h2>
 <p>Copy <a href="../code/08_lab/seg7.sv">seg7.sv</a> and <a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a> into <code>rtl/periph/</code> of the HIPV repository. Open <code>seg7.sv</code>.</p>
-<p>The file has the module header, the register addresses and the OBI interface block already written. That block is the same short block that <code>gpio.sv</code> and <code>timer.sv</code> use, so open <code>rtl/periph/gpio.sv</code> next to it. It works as follows:</p>
-<ul>
-<li><code>ObiGnt</code> is always 1. Every access takes one cycle, so a request can always be accepted.</li>
-<li><code>Accept = ObiReq &amp; ObiGnt</code> is the <strong>address phase</strong>. In it the slave captures <code>ObiWe</code> and the register index <code>ObiAddr[6:2]</code> into <code>WeQ</code> and <code>AddrQ</code>.</li>
-<li><code>ObiRvalid</code> is <code>Accept</code> delayed by one cycle. There must be exactly <strong>one response for every accepted request, including writes</strong>. If a slave does not answer a write, the first <code>sw</code> to it hangs the processor.</li>
-</ul>
+<p>The file has the module header, the register addresses and the OBI interface block already written. That block is the same short block that <code>gpio.sv</code> and <code>timer.sv</code> use, so open <code>rtl/periph/gpio.sv</code> next to it. The signal <code>ObiGnt</code> is always 1, because every access takes one cycle, so a request can always be accepted. The signal <code>Accept = ObiReq &amp; ObiGnt</code> marks the <strong>address phase</strong>, in which the slave captures <code>ObiWe</code> and the register index <code>ObiAddr[6:2]</code> into <code>WeQ</code> and <code>AddrQ</code>. The signal <code>ObiRvalid</code> is <code>Accept</code> delayed by one cycle. There must be exactly <strong>one response for every accepted request, including writes</strong>. If a slave does not answer a write, the first <code>sw</code> to it hangs the processor.</p>
 <p>You write the three parts marked <code>TODO</code>:</p>
 <ol type="1">
 <li><strong>Write logic.</strong> In the address phase, write enables are decoded from the live address: <code>Accept &amp; ObiWe &amp; (ObiAddr[6:2] == index)</code>. Use one <code>flopenr</code> per register. <code>CONFIG</code> is 1 bit wide and takes <code>ObiWdata[0]</code>. A digit is 4 bits wide and takes <code>ObiWdata[3:0]</code>.</li>
@@ -636,22 +633,12 @@ VERILOG_SOURCES = $(TOPLEVEL_DIR)/config/periph.vlt \
                   $(TOPLEVEL_DIR)/rtl/periph/seg7.sv
 
 include $(TOPLEVEL_DIR)/tb/common/Makefile.include</code></pre>
-<ul>
-<li><code>TOPLEVEL</code> must be the module name in <code>seg7.sv</code>, and <code>MODULE</code> the name of the Python file.</li>
-<li><code>VERILOG_SOURCES</code> lists <strong>every</strong> file the module needs, with the lower-level modules first: <code>flopenr</code> for the registers, and <code>sevseg_display.sv</code> for the display core. If you leave one out, Verilator stops with an error that a module cannot be found. <code>periph.vlt</code> holds the project’s lint waivers.</li>
-<li>The last line includes the settings that all HIPV testbenches share. It selects Verilator with <code>-Wall</code>, adds the <code>WAVES=1</code> option, and lets the tests import the helpers from <code>tb/common/</code>.</li>
-</ul>
+<p>The variable <code>TOPLEVEL</code> must be the module name in <code>seg7.sv</code>, and <code>MODULE</code> the name of the Python file. The variable <code>VERILOG_SOURCES</code> lists <strong>every</strong> file the module needs, with the lower-level modules first: <code>flopenr</code> for the registers and <code>sevseg_display.sv</code> for the display core. If you leave one out, Verilator stops with an error that a module cannot be found. The file <code>periph.vlt</code> holds the lint waivers of the project. The last line includes the settings that all HIPV testbenches share. It selects Verilator with <code>-Wall</code>, adds the <code>WAVES=1</code> option, and lets the tests import the helpers from <code>tb/common/</code>.</p>
 <p>Compare it with <code>tb/unit/gpio/Makefile</code>. Only the module name, the test file and the source list differ.</p>
 </section>
 <section id="anatomy-of-a-test" class="level3" data-number="8.3.3">
 <h3 data-number="8.3.3" class="anchored" data-anchor-id="anatomy-of-a-test"><span class="header-section-number">8.3.3</span> Anatomy of a test</h3>
-<p>Open <code>test_seg7.py</code>. A test is an <code>async</code> Python function marked with <code>@cocotb.test()</code>. Through the argument <code>dut</code> (device under test) it reads and writes the ports of <code>seg7</code>, for example <code>dut.SegAnode.value</code>. The file starts with what all tests share:</p>
-<ul>
-<li><code>CONFIG</code> and <code>DIGIT(i)</code>, the register offsets from the register map.</li>
-<li><code>SEGS</code>, the expected active-low segment pattern for each hex digit.</li>
-<li><code>start(dut)</code>, which starts a clock, drives the inputs idle, and resets the module. Every test calls it first.</li>
-<li><code>obi_write(dut, addr, data)</code> and <code>obi_read(dut, addr)</code> from <code>tb/common/obi_master.py</code>. Each performs one complete OBI transfer, address phase and response, and fails if <code>ObiGnt</code> or <code>ObiRvalid</code> never comes.</li>
-</ul>
+<p>Open <code>test_seg7.py</code>. A test is an <code>async</code> Python function marked with <code>@cocotb.test()</code>. Through the argument <code>dut</code> (device under test) it reads and writes the ports of <code>seg7</code>, for example <code>dut.SegAnode.value</code>. The file starts with what all tests share. The names <code>CONFIG</code> and <code>DIGIT(i)</code> are the register offsets from the register map, and <code>SEGS</code> holds the expected active-low segment pattern for each hex digit. The function <code>start(dut)</code> starts a clock, drives the inputs idle and resets the module, and every test calls it first. The functions <code>obi_write(dut, addr, data)</code> and <code>obi_read(dut, addr)</code> come from <code>tb/common/obi_master.py</code>. Each of them performs one complete OBI transfer, address phase and response, and fails if <code>ObiGnt</code> or <code>ObiRvalid</code> never comes.</p>
 <p>A test then does something and checks the result with <code>assert</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">@cocotb.test</span>()</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> test_readback(dut):</span>
@@ -712,11 +699,7 @@ include $(TOPLEVEL_DIR)/tb/common/Makefile.include</code></pre>
 ** test_seg7.test_display_scan                 PASS **
 ** test_seg7.test_obi_protocol                 PASS **
 ** TESTS=5 PASS=5 FAIL=0 SKIP=0                     **</code></pre>
-<p>All five must pass before you go on to Step 3. Two options help while you look for a bug:</p>
-<ul>
-<li><code>make TESTCASE=test_display_scan</code> runs a single test.</li>
-<li><code>make WAVES=1</code> also writes the waveforms to <code>dump.vcd</code>, which you can open in GTKWave or Surfer. Delete <code>sim_build/</code> first when you switch <code>WAVES</code> on or off, because the design has to be compiled again.</li>
-</ul>
+<p>All five must pass before you go on to Step 3. Two options help while you look for a bug. The command <code>make TESTCASE=test_display_scan</code> runs a single test, and <code>make WAVES=1</code> also writes the waveforms to <code>dump.vcd</code>, which you can open in GTKWave or Surfer. Delete <code>sim_build/</code> first when you switch <code>WAVES</code> on or off, because the design has to be compiled again.</p>
 </section>
 <section id="when-a-test-fails" class="level3" data-number="8.3.6">
 <h3 data-number="8.3.6" class="anchored" data-anchor-id="when-a-test-fails"><span class="header-section-number">8.3.6</span> When a test fails</h3>
@@ -1065,24 +1048,12 @@ seconds = 2</code></pre>
 </section>
 <section id="optional-extensions" class="level2" data-number="8.8">
 <h2 data-number="8.8" class="anchored" data-anchor-id="optional-extensions"><span class="header-section-number">8.8</span> Optional extensions</h2>
-<ul>
-<li>Display the seconds as <code>HH.MM.SS</code> using only the digits you need, and leave the other digits at a value you choose.</li>
-<li>Add a <code>DOTS</code> register at offset <code>0x24</code> with one bit per decimal point (the display has a DP pin for each digit). This needs a change in the display core and one more pin in the <code>.xdc</code>.</li>
-<li>Make the display brightness adjustable with a duty-cycle register.</li>
-<li>Write <code>seg7_show_dec</code> without <code>%</code> and <code>/</code>: for each digit from the left, subtract the power of ten (<code>10000000</code>, <code>1000000</code>, …) as many times as it fits, and count. Measure it as in question 6 and compare.</li>
-<li>Add a random test to <code>test_seg7.py</code>: keep a Python list as a model of the nine registers, perform a few hundred writes and reads with random offsets and values (<code>random.randrange</code>), and compare every read with the model. Also write with <code>ObiBe = 0</code> and check that the wrapper still writes the whole register, as the header of <code>seg7.sv</code> promises.</li>
-</ul>
+<p>If you finish early, there are several ways to take the design further. You can display the seconds as <code>HH.MM.SS</code>, using only the digits you need and leaving the other digits at a value you choose. You can add a <code>DOTS</code> register at offset <code>0x24</code> with one bit per decimal point, since the display has a DP pin for each digit. This needs a change in the display core and one more pin in the <code>.xdc</code>. You can make the brightness of the display adjustable with a duty-cycle register.</p>
+<p>On the software side, you can write <code>seg7_show_dec</code> without <code>%</code> and <code>/</code>. For each digit from the left, subtract the power of ten (<code>10000000</code>, <code>1000000</code>, …) as many times as it fits, and count the subtractions. Measure the new version as in question 7 and compare. On the verification side, you can add a random test to <code>test_seg7.py</code>. Keep a Python list as a model of the nine registers, perform a few hundred writes and reads with random offsets and values (<code>random.randrange</code>), and compare every read with the model. Also write with <code>ObiBe = 0</code>, and check that the wrapper still writes the whole register, as the header of <code>seg7.sv</code> promises.</p>
 </section>
 <section id="starter-files" class="level2" data-number="8.9">
 <h2 data-number="8.9" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">8.9</span> Starter files</h2>
-<ul>
-<li><a href="../code/08_lab/seg7.sv">seg7.sv</a></li>
-<li><a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a></li>
-<li><a href="../code/08_lab/main.c">main.c</a></li>
-<li><a href="../code/08_lab/Makefile">Makefile</a> (software, for <code>sw/examples/lab08/</code>)</li>
-<li><a href="../code/08_lab/tb_seg7/Makefile">tb_seg7/Makefile</a> (testbench, for <code>tb/unit/seg7/</code>)</li>
-<li><a href="../code/08_lab/tb_seg7/test_seg7.py">tb_seg7/test_seg7.py</a></li>
-</ul>
+<p>The hardware starter files are the wrapper <a href="../code/08_lab/seg7.sv">seg7.sv</a> and the display core <a href="../code/08_lab/sevseg_display.sv">sevseg_display.sv</a>. The software starter files are <a href="../code/08_lab/main.c">main.c</a> and its <a href="../code/08_lab/Makefile">Makefile</a>, which go into <code>sw/examples/lab08/</code>. The testbench consists of <a href="../code/08_lab/tb_seg7/Makefile">tb_seg7/Makefile</a> and <a href="../code/08_lab/tb_seg7/test_seg7.py">tb_seg7/test_seg7.py</a>, which go into <code>tb/unit/seg7/</code>.</p>
 
 
 </section>
@@ -1571,12 +1542,25 @@ seconds = 2</code></pre>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/hw1.html" class="pagination-link" aria-label="Homework 1: Extending the HIPV core">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Homework 1: Extending the HIPV core</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/summary.html" class="pagination-link" aria-label="Summary">
+        <span class="nav-page-text">Summary</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

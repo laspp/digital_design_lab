@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Sixth exercise: UART transmitter – Digital Design Lab</title>
+<title>6&nbsp; Sixth exercise: UART transmitter – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -312,23 +318,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>So far the board could only talk to you through LEDs and the seven-segment display. In this exercise you will give it a voice. You will build a UART transmitter and use it to send the text <code>Hello World!</code> from the FPGA to a terminal on your computer, over the same USB cable you use to program the board.</p>
-<p>UART is the simplest serial interface there is, and it is everywhere: microcontroller debug consoles, GPS modules, Bluetooth modules, and the console of the HIPV SoC you will meet later in the course. The HIPV SoC prints its messages through a UART peripheral that contains the same building blocks you write here. This exercise is also the first one written to the HIPV coding convention, which the project assignments also require.</p>
+<p>UART is the simplest serial interface there is, and it is everywhere: microcontroller debug consoles, GPS modules, Bluetooth modules, and the console of the HIPV SoC you will meet later in the course. The HIPV SoC prints its messages through a UART peripheral that contains the same building blocks you write here. This exercise is also the first one written to the HIPV coding convention.</p>
 <section id="uart-basics" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="uart-basics"><span class="header-section-number">6.1</span> UART basics</h2>
-<p>UART stands for <em>Universal Asynchronous Receiver-Transmitter</em>. “Asynchronous” means there is no clock wire between the two devices. The transmitter sends bits on a single wire, called TX, and the receiver has to work out on its own when each bit starts and ends. This only works because both sides agree in advance on two things:</p>
-<ul>
-<li><strong>The baud rate</strong>, the number of bits per second. Common values are 9600, 19200 and 115200 baud. Every bit lasts exactly one bit period, 1 / baud rate.</li>
-<li><strong>The frame format</strong>, which describes how each byte is wrapped on the wire.</li>
-</ul>
+<p>UART stands for <em>Universal Asynchronous Receiver-Transmitter</em>. “Asynchronous” means there is no clock wire between the two devices. The transmitter sends bits on a single wire, called TX, and the receiver has to work out on its own when each bit starts and ends. This only works because both sides agree in advance on two things. The first is the <strong>baud rate</strong>, the number of bits per second. Common values are 9600, 19200 and 115200 baud, and every bit lasts exactly one bit period, 1 / baud rate. The second is the <strong>frame format</strong>, which describes how each byte is wrapped on the wire.</p>
 <section id="the-uart-frame" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="the-uart-frame"><span class="header-section-number">6.1.1</span> The UART frame</h3>
-<p>When nothing is being sent, the line sits at logic 1. This is called the <strong>idle</strong> state. Each byte is then sent as one frame:</p>
-<ol type="1">
-<li><strong>Start bit.</strong> The transmitter pulls the line to 0 for one bit period. The falling edge from idle to 0 tells the receiver that a frame is starting.</li>
-<li><strong>Data bits.</strong> Usually 8 bits, sometimes 5 to 9. The <strong>least significant bit goes first</strong>.</li>
-<li><strong>Parity bit (optional).</strong> An extra bit for simple error detection. With even parity it makes the number of 1s in the data and parity bits even.</li>
-<li><strong>Stop bit.</strong> The line returns to 1 for at least one bit period (sometimes 1.5 or 2). This guarantees that the next start bit has a falling edge.</li>
-</ol>
+<p>When nothing is being sent, the line sits at logic 1. This is called the <strong>idle</strong> state. Each byte is then sent as one frame. The frame begins with the <strong>start bit</strong>: the transmitter pulls the line to 0 for one bit period, and the falling edge from idle to 0 tells the receiver that a frame is starting. The <strong>data bits</strong> follow, usually 8 of them, sometimes 5 to 9, with the <strong>least significant bit first</strong>. An optional <strong>parity bit</strong> can follow for simple error detection. With even parity, it makes the number of 1s in the data and parity bits even. The frame ends with the <strong>stop bit</strong>, during which the line returns to 1 for at least one bit period, sometimes 1.5 or 2. This guarantees that the next start bit begins with a falling edge.</p>
 <p>The frame format is written as a short code: data bits, parity (N for none, E for even, O for odd) and stop bits. The most common format, and the one used in this exercise, is <strong>8N1</strong>: 8 data bits, no parity, 1 stop bit. An 8N1 frame is 10 bits long, so a byte takes 10 bit periods.</p>
 <div id="fig-uart-frame" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -402,11 +398,7 @@ Figure&nbsp;6.2: USB-UART bridge on the Nexys A7. Signal names are from the FT22
 </section>
 <section id="assignment" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="assignment"><span class="header-section-number">6.3</span> Assignment</h2>
-<p>You will build the design in two parts:</p>
-<ul>
-<li><strong>Part A</strong>, the UART transmitter <code>uarttx</code>. It takes one byte and a start pulse, and sends the byte as an 8N1 frame at 115200 baud.</li>
-<li><strong>Part B</strong>, a message sender. Pressing the centre button BTNC sends <code>Hello World!</code> followed by a new line to the terminal.</li>
-</ul>
+<p>You will build the design in two parts. <strong>Part A</strong> is the UART transmitter <code>uarttx</code>, which takes one byte and a start pulse and sends the byte as an 8N1 frame at 115200 baud. <strong>Part B</strong> is a message sender: pressing the centre button BTNC sends <code>Hello World!</code>, followed by a new line, to the terminal.</p>
 <div id="fig-hello-top" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hello-top-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -597,12 +589,7 @@ Figure&nbsp;6.5: State diagram of uarttxctrl. Each state shows the level it puts
 </figcaption>
 </figure>
 </div>
-<ul>
-<li><strong>IDLE.</strong> The line is 1. When <code>Start</code> arrives, the FSM pulses <code>Load</code> so the shift register captures <code>Data</code>, and moves to START.</li>
-<li><strong>START.</strong> The line is 0 for one bit period. On <code>Tick</code>, move to DATA.</li>
-<li><strong>DATA.</strong> The line carries <code>SerialBit</code>. On every <code>Tick</code>, one bit is finished. If it was not the last bit, pulse <code>Shift</code> to bring up the next bit and stay in DATA. After the last bit, move to STOP.</li>
-<li><strong>STOP.</strong> The line is 1 for one bit period. On <code>Tick</code>, pulse <code>Done</code> and return to IDLE.</li>
-</ul>
+<p>In <strong>IDLE</strong> the line is 1. When <code>Start</code> arrives, the FSM pulses <code>Load</code>, so that the shift register captures <code>Data</code>, and moves to START. In <strong>START</strong> the line is 0 for one bit period, and on <code>Tick</code> the FSM moves to DATA. In <strong>DATA</strong> the line carries <code>SerialBit</code>. Every <code>Tick</code> finishes one bit. If it was not the last bit, the FSM pulses <code>Shift</code> to bring up the next bit and stays in DATA, and after the last bit it moves to STOP. In <strong>STOP</strong> the line is 1 for one bit period, and on <code>Tick</code> the FSM pulses <code>Done</code> and returns to IDLE.</p>
 <p>A 3-bit counter <code>BitCount</code> keeps track of which data bit is on the line. It is cleared in START and incremented on every <code>Tick</code> in DATA. <code>LastBit</code> is high while it equals <code>DATA_BITS - 1</code>, which is 7.</p>
 <p>The skeleton gives you the state type and the state register, written in the same style as the HIPV core’s FSMs:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>  <span class="kw">typedef</span> <span class="kw">enum</span> <span class="kw">logic</span> [<span class="dv">1</span>:<span class="dv">0</span>] {IDLE, START, DATA, STOP} statetype;</span>
@@ -670,11 +657,7 @@ Figure&nbsp;6.5: State diagram of uarttxctrl. Each state shows the level it puts
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    START: <span class="kw">if</span> (Tick)  NextState = DATA;</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    ...</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">endcase</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In IDLE without <code>Start</code>, nothing assigns <code>NextState</code>. Two habits prevent this:</p>
-<ul>
-<li>Give every signal a default value at the top of the block, before the <code>case</code>. <code>NextState = State;</code> means “stay in the current state” on every path that does not assign a transition.</li>
-<li>Always add a <code>default</code> branch to the <code>case</code>, even when the listed states seem to cover every value.</li>
-</ul>
+<p>In IDLE without <code>Start</code>, nothing assigns <code>NextState</code>. Two habits prevent this. The first is to give every signal a default value at the top of the block, before the <code>case</code>. The assignment <code>NextState = State;</code> means “stay in the current state” on every path that does not assign a transition. The second is to always add a <code>default</code> branch to the <code>case</code>, even when the listed states seem to cover every value.</p>
 <p>The same applies to <code>TxNext</code> here and to the next state logic of <code>hellotxctrl</code> in Step 8. Check the output of <code>anvil build</code>. When Yosys finds a latch, it prints <code>Latch inferred for signal ...</code> with the signal’s name. If you see this message, look for the path that does not assign that signal.</p>
 </div>
 </div>
@@ -721,13 +704,7 @@ OK:    sent 0x48, received 0x48
 OK:    sent 0x00, received 0x00
 OK:    sent 0xff, received 0xff
 PASS: all frames correct</code></pre>
-<p>If the design never produces a frame, the testbench stops after 200 µs with a <code>FAIL: timeout</code> message instead of running forever. In the waveform, check that:</p>
-<ul>
-<li><code>Tx</code> is 1 after reset and between frames.</li>
-<li>The start bit, every data bit and the stop bit are each exactly 10 clock cycles long.</li>
-<li>For 0x55 (<code>0101 0101</code>), the line alternates 0, 1, 0, 1, … after the start bit, since D0 is 1.</li>
-<li><code>Busy</code> is high for the whole frame, and <code>Done</code> is a single-cycle pulse at the end of the stop bit.</li>
-</ul>
+<p>If the design never produces a frame, the testbench stops after 200 µs with a <code>FAIL: timeout</code> message instead of running forever. In the waveform, check that <code>Tx</code> is 1 after reset and between frames, and that the start bit, every data bit and the stop bit each last exactly 10 clock cycles. For 0x55 (<code>0101 0101</code>), the line must alternate 1, 0, 1, 0, … after the start bit, since D0 is 1. Finally, <code>Busy</code> must be high for the whole frame, and <code>Done</code> must be a single-cycle pulse at the end of the stop bit.</p>
 </section>
 <section id="step-7-msgrom" class="level3" data-number="6.3.7">
 <h3 data-number="6.3.7" class="anchored" data-anchor-id="step-7-msgrom"><span class="header-section-number">6.3.7</span> Step 7: <code>msgrom</code></h3>
@@ -799,11 +776,7 @@ Figure&nbsp;6.7: State diagram of hellotxctrl. START lasts exactly one cycle and
 </figcaption>
 </figure>
 </div>
-<ul>
-<li><strong>IDLE.</strong> Wait for <code>Send</code>. When it arrives, clear <code>Addr</code> to 0 and move to START.</li>
-<li><strong>START.</strong> Pulse <code>TxStart</code> for exactly one cycle and move to WAIT. At this moment <code>msgrom</code> is already showing the character at <code>Addr</code> on <code>Data</code>, so <code>uarttx</code> loads the right byte.</li>
-<li><strong>WAIT.</strong> Wait for <code>TxDone</code>. If the character just sent was the last one (<code>Addr</code> equals <code>MSG_LEN - 1</code>), go back to IDLE. Otherwise increment <code>Addr</code> and go to START for the next character.</li>
-</ul>
+<p>In <strong>IDLE</strong> the FSM waits for <code>Send</code>. When it arrives, the FSM clears <code>Addr</code> to 0 and moves to START. In <strong>START</strong> it pulses <code>TxStart</code> for exactly one cycle and moves to WAIT. At this moment <code>msgrom</code> already shows the character at <code>Addr</code> on <code>Data</code>, so <code>uarttx</code> loads the right byte. In <strong>WAIT</strong> the FSM waits for <code>TxDone</code>. If the character just sent was the last one (<code>Addr</code> equals <code>MSG_LEN - 1</code>), it goes back to IDLE. Otherwise it increments <code>Addr</code> and goes to START for the next character.</p>
 <ol type="1">
 <li>Write the <code>Addr</code> register. It is cleared on reset and when <code>Send</code> arrives in IDLE, and incremented when <code>TxDone</code> arrives in WAIT.</li>
 <li>Write <code>LastChar</code> and the next state logic in the same style as in Step 4. Keep the default assignment and the <code>default</code> branch, so you do not infer a latch (see the warning in Step 4).</li>
@@ -871,19 +844,9 @@ set_property IOSTANDARD LVCMOS33 [get_ports {led[1]}]</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> build</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> program</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To see the message you need a <strong>serial terminal</strong> on your computer, set to 115200 baud, 8N1. The FT2232 chip shows up as two serial ports. The first one is the JTAG programmer, and the UART is the second one.</p>
-<ul>
-<li><strong>Linux &amp; WSL.</strong> The UART is usually <code>/dev/ttyUSB1</code>. Open it with <code>screen /dev/ttyUSB1 115200</code> or <code>picocom -b 115200 /dev/ttyUSB1</code>. If you get a permission error, add yourself to the <code>dialout</code> group (or <code>uucp</code> on Arch) and log in again.</li>
-<li><strong>macOS.</strong> Run <code>ls /dev/tty.usbserial-*</code>. You will see two names that differ only in the last character. Pick the second one (ending in <code>1</code> or <code>B</code>) and open it with <code>screen /dev/tty.usbserial-XXXXXXXX1 115200</code>.</li>
-</ul>
+<p>On <strong>Linux and WSL</strong>, the UART is usually <code>/dev/ttyUSB1</code>. Open it with <code>screen /dev/ttyUSB1 115200</code> or <code>picocom -b 115200 /dev/ttyUSB1</code>. If you get a permission error, add yourself to the <code>dialout</code> group (or <code>uucp</code> on Arch) and log in again. On <strong>macOS</strong>, run <code>ls /dev/tty.usbserial-*</code>. You will see two names that differ only in the last character. Pick the second one, ending in <code>1</code> or <code>B</code>, and open it with <code>screen /dev/tty.usbserial-XXXXXXXX1 115200</code>.</p>
 <p>To quit <code>screen</code>, press <code>Ctrl-A</code>, then <code>K</code>, then <code>Y</code>.</p>
-<p>Press BTNC. The terminal should print <code>Hello World!</code>, and every further press prints it again on a new line. The whole message takes only 1.2 ms, so LED0 and LED1 flash too briefly to see. They are still useful: an LED that stays lit means an FSM is stuck. If something is wrong, use these hints:</p>
-<ul>
-<li><strong>Nothing appears.</strong> Check that you opened the second serial port and that <code>uart_tx</code> is on D4, not C4. Make sure the red CPU_RESET button is not stuck and that the design was built with your latest code.</li>
-<li><strong>Garbage characters appear.</strong> The baud rate does not match. Check the terminal setting and the <code>uarttx</code> parameters in <code>top.sv</code>.</li>
-<li><strong>The characters are right but come out in the wrong order, or one is missing.</strong> Run <code>top_tb</code> again and check <code>hellotxctrl</code>. The address is probably updated on the wrong condition.</li>
-<li><strong>LED0 stays lit after a press.</strong> <code>hellotxctrl</code> is stuck in WAIT because it never sees <code>TxDone</code>. Check the <code>Done</code> output of <code>uarttxctrl</code> and its connection in <code>top.sv</code>.</li>
-<li><strong>Sometimes the message appears twice for one press.</strong> Keep reading, this is the first question below.</li>
-</ul>
+<p>Press BTNC. The terminal should print <code>Hello World!</code>, and every further press prints it again on a new line. The whole message takes only 1.2 ms, so LED0 and LED1 flash too briefly to see. They are still useful: an LED that stays lit means an FSM is stuck. If something is wrong, the symptom usually points to the cause. If nothing appears, check that you opened the second serial port and that <code>uart_tx</code> is on D4, not C4. Make sure that the red CPU_RESET button is not stuck and that the design was built with your latest code. If garbage characters appear, the baud rate does not match, so check the terminal setting and the <code>uarttx</code> parameters in <code>top.sv</code>. If the characters are right but come out in the wrong order, or one is missing, run <code>top_tb</code> again and check <code>hellotxctrl</code>, because the address is probably updated on the wrong condition. If LED0 stays lit after a press, <code>hellotxctrl</code> is stuck in WAIT because it never sees <code>TxDone</code>, so check the <code>Done</code> output of <code>uarttxctrl</code> and its connection in <code>top.sv</code>. Finally, if the message sometimes appears twice for one press, the button bounces: its contacts open and close several times before they settle, and each bounce can look like a new press to <code>btnpulse</code>.</p>
 </section>
 <section id="step-13-look-at-the-frame-on-the-oscilloscope" class="level3" data-number="6.3.13">
 <h3 data-number="6.3.13" class="anchored" data-anchor-id="step-13-look-at-the-frame-on-the-oscilloscope"><span class="header-section-number">6.3.13</span> Step 13: Look at the frame on the oscilloscope</h3>
@@ -903,20 +866,7 @@ set_property IOSTANDARD LVCMOS33 [get_ports {led[1]}]</code></pre>
 </section>
 <section id="starter-files" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">6.5</span> Starter files</h2>
-<ul>
-<li><a href="../code/06_lab/flopenr.sv">flopenr.sv</a></li>
-<li><a href="../code/06_lab/mux2.sv">mux2.sv</a></li>
-<li><a href="../code/06_lab/baudgen.sv">baudgen.sv</a></li>
-<li><a href="../code/06_lab/shiftreg.sv">shiftreg.sv</a></li>
-<li><a href="../code/06_lab/uarttxctrl.sv">uarttxctrl.sv</a></li>
-<li><a href="../code/06_lab/uarttx.sv">uarttx.sv</a></li>
-<li><a href="../code/06_lab/msgrom.sv">msgrom.sv</a></li>
-<li><a href="../code/06_lab/hellotxctrl.sv">hellotxctrl.sv</a></li>
-<li><a href="../code/06_lab/btnpulse.sv">btnpulse.sv</a></li>
-<li><a href="../code/06_lab/top.sv">top.sv</a></li>
-<li><a href="../code/06_lab/uarttx_tb.sv">uarttx_tb.sv</a></li>
-<li><a href="../code/06_lab/top_tb.sv">top_tb.sv</a></li>
-</ul>
+<p>The starter files are described in the table at the beginning of the assignment. The design files are <a href="../code/06_lab/flopenr.sv">flopenr.sv</a>, <a href="../code/06_lab/mux2.sv">mux2.sv</a>, <a href="../code/06_lab/baudgen.sv">baudgen.sv</a>, <a href="../code/06_lab/shiftreg.sv">shiftreg.sv</a>, <a href="../code/06_lab/uarttxctrl.sv">uarttxctrl.sv</a>, <a href="../code/06_lab/uarttx.sv">uarttx.sv</a>, <a href="../code/06_lab/msgrom.sv">msgrom.sv</a>, <a href="../code/06_lab/hellotxctrl.sv">hellotxctrl.sv</a>, <a href="../code/06_lab/btnpulse.sv">btnpulse.sv</a> and <a href="../code/06_lab/top.sv">top.sv</a>, and the testbenches are <a href="../code/06_lab/uarttx_tb.sv">uarttx_tb.sv</a> and <a href="../code/06_lab/top_tb.sv">top_tb.sv</a>.</p>
 
 
 </section>
@@ -1411,6 +1361,19 @@ set_property IOSTANDARD LVCMOS33 [get_ports {led[1]}]</code></pre>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

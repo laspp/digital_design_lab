@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4&nbsp; Fourth exercise: Structural modeling and Simulation – Digital Design Lab</title>
+<title>4&nbsp; Fourth exercise: Structural modeling and Simulation – Hands-On Digital Design</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Digital Design Lab</a> 
+      <a href="../">Hands-On Digital Design</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Eighth laboratory exercise: Adding a 7-segment display to the HIPV SoC</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -245,8 +251,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/appendix-project-assignments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project Assignments: HIPV SoC</span></span></a>
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
       </ul>
@@ -305,7 +311,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>In the previous exercise, we focused on designing counters or flip-flops by describing their functionality in SystemVerilog. This style of modeling is referred to as behavioral modeling. This exercise focuses on structural modeling, where we describe a module in terms of how it is composed of simpler modules. In the example below, we assemble a 4:1 multiplexer from three 2:1 multiplexers. Each copy of the 2:1 multiplexer is called an instance and has a unique name.</p>
+<p>In the previous exercise we designed counters and flip-flops by describing their function in SystemVerilog. This style is called behavioral modeling. In this exercise we turn to structural modeling, where we describe a module in terms of the simpler modules it is composed of. In the example below, we assemble a 4:1 multiplexer from three 2:1 multiplexers. Each copy of the 2:1 multiplexer is called an instance and has a unique name.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> mux2to1 <span class="op">(</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic a<span class="op">,</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic b<span class="op">,</span></span>
@@ -346,7 +352,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        .y<span class="op">(</span>y<span class="op">)</span></span>
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="op">);</span></span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>As we can see, the instantiation of a module has following syntax: first, we specify the module name, followed by the instance name. In parentheses, we connect the module’s inputs and outputs to signals defined at the current level of hierarchy.</p>
+<p>An instantiation starts with the name of the module, followed by the name of the instance. In parentheses, we connect the inputs and outputs of the module to signals defined at the current level of the hierarchy:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// module name - mux2to1</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">// instance name - mux_final</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">// parenthesis - we map ports </span></span>
@@ -359,11 +365,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">);</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">// alternative, more C-like instation</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">// mux2to1 mux_final(y0,y1,sel[1],y)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The bellow image depicts the resulting design:</p>
+<p>The image below shows the resulting design.</p>
 <p><img src="../img/Mux4to1.png" alt="MUX4to1" width="400"></p>
 <section id="parametrized-components" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="parametrized-components"><span class="header-section-number">4.1</span> Parametrized components</h2>
-<p>So far, all of our modules have had fixed-width inputs and outputs. SystemVerilog allows variable-width modules through the use of parameterized modules. The code below illustrates a parameterized counter module with a variable length output signal.</p>
+<p>So far, all of our modules have had inputs and outputs of a fixed width. SystemVerilog allows modules of variable width through parameters. The code below shows a parameterized counter with an output of variable width.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> counter #<span class="op">(</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Default value if we do ommit </span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// WIDTH parameter while instatiating module</span></span>
@@ -385,11 +391,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">assign</span> count <span class="op">=</span> count_reg<span class="op">;</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This module defines a counter with a parameterized width. To instatiate in a another module, we need to do following:</p>
+<p>To instantiate this counter in another module with a width other than the default, we pass the value of the parameter after the <code>#</code> sign:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> top<span class="op">(</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic clk<span class="op">,</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic reset<span class="op">,</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">input</span> logic <span class="op">[</span><span class="dv">15</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> count<span class="op">);</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">output</span> logic <span class="op">[</span><span class="dv">15</span><span class="op">:</span><span class="dv">0</span><span class="op">]</span> count<span class="op">);</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Instantiate the counter with a width of 16</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    counter #<span class="op">(</span></span>
@@ -400,7 +406,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        .count<span class="op">(</span>count<span class="op">)</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">);</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To define parameters inside a module, we can use local parameters (<code>localparam</code>). Verilog HDL local parameters are identical to parameters except that they cannot be directly modified by <code>defparam</code> statements or module instance parameter value assignments.</p>
+<p>Constants inside a module are defined as local parameters with <code>localparam</code>. A local parameter is identical to a parameter, except that it cannot be changed from outside the module, neither by a <code>defparam</code> statement nor by a parameter value in a module instantiation.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    ....</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">localparam</span> CNT_WIDTH <span class="op">=</span> <span class="dv">16</span><span class="op">;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -411,8 +417,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="testbenches" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="testbenches"><span class="header-section-number">4.2</span> Testbenches</h2>
-<p>A testbench is an HDL module used to test another module, known as the device under test (DUT) or unit under test (UUT). The testbench includes statements to apply inputs to the DUT and, ideally, to verify that the correct outputs are generated. The input and expected output patterns are referred to as test vectors.</p>
-<p>Let us write the DUT for our 4:1 MUX. Lets fix length to 4-bit.</p>
+<p>A testbench is an HDL module used to test another module, which is called the device under test (DUT) or unit under test (UUT). The testbench contains statements that apply inputs to the DUT and, ideally, check that it produces the correct outputs. The patterns of inputs and expected outputs are called test vectors. Let us write a testbench for our 4:1 MUX, with the width fixed to 4 bits:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> tb_mux4to1<span class="op">;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Testbench signals</span></span>
@@ -456,8 +461,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>        <span class="dt">$finish</span><span class="op">;</span></span>
 <span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A testbench has no ports of its own. It sits at the top of the simulation hierarchy, so everything it needs (<code>d</code>, <code>sel</code>, <code>y</code>) is declared as a plain <code>logic</code> signal inside the module and then wired to the DUT by name, exactly as you would wire a module instance in any other design. <code>mux4to1</code> is purely combinational, so the testbench doesn’t need to worry about clocking it at all. The <code>initial</code> block simply drives a new value onto <code>d</code>/<code>sel</code>, waits <code>#10</code> time units for the change to propagate through the DUT’s <code>assign</code> statements, and then <code>$display</code>s the result. The <code>#10</code> delay here isn’t required by the circuit, since a combinational output settles essentially instantly. It just gives each test case a clean slice of simulation time so the four <code>$display</code> lines don’t collide, and makes the resulting waveform easier to read if you open it in GTKWave. Each of the four test cases holds <code>sel</code> at all four possible values while <code>d</code> stays fixed, letting you check by eye that <code>y</code> always equals the bit of <code>d</code> selected by <code>sel</code>. <code>$finish</code> at the end tells the simulator to stop. Without it, a testbench with no more statements to execute would simply hang.</p>
-<p>For testing sequential design, we need to account the clock signal. In testbenches we need to create a separate always block that will generate clock signal. Bellow code shows the testbench for our parametrized counter (case for 4-bit).</p>
+<p>A testbench has no ports of its own. It sits at the top of the simulation hierarchy, so every signal it needs (<code>d</code>, <code>sel</code> and <code>y</code>) is declared as a plain <code>logic</code> signal inside the module and connected to the DUT by name, exactly as we would connect a module instance in any other design. The <code>mux4to1</code> is purely combinational, so the testbench does not need to clock it at all. The <code>initial</code> block drives new values onto <code>d</code> and <code>sel</code>, waits <code>#10</code> time units for the change to propagate through the <code>assign</code> statements of the DUT, and then prints the result with <code>$display</code>.</p>
+<p>The circuit itself does not need the <code>#10</code> delay, since a combinational output settles essentially at once. The delay gives each test case its own slice of simulation time, so that the four <code>$display</code> lines do not collide, and it makes the waveform easier to read in GTKWave. The four test cases set <code>sel</code> to all four possible values while <code>d</code> stays fixed, which lets us check by eye that <code>y</code> always equals the bit of <code>d</code> that <code>sel</code> selects. The final <code>$finish</code> tells the simulator to stop.</p>
+<p>To test a sequential design, the testbench must also provide a clock, which it generates in a separate <code>always</code> block. The code below shows the testbench for our parameterized counter with a width of 4 bits.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> tb_counter<span class="op">;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Testbench signals</span></span>
@@ -494,22 +500,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>        <span class="dt">$finish</span><span class="op">;</span></span>
 <span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Unlike the MUX testbench, <code>counter</code> is a registered design (<code>always_ff</code>), so its output only changes on a rising <code>clk</code> edge. The testbench has to actually supply that clock, since nothing else in simulation will. That’s what the separate <code>always</code> block does. With no sensitivity list and no guarding <code>if</code>, it just keeps re-executing <code>#5 clk = ~clk;</code> for the entire simulation, flipping <code>clk</code> every 5 time units and producing a free-running clock with a 10-unit period. This block runs concurrently with the <code>initial</code> block below it. In SystemVerilog, every <code>initial</code>/<code>always</code> block in a module starts at time 0 and proceeds independently, which is exactly why the clock generator has to live in its own block rather than inside the stimulus sequence.</p>
-<p>The <code>initial</code> block still drives the test, but now in terms of clock edges rather than raw delays. It sets <code>clk = 0</code> and <code>reset = 1</code> at time 0, holds <code>reset</code> high for <code>#10</code> (one full clock period) to model a real power-on reset pulse, then deasserts it and waits <code>#100</code> (ten clock periods) for the counter to free-run before sampling <code>count</code> with <code>$display</code>. That wait is the key difference from the combinational case. A combinational output is valid almost immediately after its inputs change, but a register only updates once per clock edge, so a sequential testbench must always budget enough simulated time (or, in more thorough testbenches, wait for a specific number of <code>@(posedge clk)</code> events) before checking the DUT’s outputs. <code>$finish</code> matters more here than in the MUX testbench, because the clock-generation <code>always</code> block never terminates on its own. Without an explicit <code>$finish</code>, the simulation would run forever.</p>
+<p>Unlike the MUX, the <code>counter</code> is a registered design (<code>always_ff</code>), so its output changes only on a rising edge of <code>clk</code>. The testbench has to supply that clock, since nothing else in the simulation will, and this is what the separate <code>always</code> block does. With no sensitivity list and no condition, it keeps executing <code>#5 clk = ~clk;</code> for the entire simulation, which flips <code>clk</code> every 5 time units and produces a free-running clock with a period of 10 units. This block runs concurrently with the <code>initial</code> block below it. In SystemVerilog, every <code>initial</code> and <code>always</code> block in a module starts at time 0 and proceeds independently, which is exactly why the clock generator has to live in its own block rather than inside the stimulus sequence.</p>
+<p>The <code>initial</code> block still drives the test, but now in terms of clock periods rather than raw delays. At time 0 it sets <code>clk = 0</code> and <code>reset = 1</code>, holds <code>reset</code> high for <code>#10</code>, one full clock period, to model a power-on reset pulse, then releases it and waits <code>#100</code>, ten clock periods, while the counter runs, before it samples <code>count</code> with <code>$display</code>. This wait is the key difference from the combinational case. A combinational output is valid almost immediately after its inputs change, but a register updates only once per clock edge, so a sequential testbench must always allow enough simulated time before it checks the outputs of the DUT. More thorough testbenches wait for a specific number of <code>@(posedge clk)</code> events instead. The <code>$finish</code> matters more here than in the MUX testbench, because the clock generator never terminates on its own, and without an explicit <code>$finish</code> the simulation would run forever.</p>
 <section id="simulating-with-anvil-icarus-verilog" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="simulating-with-anvil-icarus-verilog"><span class="header-section-number">4.2.1</span> Simulating with Anvil / Icarus Verilog</h3>
-<p>Save the testbench alongside the DUT it exercises. Inside an Anvil project, place it under <code>tb/</code> and let <code>anvil test</code> drive Icarus Verilog for you:</p>
+<p>Save the testbench next to the DUT it tests. Inside an Anvil project, the testbench goes into the directory <code>tb/</code>, and <code>anvil test</code> runs Icarus Verilog for us:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anvil</span> test tb/tb_mux4to1.sv     <span class="co"># runs Icarus Verilog, writes tb/tb_mux4to1.vcd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You can also invoke Icarus Verilog directly. This is handy while experimenting with standalone snippets like the ones above, outside of a full Anvil project. <code>iverilog</code> compiles every file passed on the command line into a single simulation executable, which <code>vvp</code> then runs:</p>
+<p>We can also invoke Icarus Verilog directly, which is handy when experimenting with standalone snippets like the ones above, outside a full Anvil project. The command <code>iverilog</code> compiles every file given on the command line into a single simulation executable, which <code>vvp</code> then runs:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">iverilog</span> <span class="at">-g2012</span> <span class="at">-o</span> sim mux2to1.sv mux4to1.sv tb_mux4to1.sv</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">vvp</span> sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>-g2012</code> selects SystemVerilog-2012 syntax, needed for constructs like <code>logic</code> and <code>always_ff</code> that plain Verilog doesn’t have. The <code>$display</code> calls in the testbench print straight to the terminal.</p>
-<p>To inspect signals over time instead of just the printed values, add a dump block to the testbench:</p>
+<p>The option <code>-g2012</code> selects SystemVerilog-2012 syntax, which is needed for constructs such as <code>logic</code> and <code>always_ff</code> that plain Verilog does not have. The <code>$display</code> calls in the testbench print straight to the terminal. To inspect the signals over time, rather than only the printed values, we add a dump block to the testbench:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode verilog code-with-copy"><code class="sourceCode verilog"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">initial</span> <span class="kw">begin</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">$dumpfile</span><span class="op">(</span><span class="st">"tb_counter.vcd"</span><span class="op">);</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">$dumpvars</span><span class="op">(</span><span class="dv">0</span><span class="op">,</span> tb_counter<span class="op">);</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>then open the resulting <code>.vcd</code> file in GTKWave:</p>
+<p>and open the resulting <code>.vcd</code> file in GTKWave:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gtkwave</span> tb_counter.vcd <span class="kw">&amp;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <!--
 ## Task: Implement a 4-bit Gray counter
@@ -527,13 +532,13 @@ Modify the code from previous exercise, in such a way that design relies on foll
 </section>
 <section id="task-implement-a-pwm-pulse-width-modulation-module-for-rgb-led" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="task-implement-a-pwm-pulse-width-modulation-module-for-rgb-led"><span class="header-section-number">4.3</span> Task: Implement a PWM (Pulse-Width Modulation) module for RGB LED</h2>
-<p>In this task, you will implement a PWM module for an RGB LED. The module will have three 6-bit inputs, each controlling the duty cycle of the red, green, and blue LEDs. The module will have three 1-bit outputs, each representing the PWM signal for the red, green, and blue LEDs.</p>
-<p>The PWM signal will be generated by comparing the duty cycle with a 4-bit counter that increments with the PWM_tick signal. The PWM_tick signal is generated by a prescaler that outputs a pulse every 3125 clock cycles, corresponding to a frequency of 32 kHz. You will connect the PWM module to the prescaler and the RGB LED module according to the diagram below.</p>
+<p>In this task, you will implement a PWM controller for an RGB LED. The controller has a 2-bit duty-cycle input for each of the red, green and blue LEDs, six bits in total, and three 1-bit outputs, each carrying the PWM signal for one color.</p>
+<p>The PWM signal is generated by comparing the duty cycle with a 4-bit counter that increments with the <code>pwm_tick</code> signal. The <code>pwm_tick</code> signal comes from a prescaler that produces a pulse every 3125 clock cycles, which corresponds to a frequency of 32 kHz. Connect the PWM modules, the prescaler and the RGB LED according to the diagram below.</p>
 <p><img src="../img/ARGB_PWM.png" alt="RGB_PWM" width="600"></p>
 <blockquote class="blockquote">
-<p>Note: The N16, R11, and G14 pins on the FPGA board are connected to the red, green, and blue LEDs of the RGB LED, respectively.</p>
+<p>Note: The pins N15, M16 and R12 of the FPGA are connected to the red, green and blue LEDs of the RGB LED LD16, respectively.</p>
 </blockquote>
-<p>Switch values denote duty cycle for each color. The duty cycle is calculated as follows:</p>
+<p>The switches set the duty cycle of each color, as given in the table below. The duty cycle is defined as the ratio between the time the signal is high and the period of the signal, so a duty cycle of 25 % means that the signal is high for a quarter of the period.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -560,14 +565,13 @@ Modify the code from previous exercise, in such a way that design relies on foll
 </tr>
 </tbody>
 </table>
-<p>Duty cycle is definied as ratio of high signal to the period of the signal, e.g.&nbsp;25% duty cycle means that the signal is high for 25% of the period.</p>
 <section id="pwm-time-diagram" class="level3" data-number="4.3.1">
 <h3 data-number="4.3.1" class="anchored" data-anchor-id="pwm-time-diagram"><span class="header-section-number">4.3.1</span> PWM time diagram</h3>
 <p><img src="../img/Drawings-1.png" alt="PWM_timing" width="600"></p>
 </section>
 <section id="extension-oscilloscope-probe" class="level3" data-number="4.3.2">
 <h3 data-number="4.3.2" class="anchored" data-anchor-id="extension-oscilloscope-probe"><span class="header-section-number">4.3.2</span> Extension: oscilloscope probe</h3>
-<p>An LED only tells you the PWM signal’s average brightness. To actually see the waveform, duty cycle, and period on an oscilloscope, add two more switches, <code>SW[7:6]</code>, that select which of the three RGB PWM signals gets mirrored onto a new single-bit output port, <code>pwm_out</code>. Wire <code>pwm_out</code> to a Pmod header pin so you can clip a scope probe onto it. For connecting the probe and reading the signal once it’s wired up, see the <a href="../chapters/appendix-oscilloscope.html">oscilloscope appendix</a>.</p>
+<p>An LED shows only the average brightness of the PWM signal. To actually see the waveform, the duty cycle and the period on an oscilloscope, add two more switches, <code>SW[7:6]</code>, that select which of the three PWM signals is copied onto a new 1-bit output port, <code>pwm_out</code>. Connect <code>pwm_out</code> to a pin of a Pmod header, so that you can clip an oscilloscope probe onto it. The <a href="../chapters/appendix-oscilloscope.html">oscilloscope appendix</a> explains how to connect the probe and read the signal.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -600,7 +604,7 @@ Modify the code from previous exercise, in such a way that design relies on foll
 <h2 data-number="4.4" class="anchored" data-anchor-id="implementation-guidelines"><span class="header-section-number">4.4</span> Implementation guidelines</h2>
 <section id="prescaler" class="level3" data-number="4.4.1">
 <h3 data-number="4.4.1" class="anchored" data-anchor-id="prescaler"><span class="header-section-number">4.4.1</span> Prescaler</h3>
-<p>The prescaler turns the fast system clock into the slower <code>pwm_tick</code> the PWM module counts on. It is a free running counter that produces a single cycle pulse once every <code>limit</code> clock cycles. Its interface is already declared in the starter file:</p>
+<p>The prescaler turns the fast system clock into the slower <code>pwm_tick</code> on which the PWM modules count. It is a free-running counter that produces a pulse one clock cycle long once every <code>limit</code> clock cycles. Its interface is already declared in the starter file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> prescaler</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    #(<span class="kw">parameter</span> PRESCALER_WIDTH = <span class="dv">8</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    (</span>
@@ -651,17 +655,11 @@ Modify the code from previous exercise, in such a way that design relies on foll
 </tr>
 </tbody>
 </table>
-<p>Behavior:</p>
-<ul>
-<li>Keep an internal counter register. On every rising edge of <code>clk</code>, if <code>rst</code> is high, reset that counter to zero.</li>
-<li>Otherwise, increment the counter by one on every rising edge.</li>
-<li>When the counter reaches <code>limit - 1</code>, drive <code>pwm_tick</code> high for that clock cycle and let the counter wrap back to zero on the next edge, restarting the count.</li>
-<li>The result is a periodic, single cycle pulse with a period of exactly <code>limit</code> clock cycles. With <code>limit = 3125</code> and a 100 MHz <code>clk</code>, <code>pwm_tick</code> fires once every 31.25 microseconds, which is 32 kHz.</li>
-</ul>
+<p>The prescaler keeps an internal counter register. On every rising edge of <code>clk</code>, if <code>rst</code> is high, it resets the counter to zero, and otherwise it increments the counter by one. When the counter reaches <code>limit - 1</code>, the prescaler drives <code>pwm_tick</code> high for that clock cycle, and the counter wraps back to zero on the next edge, which restarts the count. The result is a periodic pulse, one clock cycle long, with a period of exactly <code>limit</code> clock cycles. With <code>limit = 3125</code> and a 100 MHz <code>clk</code>, <code>pwm_tick</code> fires once every 31.25 microseconds, which is 32 kHz.</p>
 </section>
 <section id="pwm-controller" class="level3" data-number="4.4.2">
 <h3 data-number="4.4.2" class="anchored" data-anchor-id="pwm-controller"><span class="header-section-number">4.4.2</span> PWM controller</h3>
-<p>The PWM controller turns a 2-bit duty cycle selection into a single PWM output for one LED color. One instance drives the red LED, one drives green, one drives blue, each fed by its own pair of switches and all three sharing the same <code>pwm_tick</code> from the prescaler. Its interface is already declared in the starter file:</p>
+<p>The PWM controller turns a 2-bit duty-cycle selection into the PWM output for one LED color. One instance drives the red LED, one the green and one the blue, each fed by its own pair of switches, and all three share the same <code>pwm_tick</code> from the prescaler. Its interface is already declared in the starter file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> PWM_controller</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">input</span> <span class="kw">logic</span> clk,</span>
@@ -718,17 +716,12 @@ Modify the code from previous exercise, in such a way that design relies on foll
 </tr>
 </tbody>
 </table>
-<p>Behavior:</p>
-<ul>
-<li>Keep an internal 4-bit counter register. Unlike the prescaler, this counter does not advance on every <code>clk</code> edge. It advances by one only on a <code>clk</code> edge where <code>pwm_tick</code> is high, and wraps from 15 back to 0. Sixteen <code>pwm_tick</code> pulses therefore make up one full PWM period.</li>
-<li>On a <code>clk</code> edge where <code>rst</code> is high, reset that counter to zero instead of counting.</li>
-<li>Translate <code>SW</code> into a threshold on the same 0 to 15 scale as the counter, so it lines up with the duty cycle table: <code>00</code> maps to a threshold of 0, <code>01</code> to 2, <code>10</code> to 4, and <code>11</code> to 8 (0, 2, 4, and 8 sixteenths are 0%, 12.5%, 25%, and 50%).</li>
-<li>Drive <code>PWM</code> combinationally from the comparison: high while the counter value is less than the threshold, low otherwise. Since the counter counts through all 16 values once per period, this produces a high pulse whose width, as a fraction of the period, equals the selected duty cycle.</li>
-</ul>
+<p>The controller keeps an internal 4-bit counter register. Unlike the counter in the prescaler, this one does not advance on every edge of <code>clk</code>. It advances by one only on an edge of <code>clk</code> where <code>pwm_tick</code> is high, and it wraps from 15 back to 0, so sixteen pulses of <code>pwm_tick</code> make up one full PWM period. On an edge where <code>rst</code> is high, the controller resets the counter to zero instead of counting.</p>
+<p>The controller translates <code>SW</code> into a threshold on the same scale from 0 to 15 as the counter, so that it matches the duty-cycle table: <code>00</code> maps to a threshold of 0, <code>01</code> to 2, <code>10</code> to 4 and <code>11</code> to 8. Since 0, 2, 4 and 8 sixteenths are 0 %, 12.5 %, 25 % and 50 %, the output <code>PWM</code> can then be driven combinationally from a single comparison: it is high while the counter value is less than the threshold, and low otherwise. Because the counter passes through all 16 values once per period, this produces a high pulse whose width, as a fraction of the period, equals the selected duty cycle.</p>
 </section>
 <section id="top-level-rgb_controller" class="level3" data-number="4.4.3">
 <h3 data-number="4.4.3" class="anchored" data-anchor-id="top-level-rgb_controller"><span class="header-section-number">4.4.3</span> Top level: rgb_controller</h3>
-<p>The top module has no logic of its own beyond the oscilloscope channel selector described below. It otherwise only wires the prescaler and three <code>PWM_controller</code> instances together, using structural modeling exactly as introduced at the start of this chapter. Its interface, extended with the oscilloscope probe from the task above, is already declared in the starter file:</p>
+<p>Apart from the oscilloscope channel selector described below, the top module has no logic of its own. It only connects the prescaler and three instances of <code>PWM_controller</code>, using structural modeling exactly as introduced at the start of this chapter. Its interface, extended with the oscilloscope probe from the task above, is already declared in the starter file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> rgb_controller (</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">input</span> <span class="kw">logic</span> clock,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">input</span> <span class="kw">logic</span> reset,</span>
@@ -784,11 +777,7 @@ Modify the code from previous exercise, in such a way that design relies on foll
 </tr>
 </tbody>
 </table>
-<p>Structure:</p>
-<ul>
-<li>One instance of <code>prescaler</code>, driven by <code>clock</code>/<code>reset</code> and the <code>limit_value</code> already wired up in the draft, produces a single <code>pwm_tick</code> signal shared by everything downstream.</li>
-<li>Three instances of <code>PWM_controller</code>, conventionally named <code>PWM_red</code>, <code>PWM_green</code>, and <code>PWM_blue</code>. These are three separate instances of the exact same module, the same way <code>mux2to1</code> was instantiated three times to build <code>mux4to1</code> earlier in this chapter, not three different modules. Each instance shares <code>clock</code>, <code>reset</code>, and the one <code>pwm_tick</code> from the prescaler, but connects to a different 2-bit slice of <code>SW</code> and drives a different bit of <code>RGB</code>. For example, the red instance looks like:</li>
-</ul>
+<p>A single instance of <code>prescaler</code>, driven by <code>clock</code>, <code>reset</code> and the <code>limit_value</code> already connected in the draft, produces one <code>pwm_tick</code> signal that is shared by everything downstream. Three instances of <code>PWM_controller</code>, conventionally named <code>PWM_red</code>, <code>PWM_green</code> and <code>PWM_blue</code>, generate the three PWM signals. They are three instances of the same module, just as <code>mux2to1</code> was instantiated three times to build <code>mux4to1</code> earlier in this chapter, not three different modules. All of them share <code>clock</code>, <code>reset</code> and the <code>pwm_tick</code> from the prescaler, but each connects to a different 2-bit slice of <code>SW</code> and drives a different bit of <code>RGB</code>. The red instance, for example, looks like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>PWM_controller PWM_red (</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    .clk(clock),</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    .rst(reset),</span>
@@ -796,10 +785,8 @@ Modify the code from previous exercise, in such a way that design relies on foll
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    .pwm_tick(pwm_tick),</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    .PWM(RGB[<span class="dv">0</span>])</span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>PWM_green</code> and <code>PWM_blue</code> follow the same pattern, connecting <code>SW[3:2]</code>/<code>RGB[1]</code> and <code>SW[5:4]</code>/<code>RGB[2]</code> respectively. The draft file’s instantiation comments all read “for the red LED”. That’s a leftover from copy-pasting the first instance, and should read green and blue for the other two.</p>
-<ul>
-<li>On top of the three instances above, drive <code>pwm_out</code> from <code>RGB</code> with a combinational multiplexer on <code>SW[7:6]</code>, using <code>always_comb</code> and <code>case</code> exactly as introduced for <code>Mux4to1</code> in the previous exercise:</li>
-</ul>
+<p>The instances <code>PWM_green</code> and <code>PWM_blue</code> follow the same pattern and connect <code>SW[3:2]</code> with <code>RGB[1]</code> and <code>SW[5:4]</code> with <code>RGB[2]</code>, respectively. The comments at all three instantiations in the draft file read “for the red LED”. This is a leftover from copying the first instance, and the other two should read green and blue.</p>
+<p>In addition to the three instances, the top module drives <code>pwm_out</code> from <code>RGB</code> with a combinational multiplexer controlled by <code>SW[7:6]</code>. It uses <code>always_comb</code> and <code>case</code>, exactly as introduced for <code>Mux4to1</code> in the previous exercise:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">always_comb</span> <span class="kw">begin</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">case</span> (SW[<span class="dv">7</span>:<span class="dv">6</span>])</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>        <span class="bn">2'b00</span>: pwm_out = RGB[<span class="dv">0</span>];</span>
@@ -808,14 +795,11 @@ Modify the code from previous exercise, in such a way that design relies on foll
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">default</span>: pwm_out = <span class="bn">1'b0</span>;</span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">endcase</span></span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>SW[7:6] = 2'b11</code> has no explicit case, so it falls through to <code>default</code>, holding <code>pwm_out</code> at <code>1'b0</code> rather than leaving it undriven. Always keep that <code>default</code> branch, even on cases that look fully covered. Leaving it out, as the “Infering latch” mistake earlier in the previous chapter explains, would infer a latch instead of the combinational multiplexer you want.</p>
-<ul>
-<li>Create a testbench to verify the functionality of your PWM module. The testbench is provided in the repository.</li>
-</ul>
+<p>The value <code>SW[7:6] = 2'b11</code> has no explicit case, so it falls through to <code>default</code>, which holds <code>pwm_out</code> at <code>1'b0</code> rather than leaving it undriven. Always keep the <code>default</code> branch, even when the cases look fully covered. As the common mistakes in the previous exercise explain, leaving it out would infer a latch instead of the intended combinational multiplexer. Finally, verify the functionality of your PWM controller with the testbench provided in the repository.</p>
 </section>
 <section id="testbenches-for-prescaler-and-pwm_controller" class="level3" data-number="4.4.4">
 <h3 data-number="4.4.4" class="anchored" data-anchor-id="testbenches-for-prescaler-and-pwm_controller"><span class="header-section-number">4.4.4</span> Testbenches for prescaler and PWM_controller</h3>
-<p>Before wiring everything together, verify <code>prescaler</code> and <code>PWM_controller</code> on their own, the same way <code>tb_mux4to1</code> and <code>tb_counter</code> tested individual modules earlier in this chapter. A bug isolated to one small module is far easier to find than the same bug hiding inside the fully assembled <code>rgb_controller</code>.</p>
+<p>Before connecting everything together, verify <code>prescaler</code> and <code>PWM_controller</code> on their own, in the same way that <code>tb_mux4to1</code> and <code>tb_counter</code> tested individual modules earlier in this chapter. A bug in one small module is far easier to find on its own than when it hides inside the fully assembled <code>rgb_controller</code>.</p>
 <section id="tb_prescaler" class="level4" data-number="4.4.4.1">
 <h4 data-number="4.4.4.1" class="anchored" data-anchor-id="tb_prescaler"><span class="header-section-number">4.4.4.1</span> tb_prescaler</h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> tb_prescaler;</span>
@@ -873,13 +857,13 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Do not test with <code>limit = 3125</code>, the value you will eventually use on hardware. At 100 MHz that is a pulse every 31.25 microseconds, so watching even a handful of periods in simulation means sitting through thousands of clock cycles of <code>$display</code> output or a huge waveform. Drive <code>limit</code> with a small value instead, such as 5 as above, so <code>pwm_tick</code> fires every few clock cycles and you can see several full periods and the counter wraparound in a short simulation run. Once the counting and wraparound logic is confirmed correct at a small limit, the same logic is correct at <code>limit = 3125</code>, only slower.</p>
+<p>Do not test with <code>limit = 3125</code>, the value you will eventually use on the hardware. At 100 MHz this is one pulse every 31.25 microseconds, so watching even a handful of periods in simulation means sitting through thousands of clock cycles of <code>$display</code> output or a huge waveform. Drive <code>limit</code> with a small value instead, such as 5 as above, so that <code>pwm_tick</code> fires every few clock cycles and you can see several full periods and the wraparound of the counter in a short simulation run. Once the counting and the wraparound are correct for a small limit, the same logic is correct for <code>limit = 3125</code>, only slower.</p>
 </div>
 </div>
 </section>
 <section id="tb_pwm_controller" class="level4" data-number="4.4.4.2">
 <h4 data-number="4.4.4.2" class="anchored" data-anchor-id="tb_pwm_controller"><span class="header-section-number">4.4.4.2</span> tb_pwm_controller</h4>
-<p><code>PWM_controller</code> takes <code>pwm_tick</code> as an input rather than generating it, so this testbench stands in for the prescaler with a small free running counter of its own, pulsing <code>pwm_tick</code> high for one clock cycle out of every 4, instead of instantiating a full <code>prescaler</code> with a large <code>limit</code>. The DUT’s internal counter then advances once every 4 clock cycles, so a full 16-step PWM period takes 64 clock cycles to simulate, still far shorter than testing against the real <code>limit = 3125</code> prescaler.</p>
+<p>The <code>PWM_controller</code> receives <code>pwm_tick</code> as an input rather than generating it. Instead of instantiating a full <code>prescaler</code> with a large <code>limit</code>, this testbench therefore stands in for the prescaler with a small free-running counter of its own, which pulses <code>pwm_tick</code> high for one clock cycle out of every four. The internal counter of the DUT then advances once every four clock cycles, so a full PWM period of 16 steps takes 64 clock cycles to simulate, still far fewer than with the real prescaler and <code>limit = 3125</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode systemverilog code-with-copy"><code class="sourceCode systemverilog"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> tb_pwm_controller;</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Testbench signals</span></span>
@@ -941,12 +925,12 @@ Note
 <span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
 <span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a><span class="kw">endmodule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Both testbenches call <code>$dumpfile</code>/<code>$dumpvars</code> up front, so running them through <code>anvil test</code> or <code>iverilog</code>/<code>vvp</code> produces a <code>.vcd</code> file you can open with <code>gtkwave tb_prescaler.vcd &amp;</code> or <code>gtkwave tb_pwm_controller.vcd &amp;</code>, as described earlier in this chapter. Watching <code>pwm_tick</code> and the internal counters directly in the waveform is often faster than reading through <code>$display</code> output.</p>
+<p>Both testbenches call <code>$dumpfile</code> and <code>$dumpvars</code> at the start, so running them with <code>anvil test</code> or with <code>iverilog</code> and <code>vvp</code> produces a <code>.vcd</code> file that we can open with <code>gtkwave tb_prescaler.vcd &amp;</code> or <code>gtkwave tb_pwm_controller.vcd &amp;</code>, as described earlier in this chapter. Watching <code>pwm_tick</code> and the internal counters directly in the waveform is often faster than reading through the <code>$display</code> output.</p>
 </section>
 </section>
 <section id="pin-mapping" class="level3" data-number="4.4.5">
 <h3 data-number="4.4.5" class="anchored" data-anchor-id="pin-mapping"><span class="header-section-number">4.4.5</span> Pin mapping</h3>
-<p>Connect the <code>clock</code> signal to the system clock (100 MHz), the <code>reset</code> signal to the middle button, switches <code>SW[5:0]</code> to the duty-cycle inputs (two bits per color), switches <code>SW[7:6]</code> to the oscilloscope channel select, the three <code>RGB[2:0]</code> outputs to the RGB LED, and <code>pwm_out</code> to a Pmod header pin for the scope probe. Add these to the project’s <code>.xdc</code> file, following the same <code>set_property PACKAGE_PIN</code> / <code>set_property IOSTANDARD</code> pattern used in the <a href="../chapters/01-tools-intro.html">tools intro</a>:</p>
+<p>Connect the <code>clock</code> signal to the 100 MHz system clock, the <code>reset</code> signal to the middle button, the switches <code>SW[5:0]</code> to the duty-cycle inputs (two bits per color), the switches <code>SW[7:6]</code> to the oscilloscope channel select, the three outputs <code>RGB[2:0]</code> to the RGB LED, and <code>pwm_out</code> to a pin of a Pmod header for the oscilloscope probe. Add these constraints to the <code>.xdc</code> file of the project, following the same pattern of <code>set_property PACKAGE_PIN</code> and <code>set_property IOSTANDARD</code> as in the <a href="../chapters/01-tools-intro.html">tools intro</a>:</p>
 <pre><code>## Clock signal
 set_property PACKAGE_PIN E3 [get_ports {clock}]
 set_property IOSTANDARD LVCMOS33 [get_ports {clock}]
@@ -998,10 +982,7 @@ set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out}]</code></pre>
 </section>
 <section id="starter-files" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="starter-files"><span class="header-section-number">4.5</span> Starter files</h2>
-<ul>
-<li><a href="../code/04_lab/rgb_controller_draft.sv">rgb_controller_draft.sv</a></li>
-<li><a href="../code/04_lab/rgb_controller_tb.sv">rgb_controller_tb.sv</a></li>
-</ul>
+<p>The starter files for this exercise are the draft of the top module, <a href="../code/04_lab/rgb_controller_draft.sv">rgb_controller_draft.sv</a>, and its testbench, <a href="../code/04_lab/rgb_controller_tb.sv">rgb_controller_tb.sv</a>.</p>
 
 
 </section>
@@ -1496,6 +1477,19 @@ set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out}]</code></pre>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Ratko Pilipović. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 
