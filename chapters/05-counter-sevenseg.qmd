@@ -1,5 +1,6 @@
 # Fifth exercise: Counter and seven segment display 
 
+In this exercise we build a seconds counter and show its value on the seven-segment display of the Nexys A7. Along the way we meet time multiplexing, a technique that lets a few shared signals drive many digits, and we practice building a design bottom up from small, separately tested modules.
 
 ## Seven segment display 
 
@@ -13,8 +14,9 @@ As @fig-sevenseg-layout shows, segment A sits at the top and the labels run cloc
 
 Each segment is an LED, and an LED lights up only when current flows from its anode (positive terminal) to its cathode (negative terminal). To save pins, the eight LEDs of one digit share a common terminal. Which terminal they share determines the logic level that turns a segment on.
 
-- **Common anode (CA).** All anodes are tied together and held at logic 1. Each cathode has its own control signal. Driving a cathode to logic 0 lets current flow, so the segment lights. Driving it to logic 1 leaves both terminals at the same level, so the segment stays dark. The segments are therefore **active low**.
-- **Common cathode (CC).** All cathodes are tied together and held at logic 0. Each anode has its own control signal. Driving an anode to logic 1 lights the segment, and driving it to logic 0 turns it off. The segments are therefore **active high**.
+In a **common anode (CA)** display, all anodes are tied together and held at logic 1, and each cathode has its own control signal. Driving a cathode to logic 0 lets current flow, so the segment lights. Driving it to logic 1 leaves both terminals at the same level, so the segment stays dark. The segments are therefore **active low**.
+
+In a **common cathode (CC)** display, all cathodes are tied together and held at logic 0, and each anode has its own control signal. Driving an anode to logic 1 lights the segment, and driving it to logic 0 turns it off. The segments are therefore **active high**. The table below summarizes both configurations.
 
 | Configuration | Common terminal | Segment on | Segment off |
 |---------------|-----------------|------------|-------------|
@@ -25,18 +27,11 @@ The Nexys A7 uses common anode displays. Keep this in mind when you write the se
 
 ### Nexys A7 and seven-segment display
 
-The Nexys A7 has eight common anode seven-segment digits. They are wired to the FPGA with two groups of signals:
-
-- **Cathodes CA to CG (and DP).** These are shared by all eight digits. Segment CA on digit 0 is wired to segment CA on every other digit. A cathode at logic 0 lights its segment.
-- **Anodes AN0 to AN7.** Each digit has its own anode signal, which switches that digit on or off. An anode at logic 0 turns its digit on.
+The Nexys A7 has eight common anode seven-segment digits. They are wired to the FPGA with two groups of signals. The **cathodes CA to CG**, together with DP, are shared by all eight digits, so segment CA of digit 0 is wired to segment CA of every other digit. A cathode at logic 0 lights its segment. The **anodes AN0 to AN7** are separate for each digit, and each of them switches its digit on or off. An anode at logic 0 turns its digit on.
 
 > **Note:** You might expect the anode signals to be active high, since they drive the common anode. On the board, however, each ANx signal controls a transistor that switches the supply to its digit. That transistor conducts when ANx is at logic 0. So both the anodes and the cathodes are active low. See Figure 9.1 in the [Nexys A7 reference manual](https://digilent.com/reference/programmable-logic/nexys-a7/reference-manual).
 
-The board has only one set of cathode signals, so at any moment all enabled digits show the same pattern. To display eight different digits, the design uses **time multiplexing**. It enables one digit at a time and puts that digit's pattern on the shared cathodes. Then it moves on to the next digit, and so on in a continuous loop:
-
-1. Set AN0 to logic 0 and all other anodes to logic 1. Drive the cathodes with the pattern for digit 0. Only digit 0 lights.
-2. After a short time, set AN1 to logic 0 and the rest to logic 1. Drive the cathodes with the pattern for digit 1. Only digit 1 lights.
-3. Continue the same way up to AN7, then start again at AN0.
+The board has only one set of cathode signals, so at any moment all enabled digits show the same pattern. To display eight different digits, the design uses **time multiplexing**. It enables one digit at a time and puts the pattern of that digit on the shared cathodes, then moves on to the next digit, and so on in a continuous loop. First, AN0 is set to logic 0 and all other anodes to logic 1, while the cathodes carry the pattern for digit 0, so only digit 0 lights. After a short time, AN1 is set to logic 0 and the rest to logic 1, while the cathodes carry the pattern for digit 1, so only digit 1 lights. The design continues in the same way up to AN7, and then starts again at AN0.
 
 ![Time multiplexing the eight digits. Exactly one anode is at logic 0 in each 2 ms slot, while the shared cathodes CA to CG carry that digit's pattern.](../img/sevenseg_multiplex_waveform.png){#fig-sevenseg-multiplex width=100%}
 
@@ -158,10 +153,7 @@ endmodule
 
 ### Step 6: `digit_to_segments`
 
-This purely combinational module converts a 4-bit hex digit into the seven cathode signals. Two rules from the introduction apply here:
-
-- The bit order is `segs[6:0] = {G, F, E, D, C, B, A}`. So `segs[0]` drives segment A and `segs[6]` drives segment G (see @fig-sevenseg-layout).
-- The cathodes are active low. A segment that should light needs a **0**.
+This purely combinational module converts a 4-bit hex digit into the seven cathode signals. Two rules from the introduction apply here. The bit order is `segs[6:0] = {G, F, E, D, C, B, A}`, so `segs[0]` drives segment A and `segs[6]` drives segment G (see @fig-sevenseg-layout). And the cathodes are active low, so a segment that should light needs a **0**.
 
 ```verilog
 module digit_to_segments (
@@ -250,7 +242,7 @@ endmodule
 
 ### Step 9: Simulate
 
-Simulate before you build. Finding a bug in GTKWave takes minutes. Finding it on the board takes much longer.
+Simulate before you build. Finding a bug in GTKWave takes minutes, while finding it on the board takes much longer.
 
 With the real limits, one second of hardware time is 100 million clock cycles, which is far too slow to simulate. Temporarily shrink the limits instead. For example, make the 2 ms timer tick every 4 cycles and the 1 s timer every 64 cycles. A parametrized timer from Step 2 makes this a one-line change. Remember to restore the real values before you build.
 
@@ -261,11 +253,7 @@ anvil test tb/top_tb.sv
 gtkwave tb/top_tb.vcd &
 ```
 
-In the waveform, check that:
-
-- `anode_assert` steps through `FE`, `FD`, `FB`, … `7F` and then starts again at `FE`.
-- `segs` shows the correct pattern for the nibble selected by each anode value.
-- `count` increases only while `enable` is high, and returns to 0 when `reset` is pressed.
+In the waveform, check that `anode_assert` steps through `FE`, `FD`, `FB`, … `7F` and then starts again at `FE`, that `segs` shows the correct pattern for the nibble selected by each anode value, and that `count` increases only while `enable` is high and returns to 0 when `reset` is pressed.
 
 It also helps to test `digit_to_segments` on its own with a small testbench that loops through all 16 digits.
 
@@ -335,13 +323,8 @@ anvil program
 
 All eight digits should show `00000000`. Turn on SW0, and the rightmost digit should count up once per second: 1, 2, … 9, A, b, … F. Then the next digit increments to 1. Turning SW0 off freezes the value, and pressing BTNC clears it to zero.
 
-If the display looks wrong, use these hints:
-
-- **All segments lit, or the digits look like garbled 8s:** the segment patterns are probably inverted. Remember that a lit segment needs a 0.
-- **The same digit appears on every position:** check the `case` in `value_to_digit` and the connection from `anode_select` to it.
-- **The digits flicker visibly:** the 2 ms timer is too slow. Check the limit in `timer_002s`.
+If the display looks wrong, the symptom usually points to the cause. If all segments are lit, or the digits look like garbled 8s, the segment patterns are probably inverted, so remember that a lit segment needs a 0. If the same digit appears in every position, check the `case` in `value_to_digit` and the connection from `anode_select` to it. If the digits flicker visibly, the 2 ms timer is too slow, so check the limit in `timer_002s`.
 
 ## Starter files
 
-- [top_draft.sv](../code/05_lab/top_draft.sv)
-- [top_tb.sv](../code/05_lab/top_tb.sv)
+The starter files for this exercise are the module skeletons in [top_draft.sv](../code/05_lab/top_draft.sv) and the testbench [top_tb.sv](../code/05_lab/top_tb.sv).

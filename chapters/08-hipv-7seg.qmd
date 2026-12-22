@@ -41,10 +41,7 @@ The wrapper is the circuit that turns bus transfers into register writes and rea
 
 ### The display core
 
-The display core is provided in [sevseg_display.sv](../code/08_lab/sevseg_display.sv), so that you can concentrate on the bus side. It has the same structure as the `SevSegDisplay` you built in the fifth exercise (`anode_assert`, `value_to_digit` and `digit_to_segments`), with two differences:
-
-- It has an extra input, `enable_7seg`, that turns all digits off. The `CONFIG` register drives it.
-- The digit tick comes from a parametrized counter, `GP_counter`, instead of `timer_002s`. Its limit is 40 000 clock cycles, chosen for the 50 MHz SoC clock.
+The display core is provided in [sevseg_display.sv](../code/08_lab/sevseg_display.sv), so that you can concentrate on the bus side. It has the same structure as the `SevSegDisplay` you built in the fifth exercise (`anode_assert`, `value_to_digit` and `digit_to_segments`), with two differences. It has an extra input, `enable_7seg`, which turns all digits off and is driven by the `CONFIG` register. And the digit tick comes from a parametrized counter, `GP_counter`, instead of `timer_002s`, with a limit of 40 000 clock cycles chosen for the 50 MHz SoC clock.
 
 Its ports are:
 
@@ -66,11 +63,7 @@ You may use your own `SevSegDisplay` from the fifth exercise instead. Add the `e
 
 Copy [seg7.sv](../code/08_lab/seg7.sv) and [sevseg_display.sv](../code/08_lab/sevseg_display.sv) into `rtl/periph/` of the HIPV repository. Open `seg7.sv`.
 
-The file has the module header, the register addresses and the OBI interface block already written. That block is the same short block that `gpio.sv` and `timer.sv` use, so open `rtl/periph/gpio.sv` next to it. It works as follows:
-
-- `ObiGnt` is always 1. Every access takes one cycle, so a request can always be accepted.
-- `Accept = ObiReq & ObiGnt` is the **address phase**. In it the slave captures `ObiWe` and the register index `ObiAddr[6:2]` into `WeQ` and `AddrQ`.
-- `ObiRvalid` is `Accept` delayed by one cycle. There must be exactly **one response for every accepted request, including writes**. If a slave does not answer a write, the first `sw` to it hangs the processor.
+The file has the module header, the register addresses and the OBI interface block already written. That block is the same short block that `gpio.sv` and `timer.sv` use, so open `rtl/periph/gpio.sv` next to it. The signal `ObiGnt` is always 1, because every access takes one cycle, so a request can always be accepted. The signal `Accept = ObiReq & ObiGnt` marks the **address phase**, in which the slave captures `ObiWe` and the register index `ObiAddr[6:2]` into `WeQ` and `AddrQ`. The signal `ObiRvalid` is `Accept` delayed by one cycle. There must be exactly **one response for every accepted request, including writes**. If a slave does not answer a write, the first `sw` to it hangs the processor.
 
 You write the three parts marked `TODO`:
 
@@ -222,20 +215,13 @@ VERILOG_SOURCES = $(TOPLEVEL_DIR)/config/periph.vlt \
 include $(TOPLEVEL_DIR)/tb/common/Makefile.include
 ```
 
-- `TOPLEVEL` must be the module name in `seg7.sv`, and `MODULE` the name of the Python file.
-- `VERILOG_SOURCES` lists **every** file the module needs, with the lower-level modules first: `flopenr` for the registers, and `sevseg_display.sv` for the display core. If you leave one out, Verilator stops with an error that a module cannot be found. `periph.vlt` holds the project's lint waivers.
-- The last line includes the settings that all HIPV testbenches share. It selects Verilator with `-Wall`, adds the `WAVES=1` option, and lets the tests import the helpers from `tb/common/`.
+The variable `TOPLEVEL` must be the module name in `seg7.sv`, and `MODULE` the name of the Python file. The variable `VERILOG_SOURCES` lists **every** file the module needs, with the lower-level modules first: `flopenr` for the registers and `sevseg_display.sv` for the display core. If you leave one out, Verilator stops with an error that a module cannot be found. The file `periph.vlt` holds the lint waivers of the project. The last line includes the settings that all HIPV testbenches share. It selects Verilator with `-Wall`, adds the `WAVES=1` option, and lets the tests import the helpers from `tb/common/`.
 
 Compare it with `tb/unit/gpio/Makefile`. Only the module name, the test file and the source list differ.
 
 ### Anatomy of a test
 
-Open `test_seg7.py`. A test is an `async` Python function marked with `@cocotb.test()`. Through the argument `dut` (device under test) it reads and writes the ports of `seg7`, for example `dut.SegAnode.value`. The file starts with what all tests share:
-
-- `CONFIG` and `DIGIT(i)`, the register offsets from the register map.
-- `SEGS`, the expected active-low segment pattern for each hex digit.
-- `start(dut)`, which starts a clock, drives the inputs idle, and resets the module. Every test calls it first.
-- `obi_write(dut, addr, data)` and `obi_read(dut, addr)` from `tb/common/obi_master.py`. Each performs one complete OBI transfer, address phase and response, and fails if `ObiGnt` or `ObiRvalid` never comes.
+Open `test_seg7.py`. A test is an `async` Python function marked with `@cocotb.test()`. Through the argument `dut` (device under test) it reads and writes the ports of `seg7`, for example `dut.SegAnode.value`. The file starts with what all tests share. The names `CONFIG` and `DIGIT(i)` are the register offsets from the register map, and `SEGS` holds the expected active-low segment pattern for each hex digit. The function `start(dut)` starts a clock, drives the inputs idle and resets the module, and every test calls it first. The functions `obi_write(dut, addr, data)` and `obi_read(dut, addr)` come from `tb/common/obi_master.py`. Each of them performs one complete OBI transfer, address phase and response, and fails if `ObiGnt` or `ObiRvalid` never comes.
 
 A test then does something and checks the result with `assert`:
 
@@ -283,10 +269,7 @@ The first run compiles the design with Verilator, which takes a few seconds. At 
 ** TESTS=5 PASS=5 FAIL=0 SKIP=0                     **
 ```
 
-All five must pass before you go on to Step 3. Two options help while you look for a bug:
-
-- `make TESTCASE=test_display_scan` runs a single test.
-- `make WAVES=1` also writes the waveforms to `dump.vcd`, which you can open in GTKWave or Surfer. Delete `sim_build/` first when you switch `WAVES` on or off, because the design has to be compiled again.
+All five must pass before you go on to Step 3. Two options help while you look for a bug. The command `make TESTCASE=test_display_scan` runs a single test, and `make WAVES=1` also writes the waveforms to `dump.vcd`, which you can open in GTKWave or Surfer. Delete `sim_build/` first when you switch `WAVES` on or off, because the design has to be compiled again.
 
 ### When a test fails
 
@@ -624,17 +607,10 @@ The result: the display shows `12345678` for one second, then `00000000`, `00000
 
 ## Optional extensions
 
-- Display the seconds as `HH.MM.SS` using only the digits you need, and leave the other digits at a value you choose.
-- Add a `DOTS` register at offset `0x24` with one bit per decimal point (the display has a DP pin for each digit). This needs a change in the display core and one more pin in the `.xdc`.
-- Make the display brightness adjustable with a duty-cycle register.
-- Write `seg7_show_dec` without `%` and `/`: for each digit from the left, subtract the power of ten (`10000000`, `1000000`, ...) as many times as it fits, and count. Measure it as in question 6 and compare.
-- Add a random test to `test_seg7.py`: keep a Python list as a model of the nine registers, perform a few hundred writes and reads with random offsets and values (`random.randrange`), and compare every read with the model. Also write with `ObiBe = 0` and check that the wrapper still writes the whole register, as the header of `seg7.sv` promises.
+If you finish early, there are several ways to take the design further. You can display the seconds as `HH.MM.SS`, using only the digits you need and leaving the other digits at a value you choose. You can add a `DOTS` register at offset `0x24` with one bit per decimal point, since the display has a DP pin for each digit. This needs a change in the display core and one more pin in the `.xdc`. You can make the brightness of the display adjustable with a duty-cycle register.
+
+On the software side, you can write `seg7_show_dec` without `%` and `/`. For each digit from the left, subtract the power of ten (`10000000`, `1000000`, ...) as many times as it fits, and count the subtractions. Measure the new version as in question 7 and compare. On the verification side, you can add a random test to `test_seg7.py`. Keep a Python list as a model of the nine registers, perform a few hundred writes and reads with random offsets and values (`random.randrange`), and compare every read with the model. Also write with `ObiBe = 0`, and check that the wrapper still writes the whole register, as the header of `seg7.sv` promises.
 
 ## Starter files
 
-- [seg7.sv](../code/08_lab/seg7.sv)
-- [sevseg_display.sv](../code/08_lab/sevseg_display.sv)
-- [main.c](../code/08_lab/main.c)
-- [Makefile](../code/08_lab/Makefile) (software, for `sw/examples/lab08/`)
-- [tb_seg7/Makefile](../code/08_lab/tb_seg7/Makefile) (testbench, for `tb/unit/seg7/`)
-- [tb_seg7/test_seg7.py](../code/08_lab/tb_seg7/test_seg7.py)
+The hardware starter files are the wrapper [seg7.sv](../code/08_lab/seg7.sv) and the display core [sevseg_display.sv](../code/08_lab/sevseg_display.sv). The software starter files are [main.c](../code/08_lab/main.c) and its [Makefile](../code/08_lab/Makefile), which go into `sw/examples/lab08/`. The testbench consists of [tb_seg7/Makefile](../code/08_lab/tb_seg7/Makefile) and [tb_seg7/test_seg7.py](../code/08_lab/tb_seg7/test_seg7.py), which go into `tb/unit/seg7/`.

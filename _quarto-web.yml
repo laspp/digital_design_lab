@@ -9,4 +9,4 @@ book:
     - part: "Appendix"
       chapters:
         - chapters/appendix-oscilloscope.qmd
-        - chapters/appendix-project-assignments.qmd
+        - chapters/references.qmd

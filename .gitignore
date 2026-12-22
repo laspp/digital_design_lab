@@ -17,6 +17,7 @@ chapters/*.html
 *.synctex.gz
 *.toc
 *.tex
+!colophon.tex
 .$*
 .DS_Store
 

@@ -1,20 +1,11 @@
-# Preface {.unnumbered}
+# Introduction {.unnumbered}
 
-Every processor, controller, and screen you have ever used began as a
-handful of logic gates someone arranged on purpose. This book is about
-learning to do that arranging yourself — not by reading about it, but by
-designing, simulating, and running your own digital circuits on real
-hardware.
+Every processor, controller and screen we have ever used began as a handful of logic gates that someone arranged on purpose. This book is about learning to do that arranging ourselves, not by reading about it, but by designing, simulating and running our own digital circuits on real hardware.
 
-Over nine labs, you will go from your first combinational circuit to a
-complete FPGA-based System on Chip: a HIPV, a Risc-V based processor, talking to
-peripherals you wrote, over a bus you configured, validated with a real
-oscilloscope. Along the way you will hit the same problems every digital
-designer hits — a signal that glitches, a counter that free-runs, a
-testbench that lies to you — and learn to reason your way out of them.
+The exercises lead from a first combinational circuit to a complete system on chip on an FPGA. The first exercise introduces the digital design cycle and the open-source Anvil toolchain that we use throughout the course. The next three exercises cover the basics of SystemVerilog: combinational logic and a simple arithmetic logic unit, sequential circuits, and structural modeling together with simulation. The fifth and sixth exercises apply these skills to complete designs that talk to the outside world, a counter on the seven-segment display and a UART transmitter that sends text to a computer. The last two exercises move to the HIPV SoC, a small RISC-V computer. We first write C programs that run on it, and then add a peripheral of our own, connect it to the bus and drive it from software. An appendix explains how to use the oscilloscope and the signal generator in the laboratory.
 
-That debugging instinct, more than any single lab, is the point.
+Along the way we hit the same problems that every digital designer hits: a signal that glitches, a counter that runs freely, a testbench that lies to us. We learn to reason our way out of them, and that debugging instinct, more than any single exercise, is the point.
 
-**Note to Students**: These notes are intended solely for educational
-purposes. They are not a replacement for attending lectures or consulting
-textbooks, but rather a complementary resource to support your learning.
+Each exercise follows the same pattern. The first part explains the concepts and shows short examples, and the second part is the assignment, with numbered steps to follow at the bench. Where an exercise comes with starter files, they are linked from its chapter.
+
+**Note to students:** these notes are intended solely for educational purposes. They are not a replacement for attending the lectures or for consulting textbooks, but a complementary resource that supports learning.

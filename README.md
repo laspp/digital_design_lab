@@ -1,4 +1,4 @@
-# Digital Design Lab
+# Hands-On Digital Design: Laboratory Exercises with FPGAs
 
 Lab manual for the Digital Design course, built as a [Quarto](https://quarto.org) book from `chapters/*.qmd`. Once published, it will be available at `https://laspp.github.io/digital_design_lab/`.
 

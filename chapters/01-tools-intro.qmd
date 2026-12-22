@@ -1,49 +1,36 @@
 # First exercise: Tools and the Digital Design Cycle
 
-This first lab has two goals. First, to introduce the **digital design cycle** — the sequence of steps every digital circuit goes through, from an idea to a working bitstream on real hardware — so that you understand *why* each later lab does what it does. Second, to get your machine set up with the toolchain we use throughout the course, so the remaining labs are about designing hardware rather than fighting installers.
+This first exercise has two goals. The first is to introduce the **digital design cycle**, the sequence of steps that every digital circuit goes through on its way from an idea to a working bitstream on real hardware. Knowing the cycle explains *why* each later exercise does what it does. The second goal is to set up the toolchain that we use throughout the course, so that the remaining exercises are about designing hardware rather than fighting installers.
 
 ## The digital design cycle
 
-Every design in this course, however small, passes through the same stages:
+Every design in this course, however small, passes through the same stages. It starts with a **specification**, a plain-language description of what the circuit must do: its inputs, its outputs and the relationship between them. In **RTL design entry** we write that behavior in a hardware description language, which in this course is SystemVerilog. Before touching real hardware, we perform **functional verification**, simulating the design against a testbench to check that it behaves as specified. Bugs are far cheaper to find here than on a board.
 
-1. **Specification** — describe, in plain language, what the circuit must do: its inputs, its outputs, and the relationship between them.
-2. **RTL design entry** — write that behavior in a hardware description language. In this course, that language is SystemVerilog.
-3. **Functional verification (simulation)** — before touching real hardware, simulate the design against a testbench to check it behaves as specified. Bugs are far cheaper to find here than on a board.
-4. **Synthesis** — translate the RTL description into a gate-level netlist: a graph of primitive logic cells and the wires connecting them.
-5. **Place & route (implementation)** — map that netlist onto the FPGA's actual resources (logic cells, routing wires, I/O pins), respecting the timing and pin constraints you provide.
-6. **Bitstream generation** — package the placed-and-routed design into the binary configuration file the FPGA fabric loads on power-up.
-7. **Programming** — load the bitstream onto the physical board.
-8. **Hardware validation** — check that the programmed board actually does what you specified in step 1. If it doesn't, you go back to step 1 or 2 and iterate.
+**Synthesis** then translates the RTL description into a gate-level netlist, a graph of primitive logic cells and the wires that connect them. **Place and route**, also called implementation, maps that netlist onto the actual resources of the FPGA (logic cells, routing wires and I/O pins), respecting the timing and pin constraints we provide. **Bitstream generation** packages the placed and routed design into the binary configuration file that the FPGA fabric loads at power-up, and **programming** loads this bitstream onto the physical board. The last stage is **hardware validation**, where we check that the programmed board actually does what the specification asked for. If it does not, we go back to the specification or to the RTL and iterate.
 
-Steps 3–7 are exactly what a toolchain automates for you. Knowing this sequence matters because when something goes wrong, the first useful question is *which stage failed* — a syntax error is a design-entry problem, a mismatch with the testbench is a verification problem, an unroutable design is a place & route problem, and an LED that doesn't light despite a clean build is a hardware/pin-constraint problem. Each points you to a different fix.
+The stages from simulation to programming are exactly what a toolchain automates for us. Knowing the sequence matters because, when something goes wrong, the first useful question is *which stage failed*. A syntax error is a design-entry problem, a mismatch with the testbench is a verification problem, an unroutable design is a place-and-route problem, and an LED that does not light despite a clean build is a problem with the hardware or the pin constraints. Each of them points to a different fix.
 
 ## Tools used in this course
 
-In previous years this course used **Xilinx Vivado**, a proprietary, vendor-specific design suite. **Starting this year, we use [Anvil](https://logismith.github.io/Anvil/)** — a small, open-source CLI that drives an entirely open FPGA flow (no license, no account, no multi-GB installer). Anvil orchestrates the same stages described above using open tools:
+In previous years this course used **Xilinx Vivado**, a proprietary design suite from the FPGA vendor. **Starting this year, we use [Anvil](https://logismith.github.io/Anvil/)**, a small open-source command-line tool that drives an entirely open FPGA flow, with no license, no account and no installer of several gigabytes. Anvil orchestrates the stages of the design cycle with open tools, as the table below shows.
 
 | Design cycle stage | Tool |
 |---|---|
 | Design entry | SystemVerilog (you write `top.sv`) |
 | Simulation | Icarus Verilog (`iverilog`) + GTKWave, via `anvil test` |
 | Synthesis | `sv2v` (SystemVerilog → Verilog) feeding **Yosys** |
-| Place & route | **VPR** (part of the [F4PGA](https://f4pga.org) project — Yosys + VPR together) |
+| Place & route | **VPR** (part of the [F4PGA](https://f4pga.org) project, Yosys + VPR together) |
 | Bitstream generation | F4PGA |
 | Programming | `openFPGALoader` |
 
-Anvil itself just wires these tools together behind a handful of commands (`anvil init`, `anvil build`, `anvil test`, `anvil program`) so you don't invoke each one by hand.
-
-Anvil supports two FPGA boards, the **Digilent Nexys A7 100T** and the **Nexys A7 50T**. Both boards are used across the exercises in this course.
+Anvil itself only wires these tools together behind a handful of commands (`anvil init`, `anvil build`, `anvil test` and `anvil program`), so that we do not have to invoke each tool by hand. It supports two FPGA boards, the **Digilent Nexys A7 100T** and the **Nexys A7 50T**, and both boards are used in the exercises of this course.
 
 ::: {.callout-note title="Nexys A7 50T"}
-Anvil supports both the **Nexys A7 100T** and the **Nexys A7 50T** (support for
-the 50T was added in Anvil 1.1.0).
+Anvil supports both the **Nexys A7 100T** and the **Nexys A7 50T**. Support for the 50T was added in Anvil 1.1.0.
 
-**Your own computer:** a normal installation works out of the box. If you
-installed Anvil before the 50T was added, run `anvil update` once.
+**Your own computer:** a normal installation works out of the box. If you installed Anvil before the 50T was added, run `anvil update` once.
 
-**Classroom computers:** these have an older Anvil and you cannot run
-`anvil update` there (it needs `sudo`). Apply the classroom patch instead; it
-needs no administrator rights and changes only files in your home directory:
+**Classroom computers:** these have an older Anvil, and you cannot run `anvil update` there because it needs `sudo`. Apply the classroom patch instead. It needs no administrator rights and changes only files in your home directory:
 
 ```bash
 wget https://gist.githubusercontent.com/RatkoFri/d12d34610a58260a58a803eec74e7185/raw/anvil-nexys50t.sh
@@ -51,9 +38,7 @@ bash anvil-nexys50t.sh
 source ~/.bashrc
 ```
 
-Run it once per account; running it again does no harm. Check the result with
-`anvil boards` (both boards should be listed) and `anvil doctor`. Then start a
-50T project with:
+Run it once per account. Running it again does no harm. Check the result with `anvil boards`, which should list both boards, and with `anvil doctor`. Then start a 50T project with:
 
 ```bash
 anvil init --board Nexys-A7-50T --example switches-leds
@@ -62,15 +47,13 @@ anvil init --board Nexys-A7-50T --example switches-leds
 
 ## Installing Anvil
 
-**Prerequisites**: a native **Ubuntu 22.04 LTS** machine, or **WSL2** on Windows (the docs call out the handful of WSL-only steps, mainly around forwarding the board's USB connection, as "WSL only"). Docker support is not available yet.
-
-The recommended path is the automated setup script:
+Anvil needs a native **Ubuntu 22.04 LTS** machine or **WSL2** on Windows. The documentation marks the few steps that apply only to WSL, mainly the forwarding of the USB connection to the board, as "WSL only". Docker is not supported yet. The recommended way to install is the automated setup script:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LogiSmith/toolchain-setup/main/install.sh | bash
 ```
 
-If you'd rather review the script before running it (always a reasonable instinct when piping a script into a shell):
+Piping a script from the internet into a shell deserves some caution, so it is a reasonable instinct to review the script before running it:
 
 ```bash
 git clone https://github.com/LogiSmith/toolchain-setup.git
@@ -79,30 +62,30 @@ less install.sh
 ./install.sh
 ```
 
-A successful run ends with a green `✓ Toolchain installed and all tests passed` banner. Open a **new** shell afterward (so your updated `PATH`/aliases take effect) and verify with:
+A successful run ends with a green `✓ Toolchain installed and all tests passed` banner. Open a **new** shell afterwards, so that the updated `PATH` and aliases take effect, and verify the installation with:
 
 ```bash
 anvil doctor
 ```
 
-For manual, tool-by-tool installation steps, WSL2-specific USB forwarding, and troubleshooting, see the full [LogiSmith installation docs](https://logismith.github.io/Docs/installation/) — that page is the canonical reference and is more likely to stay current than a copy pasted here.
+The full [LogiSmith installation documentation](https://logismith.github.io/Docs/installation/) describes the manual installation of each tool, the USB forwarding on WSL2 and the troubleshooting. That page is the canonical reference and is more likely to stay current than a copy pasted here.
 
 ::: {.callout-tip title="Editor tip: SystemVerilog syntax highlighting and linting in VS Code"}
-Plain `.sv` files have no syntax highlighting in VS Code out of the box. Install [Verilog-HDL/SystemVerilog](https://marketplace.visualstudio.com/items?itemName=mshr-h.VerilogHDL) (publisher `mshr-h`) for SystemVerilog syntax highlighting and snippets, plus linting that reports syntax and elaboration errors directly in the editor as you type, instead of only after running `anvil build` or `iverilog`.
+Plain `.sv` files have no syntax highlighting in VS Code out of the box. Install the [Verilog-HDL/SystemVerilog](https://marketplace.visualstudio.com/items?itemName=mshr-h.VerilogHDL) extension (publisher `mshr-h`). It provides syntax highlighting and snippets for SystemVerilog, as well as linting that reports syntax and elaboration errors in the editor as you type, instead of only after running `anvil build` or `iverilog`.
 
-The extension needs to be pointed at a linter. Since this course already installs **Icarus Verilog** as part of the Anvil toolchain, set `verilog.linting.linter` to `iverilog` in the extension's settings rather than installing a separate tool like Verilator or Verible just for this. The `iverilog` executable needs to be on your `PATH`, which the Anvil installer already takes care of.
+The extension needs to be pointed at a linter. Since the Anvil toolchain already installs **Icarus Verilog**, set `verilog.linting.linter` to `iverilog` in the settings of the extension, rather than installing a separate tool such as Verilator or Verible only for this purpose. The `iverilog` executable must be on your `PATH`, which the Anvil installer already takes care of.
 :::
 
 ## Your first design: basic_comb
 
-With `anvil doctor` passing, build a first design that exercises switches and LEDs directly, with no clock involved: a small combinational circuit.
+With `anvil doctor` passing, we build a first design that uses the switches and LEDs directly, with no clock involved: a small combinational circuit.
 
 ```bash
 mkdir basic_comb && cd basic_comb
 anvil init --board Nexys-A7-100T
 ```
 
-This scaffolds a project:
+This command creates the skeleton of a project:
 
 ```
 basic_comb/
@@ -115,7 +98,7 @@ basic_comb/
 
 #### What's in `config.json`
 
-`config.json` is the per-project manifest every `anvil` command reads (`build`, `test`, `program`). `anvil init --board Nexys-A7-100T` fills it in for you, so you won't normally hand-edit it in this lab — but it's worth knowing what's there:
+The file `config.json` is the project manifest that every `anvil` command (`build`, `test` and `program`) reads. The command `anvil init --board Nexys-A7-100T` fills it in, so we will not normally edit it by hand in this exercise, but it is worth knowing what it contains:
 
 ```json
 {
@@ -130,13 +113,11 @@ basic_comb/
 }
 ```
 
-- **`project`** — the project's name, defaulting to the directory name.
-- **`board`** — which entry of Anvil's board registry (`boards.json`) this project targets; everything below `top` is copied in from that registry at `anvil init` time.
-- **`top`** — the top-level module name Anvil looks for when it builds your design. It defaults to `top`, which is exactly why the module in `top.sv` needs to be named `top` rather than `basic_comb`.
-- **`partname`**, **`device`**, **`target`**, **`ofl_board`**, **`xdc`** — board-specific details (exact FPGA part, device family, Makefile build target, `openFPGALoader` board identifier, and master constraints filename) that synthesis, place & route, and programming each need. You won't touch these directly for the Nexys A7 100T.
-- **`modules`** (not shown above, since this design has none) — a list of reusable RTL module dependencies with pinned versions, e.g. `"uart@1.0.0"`, added automatically by `anvil addmodule`. You'll meet this once a later lab pulls in a shared peripheral block.
+The field **`project`** holds the name of the project, which defaults to the name of the directory. The field **`board`** selects the entry of the Anvil board registry (`boards.json`) that the project targets, and every field below `top` is copied from that registry when `anvil init` runs. The field **`top`** is the name of the top-level module that Anvil looks for when it builds the design. It defaults to `top`, which is exactly why the module in `top.sv` must be named `top` and not `basic_comb`.
 
-Replace the contents of `top.sv` with three switch inputs feeding four LED outputs through simple boolean logic. Anvil expects the top-level module in `top.sv` to be named `top`, so the logic below is the same as the [basic_comb.sv starter file](../code/01_lab/basic_comb.sv), just renamed from `basic_comb` to `top`:
+The fields **`partname`**, **`device`**, **`target`**, **`ofl_board`** and **`xdc`** hold the board-specific details that synthesis, place and route, and programming each need: the exact FPGA part, the device family, the Makefile build target, the board identifier for `openFPGALoader` and the name of the master constraints file. We do not touch them for the Nexys A7 100T. A further field, **`modules`**, is not shown above because this design has no dependencies. It lists reusable RTL modules with pinned versions, such as `"uart@1.0.0"`, and is filled in automatically by `anvil addmodule`. We will meet it when a later exercise pulls in a shared peripheral block.
+
+Now replace the contents of `top.sv` with three switch inputs that drive four LED outputs through simple Boolean logic. Anvil expects the top-level module in `top.sv` to be named `top`, so the logic below is the same as in the [basic_comb.sv starter file](../code/01_lab/basic_comb.sv), with the module renamed from `basic_comb` to `top`:
 
 ```systemverilog
 // basic_comb — simple 3-input combinational logic
@@ -155,11 +136,9 @@ endmodule
 
 #### Explanation
 
-- **Continuous assignment**: each `assign` statement drives its output from a boolean expression of the inputs, re-evaluated any time `a`, `b`, or `c` changes. There is no clock and no memory — the outputs are a pure function of the current switch positions, which is exactly what "combinational logic" means.
-- **This is the design-entry stage**: `assign` is the idiomatic way to describe combinational logic in SystemVerilog, the same way `always_ff` (which you'll meet in the next lab) is the idiom for sequential logic.
-- **Four independent outputs**: `y[0]`–`y[3]` are four separate circuits sharing the same three inputs — nothing requires a module to have only one output bit.
+Each `assign` statement is a **continuous assignment**: it drives its output from a Boolean expression of the inputs, and the expression is re-evaluated whenever `a`, `b` or `c` changes. There is no clock and no memory, so the outputs are a pure function of the current switch positions, which is exactly what "combinational logic" means. The `assign` statement is the idiomatic way to describe combinational logic in SystemVerilog, in the same way that `always_ff`, which we meet in a later exercise, is the idiom for sequential logic. Writing it is the design-entry stage of the cycle. Note also that the outputs `y[0]` to `y[3]` are four separate circuits that share the same three inputs. Nothing requires a module to have only one output bit.
 
-Uncomment (or check) the pins for `a`, `b`, `c`, and `y` in the generated `.xdc` file — they should look like this:
+Next, uncomment or check the pins for `a`, `b`, `c` and `y` in the generated `.xdc` file. They should look like this:
 
 ```
 set_property PACKAGE_PIN J15 [get_ports {a}]
@@ -184,23 +163,21 @@ set_property PACKAGE_PIN N14 [get_ports {y[3]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {y[3]}]
 ```
 
-This maps `a`, `b`, `c` to switches SW0–SW2 and `y[0]`–`y[3]` to LED0–LED3 on the Nexys A7 100T. Unlike Blinky, there's no `create_clock` line here — a purely combinational design has no clock port for the timing analyzer to check.
-
-Then build and program the board:
+These constraints map `a`, `b` and `c` to the switches SW0 to SW2, and `y[0]` to `y[3]` to the LEDs LED0 to LED3 of the Nexys A7 100T. There is no `create_clock` line, because a purely combinational design has no clock port for the timing analyzer to check. Then build the design and program the board:
 
 ```bash
 anvil build       # sv2v → Yosys → VPR → bitstream, a few seconds
 anvil program     # flash the bitstream to the board via openFPGALoader
 ```
 
-If everything worked, flipping SW0–SW2 should change the LED0–LED3 pattern according to the four equations above.
+If everything worked, flipping the switches SW0 to SW2 changes the pattern on LED0 to LED3 according to the four equations above.
 
 ## Starter files
 
-- [basic_comb.sv](../code/01_lab/basic_comb.sv) — the same design used in the walkthrough above, as a ready-to-copy file (module named `basic_comb`; rename to `top` when you copy it into `top.sv`, as noted above).
+The file [basic_comb.sv](../code/01_lab/basic_comb.sv) contains the design used in the walkthrough above, ready to copy. Its module is named `basic_comb`, so rename it to `top` when you copy it into `top.sv`.
 
 ## Assignment
 
-1. Run `anvil doctor` and confirm every check passes. If something fails, consult the [troubleshooting guide](https://logismith.github.io/Docs/troubleshooting/) before asking for help.
-2. Build and program the `basic_comb` design above, and confirm the LED pattern matches the equations for every switch combination.
-3. Extend the design with a fifth output, `y[4] = a ^ b ^ c` (XOR of all three switches), wired to LED4. Rebuild, reprogram, and confirm the new output on hardware.
+1. Run `anvil doctor` and confirm that every check passes. If something fails, consult the [troubleshooting guide](https://logismith.github.io/Docs/troubleshooting/) before asking for help.
+2. Build and program the `basic_comb` design above, and confirm that the LED pattern matches the equations for every combination of the switches.
+3. Extend the design with a fifth output, `y[4] = a ^ b ^ c` (the XOR of all three switches), connected to LED4. Rebuild, reprogram and confirm the new output on the hardware.

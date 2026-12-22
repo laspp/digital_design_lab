@@ -1,6 +1,6 @@
-# Second exercise: Introduction to (System)Verilog 
+# Second exercise: Introduction to (System)Verilog
 
-<!-- ## SystemVerilog 
+<!-- ## SystemVerilog
 
 SystemVerilog offers several advantages for hardware design and verification:
 
@@ -16,31 +16,26 @@ SystemVerilog offers several advantages for hardware design and verification:
 
 These advantages make SystemVerilog a powerful and efficient choice for both designing and verifying complex digital systems. In this course, we will cover only a subset of SystemVerilog constructs, focusing on basic Verilog.  -->
 
-## Types 
+In this exercise we meet the basic constructs of SystemVerilog: its data types, modules, operators and continuous assignments. We use them to describe two combinational circuits, a multiplexer and an adder, and then design a small arithmetic logic unit (ALU) and run it on the board.
 
-Commonly used types in SystemVerilog include:
+## Types
 
-### Logic (NetList) Types
+The most important type in SystemVerilog is `logic`. It is a 4-state type, which means that a signal can take the values 0, 1, X (unknown) and Z (high impedance), and we use it to model both combinational and sequential logic. The type `bit` is its 2-state counterpart, with only the values 0 and 1. Both types can be declared as vectors: `logic [n-1:0]` and `bit [n-1:0]` declare an n-bit unsigned value, with 4-state and 2-state bits respectively.
 
-- `logic`: A 4-state data type (0, 1, X, Z) used for modeling combinational and sequential logic.
-- `bit`: A 2-state data type (0, 1) used for modeling binary data.
+SystemVerilog also offers several integer and floating-point variable types, summarized in the table below. In this course we use them mainly in testbenches, while the hardware itself is described with `logic`.
 
-### Vector Types
+| Type | Description |
+|---|---|
+| `byte` | 8-bit signed integer |
+| `shortint` | 16-bit signed integer |
+| `int` | 32-bit signed integer |
+| `longint` | 64-bit signed integer |
+| `integer` | 32-bit signed integer, 4-state (legacy from Verilog) |
+| `real` | 64-bit floating-point variable |
 
-- `bit [n-1:0]`: An n-bit unsigned integer.
-- `logic [n-1:0]`: An n-bit unsigned integer with 4-state logic.
+### Expressing Numbers Using Different Bases
 
-### Variable Types
-
-- `logic`: A 4-state data type (0, 1, X, Z) used for modeling combinational and sequential logic.
-- `byte`: An 8-bit signed integer.
-- `shortint`: A 16-bit signed integer.
-- `int`: A 32-bit signed integer.
-- `longint`: A 64-bit signed integer.
-- `integer`: A general-purpose 32-bit signed integer (legacy from Verilog).
-- `real`: A 64-bit floating point variable.
-
-### Expressing Numbers Using Different Bases 
+A constant is written as its width in bits, an apostrophe, a letter for the base and the value. The example below writes the decimal number 10 in all four bases.
 
 ```verilog
 // Binary representation (base 2)
@@ -56,9 +51,9 @@ logic [7:0] decimal_num = 8'd10; // 8-bit decimal number 10
 logic [7:0] hex_num = 8'hA; // 8-bit hexadecimal number A (decimal 10)
 ```
 
-## Module 
+## Module
 
-All system modules in Verilog are encapsulated inside a module. Modules can include instantiation of lower-level modules to support hierarchical designs. The keywords `module` and `endmodule` mark the beginning and the end of the system description.
+Every design in SystemVerilog is encapsulated in a module. A module can instantiate lower-level modules, which supports hierarchical designs. The keywords `module` and `endmodule` mark the beginning and the end of the description, and the module header lists its ports:
 
 ```verilog
 module ModuleName(
@@ -69,7 +64,7 @@ module ModuleName(
 );
 ```
 
-where the `portType` specifies the direction of the port (input, output, or inout), and `signalType` defines the type of the signal, as described in the previous section.
+Here `portType` specifies the direction of the port, as described in the table below, and `signalType` defines the type of the signal, as described in the previous section.
 
 | Port Type | Description |
 |-----------|-------------|
@@ -77,18 +72,14 @@ where the `portType` specifies the direction of the port (input, output, or inou
 | `output`  | Specifies an output port from the module. Data flows out of the module through this port. |
 | `inout`   | Specifies a bidirectional port. Data can flow both into and out of the module through this port. |
 
-## Operators 
+## Operators
 
-SystemVerilog supports a variety of operators that are used for different purposes, including arithmetic, logical, relational, and bitwise operations. Here are some common operators with examples:
+SystemVerilog supports a variety of operators for arithmetic, logical, relational and bitwise operations. In the following sections we list the common groups of operators, each with a short example.
 
 ### Numerical Operators
 
-- `+` : Addition
-- `-` : Subtraction
-- `*` : Multiplication
-- `/` : Division
-- `%` : Modulus
-  
+The numerical operators are addition `+`, subtraction `-`, multiplication `*`, division `/` and modulus `%`. In hardware, addition and subtraction are cheap, while multiplication, division and modulus produce large circuits, so we use the latter with care.
+
 ```verilog
 logic [5:0] c;
 
@@ -98,9 +89,7 @@ assign c = in1 + in2;
 
 ### Logical Operators
 
-- `&&` : Logical AND
-- `||` : Logical OR
-- `!` : Logical NOT
+The logical operators are AND `&&`, OR `||` and NOT `!`. They treat each operand as a single truth value, so their result is always one bit.
 
 ```verilog
 logic c;
@@ -111,32 +100,19 @@ assign c = in1 && in2;
 
 ### Relational Operators
 
-- `==` : Equality
-- `!=` : Inequality
-- `<` : Less than
-- `<=` : Less than or equal to
-- `>` : Greater than
-- `>=` : Greater than or equal to
+The relational operators compare two operands and return one bit: equality `==`, inequality `!=`, less than `<`, less than or equal to `<=`, greater than `>` and greater than or equal to `>=`.
 
- ```verilog
+```verilog
 logic c;
 
-// in1 and in2 inputs of module 
-assign c
-assign c = in1 >= in2; 
+// in1 and in2 inputs of module
+assign c = in1 >= in2;
 ```
 
 ### Bitwise Operators
 
-- `&` : Bitwise AND
-- `|` : Bitwise OR
-- `^` : Bitwise XOR
-- `~` : Bitwise NOT
-- `<<` : Logical shift left
-- `>>` : Logical shift right
-- `<<<` : Arithmetic shift left
-- `>>>` : Arithmetic shift right
-  
+The bitwise operators work on each bit of the operands separately, so their result is as wide as the operands. They are AND `&`, OR `|`, XOR `^` and NOT `~`. The shift operators also belong to this group: `<<` and `>>` are logical shifts to the left and to the right, while `<<<` and `>>>` are arithmetic shifts, which preserve the sign of a signed operand when shifting to the right.
+
 ```verilog
 logic [5:0] c;
 
@@ -146,12 +122,7 @@ assign c = in1 & in2;
 
 ### Reduction Operators
 
-- `&` : Reduction AND
-- `|` : Reduction OR
-- `^` : Reduction XOR
-- `~&` : Reduction NAND
-- `~|` : Reduction NOR
-- `~^` or `^~` : Reduction XNOR
+A reduction operator takes a single vector and combines all of its bits into one bit. The reduction operators are AND `&`, OR `|`, XOR `^`, NAND `~&`, NOR `~|` and XNOR `~^` (also written `^~`). Note that they use the same symbols as the bitwise operators, but with only one operand.
 
 ```verilog
 logic [5:0] a;
@@ -165,7 +136,8 @@ assign d = |a; // OR reduction result 1
 
 ### Conditional Operator
 
-- `? :` : Conditional (ternary) operator
+The conditional (ternary) operator `? :` selects one of two values depending on a condition. In hardware it describes a two-input multiplexer.
+
 ```verilog
 logic [5:0] a,b;
 logic c;
@@ -175,7 +147,8 @@ assign c = (a > b) ? 1'b1 : 1'b0; // cc = either one or zero
 
 
 ### Concatenation and Replication Operators
-The concatenation operator `{}` in SystemVerilog is used to join multiple bits, vectors, or expressions into a single vector.
+
+The concatenation operator `{}` joins multiple bits, vectors or expressions into a single vector.
 
 ```verilog
 logic [3:0] a = 4'b1010;
@@ -186,7 +159,7 @@ logic [7:0] c;
 assign c = {a, b}; // c = 8'b10100101
 ```
 
-You can also use the replication operator `{n{}}` to replicate a bit or vector `n` times.
+The replication operator `{n{}}` repeats a bit or a vector `n` times.
 
 ```verilog
 logic [1:0] d = 2'b11;
@@ -196,40 +169,37 @@ logic [5:0] e;
 assign e = {3{d}}; // e = 6'b111111
 ```
 
-## Modeling Concurent functionality in SystemVerilog 
+## Modeling Concurrent functionality in SystemVerilog
 
 
-### Continuous assignment 
-Continuous assignment in SystemVerilog allows for the assignment of values to nets using the `assign` keyword, ensuring that the assigned value is continuously updated whenever the right-hand side expression changes. A continuous assignment models combinational logic. For example:
+### Continuous assignment
+
+A continuous assignment, written with the keyword `assign`, drives a net with the value of an expression, and the value is updated whenever the right-hand side changes. A continuous assignment therefore models combinational logic. For example:
 
 ```verilog
 assign out = a & b; // 'out' is continuously assigned the result of 'a & b'
 ```
 
-We need to differ continous assignment from assignment in programming languages. 
-
-First example: 
+We must distinguish a continuous assignment from an assignment in a programming language. Consider first the following example:
 
 ```verilog
 assign b = a; 
 assign c = b;
 ```
 
-In programming languages, a similar construct will first assign the value of `a` to `b`, and then pass the value of `b` to `c`. During synthesis, the tool will remove signal `b` and infer `assign c = a`.
-
-Second example: 
+In a programming language, a similar construct would first assign the value of `a` to `b`, and then pass the value of `b` to `c`. In hardware, both statements describe wires that exist at the same time, and the order of the lines does not matter. During synthesis, the tool removes the signal `b` and infers `assign c = a`. Consider now the second example:
 
 ```verilog
 assign c = a; 
 assign c = b;
 ```
 
-In programming languages, a similar construct will first assign the value of `a` to `c`, and then assign the value of `b` to `c`. The final value of `c` will be determined by the last assignment. During synthesis, the tool will create a net driven by two signals. As these signals by have different values, the net `c` will have an unknown value `X`. This situation must be avoided at all costs.
+In a programming language, the second assignment would overwrite the first one, and the final value of `c` would be determined by the last assignment. In hardware, the synthesis tool creates a net that is driven by two signals at the same time. When the two signals have different values, the net `c` takes the unknown value `X`. This situation must be avoided at all costs.
 
 
-### 4-bit 4:1 Multiplexer 
+### 4-bit 4:1 Multiplexer
 
-The 4-bit multiplexer (MUX) selects one of the four 4-bit inputs to pass to the output based on the 2-bit selection signal.
+A 4-bit 4:1 multiplexer (MUX) passes one of its four 4-bit inputs to the output, selected by a 2-bit selection signal.
 
 ```verilog
 module mux4to1 (
@@ -253,15 +223,11 @@ endmodule
 
 #### Explanation
 
-- **Module Declaration**: The module `mux4to1` is declared with inputs and outputs.
-- **Inputs**: Four 4-bit inputs (`in0`, `in1`, `in2`, `in3`) and a 2-bit selection signal (`sel`).
-- **Output**: One 4-bit output (`out`).
-- **Conditional Statement**: The `assign` statement uses a series of conditional (ternary) operators to select one of the four inputs based on the value of the 2-bit selection signal (`sel`).
+The module `mux4to1` has four 4-bit inputs, `in0` to `in3`, a 2-bit selection signal `sel` and one 4-bit output `out`. A single `assign` statement describes the whole circuit with a chain of conditional operators. Each condition compares `sel` with one of its four values and, if it matches, selects the corresponding input. The last value, `4'b0000`, would be selected only if none of the conditions matched.
 
 ### 4-bit adder
 
-The 4-bit adder adds two 4-bit binary numbers and produces a 4-bit sum and a carry-out bit. 
-
+A 4-bit adder adds two 4-bit binary numbers and produces a 4-bit sum and a carry-out bit. We build it here explicitly from its gates.
 
 ```verilog
 module adder4bit (
@@ -294,17 +260,13 @@ endmodule
 
 #### Explanation
 
-- **Module Declaration**: The module `adder4bit` is declared with two 4-bit inputs (`a` and `b`), a 4-bit output (`sum`), and a carry-out bit (`carry_out`).
-- **Intermediate Carry Bits**: Three intermediate carry bits (`c1`, `c2`, `c3`) are used to store the carry from each adder stage.
-- **Half Adder**: The least significant bit is added using a half adder, which produces the sum and the first carry bit (`c1`).
-- **Full Adders**: The next three bits are added using full adders, which take into account the carry from the previous stage.
-- **Final Carry-Out**: The carry-out from the most significant bit is assigned to `carry_out`.
+The module `adder4bit` has two 4-bit inputs, `a` and `b`, a 4-bit output `sum` and a carry-out bit `carry_out`. Three intermediate signals, `c1`, `c2` and `c3`, carry the carry from one bit position to the next. The least significant bit is added with a half adder, which produces the first sum bit and the carry `c1`. The remaining three bits are added with full adders, each of which also takes into account the carry from the previous position. The carry from the most significant bit becomes the output `carry_out`. Because each carry depends on the previous one, this structure is called a ripple-carry adder.
 
-### User Constraints Files and Pin Planning in Vivado
+### Pin constraints
 
-In Vivado, User Constraints Files (UCF) or Xilinx Design Constraints (XDC) files are used to define the physical constraints of the design, such as pin assignments, timing constraints, and other implementation-specific parameters. Pin planning involves mapping the logical signals in your design to the physical pins on the FPGA. This process ensures that the design interfaces correctly with external components and meets the required performance criteria. Proper pin planning and constraint management are crucial for successful FPGA implementation, as they directly impact signal integrity, timing closure, and overall design functionality.
+A design must also be connected to the outside world. The physical constraints of a design, such as pin assignments and timing constraints, are described in a Xilinx Design Constraints (XDC) file. Pin planning maps the logical signals of the design to the physical pins of the FPGA, so that the design connects correctly to the switches, LEDs and other components on the board. Anvil copies the master XDC file for the board into the project when it runs `anvil init`. The file lists every pin of the board, with all lines commented out, so we only uncomment the lines for the pins we use and rename the ports after `get_ports` to match the top-level signals of the design.
 
-The [XDC file for Nexys A7](https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc) defines the pin placement for external signals of modules. To map the inputs of our `adder4bit` to the switches and the outputs to LEDs, we need to make the following changes:
+The same master file for the Nexys A7 is also available from [Digilent](https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc). To map the inputs of `adder4bit` to the switches and its outputs to the LEDs, the relevant lines of the file must look as follows:
 
 ```tcl
 ##Switches
@@ -326,14 +288,11 @@ set_property -dict { PACKAGE_PIN N14   IOSTANDARD LVCMOS33 } [get_ports { sum[3]
 set_property -dict { PACKAGE_PIN R18   IOSTANDARD LVCMOS33 } [get_ports { carry_out }]; #IO_L7P_T1_D09_14 Sch=led[4]
 ```
 
-It is important to assign the appropriate pin to the `get_ports` function.
+The name inside `get_ports` must match the name of the port in the top-level module exactly, including the bit index.
 
 ## Assignment
 
-Your task is to implement a "dummy" 4-bit Arithmetic Logic Unit (ALU) with the following interface:
-- **a, b**: 4-bit inputs
-- **alu_control**: 3-bit input for selecting the operation
-- **c**: 4-bit output
+Your task is to implement a simple 4-bit arithmetic logic unit (ALU). It has two 4-bit data inputs, `a` and `b`, a 3-bit input `alu_control` that selects the operation, and a 4-bit output `c`. The operations are listed in the table below.
 
 | `alu_control` Value | Operation        |
 |---------------------|------------------|
@@ -347,15 +306,11 @@ Your task is to implement a "dummy" 4-bit Arithmetic Logic Unit (ALU) with the f
 | 111                 | Pass-through `a` |
 
 ::: {.callout-note}
-The ALU is 4-bit rather than 6-bit specifically to keep addition/subtraction small. The open-source Artix-7 flow (F4PGA: Yosys + VPR) that Anvil uses has known weak spots mapping inferred carry-chain arithmetic (`+`/`-`) — the same `CARRY4` logic behind the `adder4bit` example above — and wider inferred adders can blow up synthesis time and resource usage. Staying at 4 bits, matching `adder4bit`'s width, keeps you well clear of that.
+The ALU is 4 bits wide, rather than wider, specifically to keep addition and subtraction small. The open-source Artix-7 flow that Anvil uses (F4PGA, that is Yosys and VPR) has known weak spots in mapping inferred carry-chain arithmetic (`+` and `-`), the same `CARRY4` logic that implements the `adder4bit` example above. Wider inferred adders can blow up the synthesis time and the resource usage. Staying at 4 bits, the width of `adder4bit`, keeps us well clear of that.
 :::
 
-Tips:
-1. Employ operators and intermediate signals to obtain the results of each operation.
-2. Connect input signals to the rightmost switches (SW0 to SW7), and selection signals to the leftmost switches (SW13 to SW15). The output signal should be connected to LEDs (LED0 to LED3).
-3. Employ nested conditionals.
+Follow these steps:
 
-
-
-
-
+1. Use the operators and an intermediate signal for the result of each operation.
+2. Connect the data inputs to the rightmost switches (SW0 to SW7) and the selection signal to the leftmost switches (SW13 to SW15). Connect the output to the LEDs LED0 to LED3.
+3. Select the result with nested conditional operators.

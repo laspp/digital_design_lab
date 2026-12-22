@@ -1,92 +1,83 @@
 # Appendix: Using the Oscilloscope and Signal Generator
 
-This appendix covers the two pieces of lab equipment you will connect to the FPGA board whenever an exercise asks you to probe a signal directly, starting with the oscilloscope extension in the [PWM RGB exercise](04-structural-modeling.qmd). The same equipment and the same Pmod probing convention come back again in the SoC verification lab later in the course.
+This appendix covers the two pieces of laboratory equipment that we connect to the FPGA board whenever an exercise asks us to probe a signal directly, starting with the oscilloscope extension in the [PWM RGB exercise](04-structural-modeling.qmd). The same equipment and the same convention for probing a Pmod pin come back in later exercises, such as the UART transmitter.
 
 ## Equipment
 
-- **Oscilloscope**: Rigol DHO914, a digital oscilloscope used to capture and analyze electrical signals in real time.
-- **Signal generator**: Rigol DG912 Pro, used wherever an exercise asks you to compare a signal from the board against a known reference waveform.
+The laboratory has two instruments. The **oscilloscope**, a Rigol DHO914, is a digital oscilloscope that captures and analyzes electrical signals in real time. The **signal generator**, a Rigol DG912 Pro, is used whenever an exercise asks us to compare a signal from the board with a known reference waveform.
 
-Simulation only shows how a design behaves in an idealized model. Real hardware adds effects simulation cannot show you: clock jitter, I/O delays, signal integrity issues, and interaction with external peripherals. Measurement equipment lets you check timing, frequency, and duty cycle against the actual signal coming off the board, not just the one your testbench predicts.
+Simulation only shows how a design behaves in an idealized model. Real hardware adds effects that simulation cannot show, such as clock jitter, I/O delays, signal integrity issues and the interaction with external peripherals. Measurement equipment lets us check the timing, the frequency and the duty cycle of the actual signal coming off the board, not only of the one that the testbench predicts.
 
 ::: {.callout-warning title="Power-on order"}
-Turn the equipment on in this order: oscilloscope first, then the signal generator, then the FPGA board. Powering them on in a different order risks damaging the equipment.
+Turn the equipment on in this order: the oscilloscope first, then the signal generator, and the FPGA board last. Powering them on in a different order risks damaging the equipment.
 :::
 
 ## Connecting probes to the FPGA board
 
-Several exercises route the signal to observe out through the JA Pmod header, using pin 1 as the signal and pin 5 as ground. The pinout is:
+Several exercises route the signal to be observed to the JA Pmod header, with pin 1 carrying the signal and pin 5 serving as ground. The pinout is shown below.
 
 <img src="../img/rigol_exe/n4v.png" alt="JA Pmod header pinout" width="400">
 
-- Connect the oscilloscope probe's ground clip to the GND pin (pin 5) of the JA Pmod header.
-- Connect the probe tip to the signal pin (pin 1) of the JA Pmod header, for example the `pwm_out` signal from the [PWM RGB exercise](04-structural-modeling.qmd).
-- Also connect the FPGA board's ground to the oscilloscope's ground, so both share a common reference point.
+Connect the probe as follows:
+
+1. Connect the ground clip of the oscilloscope probe to the GND pin (pin 5) of the JA Pmod header.
+2. Connect the probe tip to the signal pin (pin 1) of the JA Pmod header, for example to the `pwm_out` signal from the [PWM RGB exercise](04-structural-modeling.qmd).
+3. Also connect the ground of the FPGA board to the ground of the oscilloscope, so that both share a common reference point.
 
 <img src="../img/rigol_exe/osciloscope_7.png" alt="Probe connected to the JA Pmod header" width="800">
 
-Set the probe's attenuation switch to 1X. A 10X setting attenuates the signal before it reaches the oscilloscope and will distort your reading.
+Set the attenuation switch of the probe to 1X. A 10X setting attenuates the signal before it reaches the oscilloscope and distorts the reading.
 
 <img src="../img/rigol_exe/osciloscope_8.jpg" alt="Probe attenuation switch set to 1X" width="400">
 
-If an exercise also asks you to compare against a reference signal from the signal generator, connect the generator's output (CH1) to the oscilloscope's second channel (CH2) with a BNC cable.
+If an exercise also asks for a comparison with a reference signal from the signal generator, connect the output of the generator (CH1) to the second channel of the oscilloscope (CH2) with a BNC cable.
 
 ## Using the Rigol DHO914 oscilloscope
 
-When you power on the oscilloscope, the main screen displays the waveforms captured on each channel.
+When the oscilloscope is powered on, its main screen displays the waveforms captured on each channel.
 
 <img src="../img/rigol_exe/osciloscope_1.png" alt="Rigol DHO914 main screen" width="600">
 
-The yellow box next to the RIGOL logo in the lower left corner shows which channel is currently selected, CH1 in the image above. Press a channel's button on the front panel to select it. Each channel has its own vertical scale, coupling, and position settings.
+The yellow box next to the RIGOL logo in the lower left corner shows which channel is currently selected, CH1 in the image above. Pressing the button of a channel on the front panel selects it. Each channel has its own vertical scale, coupling and position settings.
 
 ### Adjusting the display
 
-The waveform grid's horizontal axis is time, the vertical axis is voltage.
+The horizontal axis of the waveform grid is time, and the vertical axis is voltage.
 
 <img src="../img/rigol_exe/osciloscope_6.png" alt="Oscilloscope front panel controls" width="400">
 
-- The **Sec/DIV** knob sets the time scale, how much time one horizontal grid division represents.
-- Each channel's **Volts/DIV** knob sets that channel's voltage scale, how much voltage one vertical grid division represents.
-- Each channel's **Position** knob, and the **Horizontal Position** knob, move the waveform on screen without changing its scale. Use them to center a waveform for a closer look.
-- The **Auto** button automatically picks scale and position settings for whatever signal is connected. It's a good starting point when you aren't yet sure what the signal looks like.
-- The **Run/Stop** button freezes the current acquisition. Press it again to resume capturing.
+The **Sec/DIV** knob sets the time scale, that is, how much time one horizontal grid division represents. The **Volts/DIV** knob of each channel sets the voltage scale of that channel, that is, how much voltage one vertical grid division represents. The **Position** knob of each channel and the **Horizontal Position** knob move the waveform on the screen without changing its scale, which is useful for centering a waveform for a closer look. The **Auto** button picks the scale and position settings automatically for whatever signal is connected, which makes it a good starting point when we are not yet sure what the signal looks like. The **Run/Stop** button freezes the current acquisition, and pressing it again resumes capturing.
 
 ### Measuring signal parameters
 
-Press the **Measure** button (or the Measure knob, to the left of the Auto button) to open the measurement menu.
+Pressing the **Measure** button, or the Measure knob to the left of the Auto button, opens the measurement menu.
 
 <img src="../img/rigol_exe/osciloscope_2.png" alt="Oscilloscope measurement menu" width="400">
 
-Measurements are grouped into three categories:
+The measurements are grouped into three categories. The **Vertical** category contains measurements of voltage, such as Vmax, Vmin, Vavg, Vpp and Vrms. The **Time** category contains measurements of time, such as Frequency, Period, Rise Time, Fall Time and Duty Cycle. The **Other** category contains delay, phase and similar measurements that compare two channels.
 
-- **Vertical**: voltage-related measurements such as Vmax, Vmin, Vavg, Vpp, and Vrms.
-- **Time**: time-related measurements such as Frequency, Period, Rise Time, Fall Time, and Duty Cycle.
-- **Other**: delay, phase, and similar cross-channel measurements.
-
-Select the parameters relevant to what you're verifying. For a PWM signal that is usually Period, Freq, and +Duty.
+Select the parameters relevant to what you are verifying. For a PWM signal, these are usually Period, Freq and +Duty.
 
 <img src="../img/rigol_exe/osciloscope_4.png" alt="Selecting Period, frequency, and duty cycle measurements" width="400">
 
-Close the measurement menu once you've made your selections. The chosen measurements stay on screen on the right side of the waveform display and update live as the oscilloscope keeps capturing.
+Close the measurement menu once the selection is made. The chosen measurements stay on the screen, to the right of the waveform display, and update live as the oscilloscope keeps capturing.
 
 <img src="../img/rigol_exe/osciloscope_5.png" alt="Live measurement readout" width="200">
 
 ## Using the DG912 Pro signal generator
 
-The DG912 Pro outputs sine, square, triangle, pulse, noise, DC, and arbitrary waveforms through two channels, CH1 and CH2. Most exercises only need CH1.
+The DG912 Pro outputs sine, square, triangle, pulse, noise, DC and arbitrary waveforms on two channels, CH1 and CH2. Most exercises need only CH1.
 
 <img src="../img/rigol_exe/signal_gen1.png" alt="DG912 Pro main screen" width="400">
 
-For each channel you can set:
+The configuration panel of each channel is shown below.
 
 <img src="../img/rigol_exe/signal_gen2.png" alt="DG912 Pro configuration panel" width="400">
 
-- **Waveform type**: square, sine, triangle, ramp, pulse, noise, DC, or arbitrary.
-- **Frequency**: press **FREQ**, enter the value on the numeric keypad, and confirm with **ENTER**.
-- **Amplitude**: press **VPP** to set the peak-to-peak voltage, or **OFFSET** to set the DC offset the waveform is centered around. An offset of 0V means the waveform swings between +VPP/2 and -VPP/2. The **Ampl/HighL** button switches between VPP/offset and high/low voltage level entry, whichever is more convenient for the levels you need.
-- **Duty cycle** (square waves): press **DUTY**, enter a percentage from 0 to 100, and confirm with **ENTER**. Duty cycle is the fraction of one period the signal spends high. 50% means high for half the period and low for the other half.
-- **Phase**: press **PHASE** and enter a value in degrees from 0 to 360, the shift of the waveform relative to a reference point in time.
+For each channel we can set the **waveform type**: square, sine, triangle, ramp, pulse, noise, DC or arbitrary. The **frequency** is set by pressing **FREQ**, entering the value on the numeric keypad and confirming with **ENTER**. The **amplitude** is set with **VPP**, the peak-to-peak voltage, and **OFFSET**, the DC offset around which the waveform is centered. An offset of 0 V means that the waveform swings between +VPP/2 and −VPP/2. The **Ampl/HighL** button switches between entering VPP and offset and entering the high and low voltage levels, whichever is more convenient for the levels we need.
 
-Once configured, enable the channel's output by pressing the gray area next to it. It lights up yellow when the output is active.
+For square waves, the **duty cycle** is set by pressing **DUTY**, entering a percentage from 0 to 100 and confirming with **ENTER**. The duty cycle is the fraction of one period that the signal spends high, so 50 % means high for half of the period and low for the other half. Finally, the **phase** is set by pressing **PHASE** and entering a value from 0 to 360 degrees, which shifts the waveform relative to a reference point in time.
 
-> To match a 3.3V FPGA output level on a reference channel, set VPP to 3.3V and Offset to 1.65V, so the signal swings from 0V to 3.3V instead of being centered on 0V.
+Once a channel is configured, enable its output by pressing the gray area next to it. The area lights up yellow when the output is active.
+
+> To match the 3.3 V output level of the FPGA on a reference channel, set VPP to 3.3 V and the offset to 1.65 V, so that the signal swings from 0 V to 3.3 V instead of being centered on 0 V.

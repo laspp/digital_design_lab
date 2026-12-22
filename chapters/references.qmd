@@ -1,0 +1,14 @@
+# References {.unnumbered}
+
+1. Anvil, open-source FPGA build tool. <https://logismith.github.io/Anvil/>
+2. LogiSmith, Anvil user documentation, including installation and troubleshooting. <https://logismith.github.io/Docs/>
+3. HIPV-SoC, source repository of the HIPV core and system on chip. <https://github.com/RatkoFri/HIPV-SoC>
+4. Digilent, *Nexys A7 Reference Manual*. <https://digilent.com/reference/programmable-logic/nexys-a7/reference-manual>
+5. Digilent, master XDC constraint files for the Nexys A7. <https://github.com/Digilent/digilent-xdc>
+6. IEEE, *IEEE Standard for SystemVerilog: Unified Hardware Design, Specification, and Verification Language*, IEEE Std 1800-2023.
+7. B. Baas, *Verilog: Common mistakes*, lecture notes, UC Davis. <https://www.ece.ucdavis.edu/~bbaas/281/notes/Handout14.verilog4.pdf>
+8. Icarus Verilog. <https://steveicarus.github.io/iverilog/>
+9. GTKWave. <https://gtkwave.github.io/gtkwave/>
+10. cocotb, coroutine-based cosimulation testbench environment. <https://www.cocotb.org>
+11. F4PGA, open-source FPGA toolchain. <https://f4pga.org>
+12. Rigol, *DHO900 Series Digital Oscilloscope User Guide* and *DG900 Pro Series Function/Arbitrary Waveform Generator User Guide*. <https://www.rigol.com>

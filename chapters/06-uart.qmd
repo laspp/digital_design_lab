@@ -2,23 +2,15 @@
 
 So far the board could only talk to you through LEDs and the seven-segment display. In this exercise you will give it a voice. You will build a UART transmitter and use it to send the text `Hello World!` from the FPGA to a terminal on your computer, over the same USB cable you use to program the board.
 
-UART is the simplest serial interface there is, and it is everywhere: microcontroller debug consoles, GPS modules, Bluetooth modules, and the console of the HIPV SoC you will meet later in the course. The HIPV SoC prints its messages through a UART peripheral that contains the same building blocks you write here. This exercise is also the first one written to the HIPV coding convention, which the project assignments also require.
+UART is the simplest serial interface there is, and it is everywhere: microcontroller debug consoles, GPS modules, Bluetooth modules, and the console of the HIPV SoC you will meet later in the course. The HIPV SoC prints its messages through a UART peripheral that contains the same building blocks you write here. This exercise is also the first one written to the HIPV coding convention.
 
 ## UART basics
 
-UART stands for *Universal Asynchronous Receiver-Transmitter*. "Asynchronous" means there is no clock wire between the two devices. The transmitter sends bits on a single wire, called TX, and the receiver has to work out on its own when each bit starts and ends. This only works because both sides agree in advance on two things:
-
-- **The baud rate**, the number of bits per second. Common values are 9600, 19200 and 115200 baud. Every bit lasts exactly one bit period, 1 / baud rate.
-- **The frame format**, which describes how each byte is wrapped on the wire.
+UART stands for *Universal Asynchronous Receiver-Transmitter*. "Asynchronous" means there is no clock wire between the two devices. The transmitter sends bits on a single wire, called TX, and the receiver has to work out on its own when each bit starts and ends. This only works because both sides agree in advance on two things. The first is the **baud rate**, the number of bits per second. Common values are 9600, 19200 and 115200 baud, and every bit lasts exactly one bit period, 1 / baud rate. The second is the **frame format**, which describes how each byte is wrapped on the wire.
 
 ### The UART frame
 
-When nothing is being sent, the line sits at logic 1. This is called the **idle** state. Each byte is then sent as one frame:
-
-1. **Start bit.** The transmitter pulls the line to 0 for one bit period. The falling edge from idle to 0 tells the receiver that a frame is starting.
-2. **Data bits.** Usually 8 bits, sometimes 5 to 9. The **least significant bit goes first**.
-3. **Parity bit (optional).** An extra bit for simple error detection. With even parity it makes the number of 1s in the data and parity bits even.
-4. **Stop bit.** The line returns to 1 for at least one bit period (sometimes 1.5 or 2). This guarantees that the next start bit has a falling edge.
+When nothing is being sent, the line sits at logic 1. This is called the **idle** state. Each byte is then sent as one frame. The frame begins with the **start bit**: the transmitter pulls the line to 0 for one bit period, and the falling edge from idle to 0 tells the receiver that a frame is starting. The **data bits** follow, usually 8 of them, sometimes 5 to 9, with the **least significant bit first**. An optional **parity bit** can follow for simple error detection. With even parity, it makes the number of 1s in the data and parity bits even. The frame ends with the **stop bit**, during which the line returns to 1 for at least one bit period, sometimes 1.5 or 2. This guarantees that the next start bit begins with a falling edge.
 
 The frame format is written as a short code: data bits, parity (N for none, E for even, O for odd) and stop bits. The most common format, and the one used in this exercise, is **8N1**: 8 data bits, no parity, 1 stop bit. An 8N1 frame is 10 bits long, so a byte takes 10 bit periods.
 
@@ -61,10 +53,7 @@ So the FPGA's transmit pin is the one Digilent calls *RXD*, because it is the br
 
 ## Assignment
 
-You will build the design in two parts:
-
-- **Part A**, the UART transmitter `uarttx`. It takes one byte and a start pulse, and sends the byte as an 8N1 frame at 115200 baud.
-- **Part B**, a message sender. Pressing the centre button BTNC sends `Hello World!` followed by a new line to the terminal.
+You will build the design in two parts. **Part A** is the UART transmitter `uarttx`, which takes one byte and a start pulse and sends the byte as an 8N1 frame at 115200 baud. **Part B** is a message sender: pressing the centre button BTNC sends `Hello World!`, followed by a new line, to the terminal.
 
 ![Top-level design. A press of BTNC starts hellotxctrl, which feeds the message from msgrom into uarttx one character at a time.](../img/hello_top_block.png){#fig-hello-top width=100%}
 
@@ -180,10 +169,7 @@ The control FSM sequences the frame. It has four states, one for each part of th
 
 ![State diagram of uarttxctrl. Each state shows the level it puts on the serial line. A transition label reads condition / output pulse.](../img/uarttx_fsm.png){#fig-uarttx-fsm width=100%}
 
-- **IDLE.** The line is 1. When `Start` arrives, the FSM pulses `Load` so the shift register captures `Data`, and moves to START.
-- **START.** The line is 0 for one bit period. On `Tick`, move to DATA.
-- **DATA.** The line carries `SerialBit`. On every `Tick`, one bit is finished. If it was not the last bit, pulse `Shift` to bring up the next bit and stay in DATA. After the last bit, move to STOP.
-- **STOP.** The line is 1 for one bit period. On `Tick`, pulse `Done` and return to IDLE.
+In **IDLE** the line is 1. When `Start` arrives, the FSM pulses `Load`, so that the shift register captures `Data`, and moves to START. In **START** the line is 0 for one bit period, and on `Tick` the FSM moves to DATA. In **DATA** the line carries `SerialBit`. Every `Tick` finishes one bit. If it was not the last bit, the FSM pulses `Shift` to bring up the next bit and stays in DATA, and after the last bit it moves to STOP. In **STOP** the line is 1 for one bit period, and on `Tick` the FSM pulses `Done` and returns to IDLE.
 
 A 3-bit counter `BitCount` keeps track of which data bit is on the line. It is cleared in START and incremented on every `Tick` in DATA. `LastBit` is high while it equals `DATA_BITS - 1`, which is 7.
 
@@ -232,10 +218,7 @@ always_comb
   endcase
 ```
 
-In IDLE without `Start`, nothing assigns `NextState`. Two habits prevent this:
-
-- Give every signal a default value at the top of the block, before the `case`. `NextState = State;` means "stay in the current state" on every path that does not assign a transition.
-- Always add a `default` branch to the `case`, even when the listed states seem to cover every value.
+In IDLE without `Start`, nothing assigns `NextState`. Two habits prevent this. The first is to give every signal a default value at the top of the block, before the `case`. The assignment `NextState = State;` means "stay in the current state" on every path that does not assign a transition. The second is to always add a `default` branch to the `case`, even when the listed states seem to cover every value.
 
 The same applies to `TxNext` here and to the next state logic of `hellotxctrl` in Step 8. Check the output of `anvil build`. When Yosys finds a latch, it prints `Latch inferred for signal ...` with the signal's name. If you see this message, look for the path that does not assign that signal.
 :::
@@ -287,12 +270,7 @@ OK:    sent 0xff, received 0xff
 PASS: all frames correct
 ```
 
-If the design never produces a frame, the testbench stops after 200 µs with a `FAIL: timeout` message instead of running forever. In the waveform, check that:
-
-- `Tx` is 1 after reset and between frames.
-- The start bit, every data bit and the stop bit are each exactly 10 clock cycles long.
-- For 0x55 (`0101 0101`), the line alternates 0, 1, 0, 1, … after the start bit, since D0 is 1.
-- `Busy` is high for the whole frame, and `Done` is a single-cycle pulse at the end of the stop bit.
+If the design never produces a frame, the testbench stops after 200 µs with a `FAIL: timeout` message instead of running forever. In the waveform, check that `Tx` is 1 after reset and between frames, and that the start bit, every data bit and the stop bit each last exactly 10 clock cycles. For 0x55 (`0101 0101`), the line must alternate 1, 0, 1, 0, … after the start bit, since D0 is 1. Finally, `Busy` must be high for the whole frame, and `Done` must be a single-cycle pulse at the end of the stop bit.
 
 ### Step 7: `msgrom`
 
@@ -332,9 +310,7 @@ module hellotxctrl #(parameter MSG_LEN = 14) (
 
 ![State diagram of hellotxctrl. START lasts exactly one cycle and starts a frame. WAIT holds until uarttx reports TxDone, then either fetches the next character or ends the message.](../img/hellotx_fsm.png){#fig-hellotx-fsm width=100%}
 
-- **IDLE.** Wait for `Send`. When it arrives, clear `Addr` to 0 and move to START.
-- **START.** Pulse `TxStart` for exactly one cycle and move to WAIT. At this moment `msgrom` is already showing the character at `Addr` on `Data`, so `uarttx` loads the right byte.
-- **WAIT.** Wait for `TxDone`. If the character just sent was the last one (`Addr` equals `MSG_LEN - 1`), go back to IDLE. Otherwise increment `Addr` and go to START for the next character.
+In **IDLE** the FSM waits for `Send`. When it arrives, the FSM clears `Addr` to 0 and moves to START. In **START** it pulses `TxStart` for exactly one cycle and moves to WAIT. At this moment `msgrom` already shows the character at `Addr` on `Data`, so `uarttx` loads the right byte. In **WAIT** the FSM waits for `TxDone`. If the character just sent was the last one (`Addr` equals `MSG_LEN - 1`), it goes back to IDLE. Otherwise it increments `Addr` and goes to START for the next character.
 
 1. Write the `Addr` register. It is cleared on reset and when `Send` arrives in IDLE, and incremented when `TxDone` arrives in WAIT.
 2. Write `LastChar` and the next state logic in the same style as in Step 4. Keep the default assignment and the `default` branch, so you do not infer a latch (see the warning in Step 4).
@@ -422,18 +398,11 @@ anvil program
 
 To see the message you need a **serial terminal** on your computer, set to 115200 baud, 8N1. The FT2232 chip shows up as two serial ports. The first one is the JTAG programmer, and the UART is the second one.
 
-- **Linux & WSL.** The UART is usually `/dev/ttyUSB1`. Open it with `screen /dev/ttyUSB1 115200` or `picocom -b 115200 /dev/ttyUSB1`. If you get a permission error, add yourself to the `dialout` group (or `uucp` on Arch) and log in again.
-- **macOS.** Run `ls /dev/tty.usbserial-*`. You will see two names that differ only in the last character. Pick the second one (ending in `1` or `B`) and open it with `screen /dev/tty.usbserial-XXXXXXXX1 115200`.
+On **Linux and WSL**, the UART is usually `/dev/ttyUSB1`. Open it with `screen /dev/ttyUSB1 115200` or `picocom -b 115200 /dev/ttyUSB1`. If you get a permission error, add yourself to the `dialout` group (or `uucp` on Arch) and log in again. On **macOS**, run `ls /dev/tty.usbserial-*`. You will see two names that differ only in the last character. Pick the second one, ending in `1` or `B`, and open it with `screen /dev/tty.usbserial-XXXXXXXX1 115200`.
 
 To quit `screen`, press `Ctrl-A`, then `K`, then `Y`.
 
-Press BTNC. The terminal should print `Hello World!`, and every further press prints it again on a new line. The whole message takes only 1.2 ms, so LED0 and LED1 flash too briefly to see. They are still useful: an LED that stays lit means an FSM is stuck. If something is wrong, use these hints:
-
-- **Nothing appears.** Check that you opened the second serial port and that `uart_tx` is on D4, not C4. Make sure the red CPU_RESET button is not stuck and that the design was built with your latest code.
-- **Garbage characters appear.** The baud rate does not match. Check the terminal setting and the `uarttx` parameters in `top.sv`.
-- **The characters are right but come out in the wrong order, or one is missing.** Run `top_tb` again and check `hellotxctrl`. The address is probably updated on the wrong condition.
-- **LED0 stays lit after a press.** `hellotxctrl` is stuck in WAIT because it never sees `TxDone`. Check the `Done` output of `uarttxctrl` and its connection in `top.sv`.
-- **Sometimes the message appears twice for one press.** Keep reading, this is the first question below.
+Press BTNC. The terminal should print `Hello World!`, and every further press prints it again on a new line. The whole message takes only 1.2 ms, so LED0 and LED1 flash too briefly to see. They are still useful: an LED that stays lit means an FSM is stuck. If something is wrong, the symptom usually points to the cause. If nothing appears, check that you opened the second serial port and that `uart_tx` is on D4, not C4. Make sure that the red CPU_RESET button is not stuck and that the design was built with your latest code. If garbage characters appear, the baud rate does not match, so check the terminal setting and the `uarttx` parameters in `top.sv`. If the characters are right but come out in the wrong order, or one is missing, run `top_tb` again and check `hellotxctrl`, because the address is probably updated on the wrong condition. If LED0 stays lit after a press, `hellotxctrl` is stuck in WAIT because it never sees `TxDone`, so check the `Done` output of `uarttxctrl` and its connection in `top.sv`. Finally, if the message sometimes appears twice for one press, the button bounces: its contacts open and close several times before they settle, and each bounce can look like a new press to `btnpulse`.
 
 ### Step 13: Look at the frame on the oscilloscope
 
@@ -452,15 +421,4 @@ The HIPV SoC contains a UART peripheral, `obi_uart`, that is built from the same
 
 ## Starter files
 
-- [flopenr.sv](../code/06_lab/flopenr.sv)
-- [mux2.sv](../code/06_lab/mux2.sv)
-- [baudgen.sv](../code/06_lab/baudgen.sv)
-- [shiftreg.sv](../code/06_lab/shiftreg.sv)
-- [uarttxctrl.sv](../code/06_lab/uarttxctrl.sv)
-- [uarttx.sv](../code/06_lab/uarttx.sv)
-- [msgrom.sv](../code/06_lab/msgrom.sv)
-- [hellotxctrl.sv](../code/06_lab/hellotxctrl.sv)
-- [btnpulse.sv](../code/06_lab/btnpulse.sv)
-- [top.sv](../code/06_lab/top.sv)
-- [uarttx_tb.sv](../code/06_lab/uarttx_tb.sv)
-- [top_tb.sv](../code/06_lab/top_tb.sv)
+The starter files are described in the table at the beginning of the assignment. The design files are [flopenr.sv](../code/06_lab/flopenr.sv), [mux2.sv](../code/06_lab/mux2.sv), [baudgen.sv](../code/06_lab/baudgen.sv), [shiftreg.sv](../code/06_lab/shiftreg.sv), [uarttxctrl.sv](../code/06_lab/uarttxctrl.sv), [uarttx.sv](../code/06_lab/uarttx.sv), [msgrom.sv](../code/06_lab/msgrom.sv), [hellotxctrl.sv](../code/06_lab/hellotxctrl.sv), [btnpulse.sv](../code/06_lab/btnpulse.sv) and [top.sv](../code/06_lab/top.sv), and the testbenches are [uarttx_tb.sv](../code/06_lab/uarttx_tb.sv) and [top_tb.sv](../code/06_lab/top_tb.sv).

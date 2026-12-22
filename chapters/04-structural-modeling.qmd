@@ -1,6 +1,6 @@
 # Fourth exercise: Structural modeling and Simulation
 
-In the previous exercise, we focused on designing counters or flip-flops by describing their functionality in SystemVerilog. This style of modeling is referred to as behavioral modeling. This exercise focuses on structural modeling, where we describe a module in terms of how it is composed of simpler modules. In the example below, we assemble a 4:1 multiplexer from three 2:1 multiplexers. Each copy of the 2:1 multiplexer is called an instance and has a unique name.
+In the previous exercise we designed counters and flip-flops by describing their function in SystemVerilog. This style is called behavioral modeling. In this exercise we turn to structural modeling, where we describe a module in terms of the simpler modules it is composed of. In the example below, we assemble a 4:1 multiplexer from three 2:1 multiplexers. Each copy of the 2:1 multiplexer is called an instance and has a unique name.
 
 ```verilog
 module mux2to1 (
@@ -45,7 +45,7 @@ module mux4to1 (
 endmodule
 ```
 
-As we can see, the instantiation of a module has following syntax: first, we specify the module name, followed by the instance name. In parentheses, we connect the module's inputs and outputs to signals defined at the current level of hierarchy. 
+An instantiation starts with the name of the module, followed by the name of the instance. In parentheses, we connect the inputs and outputs of the module to signals defined at the current level of the hierarchy:
 
 ```verilog
 // module name - mux2to1
@@ -61,14 +61,14 @@ mux2to1 mux_final (
 // alternative, more C-like instation
 // mux2to1 mux_final(y0,y1,sel[1],y)
 ```
-The bellow image depicts the resulting design: 
+
+The image below shows the resulting design.
 
 <img src="../img/Mux4to1.png" alt="MUX4to1" width="400">
 
-## Parametrized components 
+## Parametrized components
 
-So far, all of our modules have had fixed-width inputs and outputs. SystemVerilog allows variable-width modules through the use of parameterized modules. The code below illustrates a parameterized counter module with a variable length output signal.
-
+So far, all of our modules have had inputs and outputs of a fixed width. SystemVerilog allows modules of variable width through parameters. The code below shows a parameterized counter with an output of variable width.
 
 ```verilog
 module counter #(
@@ -93,13 +93,14 @@ module counter #(
     assign count = count_reg;
 endmodule
 ```
-This module defines a counter with a parameterized width. To instatiate in a another module, we need to do following: 
+
+To instantiate this counter in another module with a width other than the default, we pass the value of the parameter after the `#` sign:
 
 ```verilog
 module top(
     input logic clk,
     input logic reset,
-    input logic [15:0] count);
+    output logic [15:0] count);
 
     // Instantiate the counter with a width of 16
     counter #(
@@ -111,7 +112,8 @@ module top(
     );
 endmodule
 ```
-To define parameters inside a module, we can use local parameters (`localparam`). Verilog HDL local parameters are identical to parameters except that they cannot be directly modified by `defparam` statements or module instance parameter value assignments. 
+
+Constants inside a module are defined as local parameters with `localparam`. A local parameter is identical to a parameter, except that it cannot be changed from outside the module, neither by a `defparam` statement nor by a parameter value in a module instantiation.
 
 ```verilog
     ....
@@ -123,11 +125,9 @@ To define parameters inside a module, we can use local parameters (`localparam`)
     ....
 ```
 
-## Testbenches 
+## Testbenches
 
-A testbench is an HDL module used to test another module, known as the device under test (DUT) or unit under test (UUT). The testbench includes statements to apply inputs to the DUT and, ideally, to verify that the correct outputs are generated. The input and expected output patterns are referred to as test vectors.
-
-Let us write the DUT for our 4:1 MUX. Lets fix length to 4-bit.
+A testbench is an HDL module used to test another module, which is called the device under test (DUT) or unit under test (UUT). The testbench contains statements that apply inputs to the DUT and, ideally, check that it produces the correct outputs. The patterns of inputs and expected outputs are called test vectors. Let us write a testbench for our 4:1 MUX, with the width fixed to 4 bits:
 
 ```verilog
 module tb_mux4to1;
@@ -175,9 +175,11 @@ module tb_mux4to1;
 endmodule
 ```
 
-A testbench has no ports of its own. It sits at the top of the simulation hierarchy, so everything it needs (`d`, `sel`, `y`) is declared as a plain `logic` signal inside the module and then wired to the DUT by name, exactly as you would wire a module instance in any other design. `mux4to1` is purely combinational, so the testbench doesn't need to worry about clocking it at all. The `initial` block simply drives a new value onto `d`/`sel`, waits `#10` time units for the change to propagate through the DUT's `assign` statements, and then `$display`s the result. The `#10` delay here isn't required by the circuit, since a combinational output settles essentially instantly. It just gives each test case a clean slice of simulation time so the four `$display` lines don't collide, and makes the resulting waveform easier to read if you open it in GTKWave. Each of the four test cases holds `sel` at all four possible values while `d` stays fixed, letting you check by eye that `y` always equals the bit of `d` selected by `sel`. `$finish` at the end tells the simulator to stop. Without it, a testbench with no more statements to execute would simply hang.
+A testbench has no ports of its own. It sits at the top of the simulation hierarchy, so every signal it needs (`d`, `sel` and `y`) is declared as a plain `logic` signal inside the module and connected to the DUT by name, exactly as we would connect a module instance in any other design. The `mux4to1` is purely combinational, so the testbench does not need to clock it at all. The `initial` block drives new values onto `d` and `sel`, waits `#10` time units for the change to propagate through the `assign` statements of the DUT, and then prints the result with `$display`.
 
-For testing sequential design, we need to account the clock signal. In testbenches we need to create a separate always block that will generate clock signal. Bellow code shows the testbench for our parametrized counter (case for 4-bit).
+The circuit itself does not need the `#10` delay, since a combinational output settles essentially at once. The delay gives each test case its own slice of simulation time, so that the four `$display` lines do not collide, and it makes the waveform easier to read in GTKWave. The four test cases set `sel` to all four possible values while `d` stays fixed, which lets us check by eye that `y` always equals the bit of `d` that `sel` selects. The final `$finish` tells the simulator to stop.
+
+To test a sequential design, the testbench must also provide a clock, which it generates in a separate `always` block. The code below shows the testbench for our parameterized counter with a width of 4 bits.
 
 ```verilog
 module tb_counter;
@@ -218,28 +220,26 @@ module tb_counter;
 endmodule
 ```
 
-Unlike the MUX testbench, `counter` is a registered design (`always_ff`), so its output only changes on a rising `clk` edge. The testbench has to actually supply that clock, since nothing else in simulation will. That's what the separate `always` block does. With no sensitivity list and no guarding `if`, it just keeps re-executing `#5 clk = ~clk;` for the entire simulation, flipping `clk` every 5 time units and producing a free-running clock with a 10-unit period. This block runs concurrently with the `initial` block below it. In SystemVerilog, every `initial`/`always` block in a module starts at time 0 and proceeds independently, which is exactly why the clock generator has to live in its own block rather than inside the stimulus sequence.
+Unlike the MUX, the `counter` is a registered design (`always_ff`), so its output changes only on a rising edge of `clk`. The testbench has to supply that clock, since nothing else in the simulation will, and this is what the separate `always` block does. With no sensitivity list and no condition, it keeps executing `#5 clk = ~clk;` for the entire simulation, which flips `clk` every 5 time units and produces a free-running clock with a period of 10 units. This block runs concurrently with the `initial` block below it. In SystemVerilog, every `initial` and `always` block in a module starts at time 0 and proceeds independently, which is exactly why the clock generator has to live in its own block rather than inside the stimulus sequence.
 
-The `initial` block still drives the test, but now in terms of clock edges rather than raw delays. It sets `clk = 0` and `reset = 1` at time 0, holds `reset` high for `#10` (one full clock period) to model a real power-on reset pulse, then deasserts it and waits `#100` (ten clock periods) for the counter to free-run before sampling `count` with `$display`. That wait is the key difference from the combinational case. A combinational output is valid almost immediately after its inputs change, but a register only updates once per clock edge, so a sequential testbench must always budget enough simulated time (or, in more thorough testbenches, wait for a specific number of `@(posedge clk)` events) before checking the DUT's outputs. `$finish` matters more here than in the MUX testbench, because the clock-generation `always` block never terminates on its own. Without an explicit `$finish`, the simulation would run forever.
+The `initial` block still drives the test, but now in terms of clock periods rather than raw delays. At time 0 it sets `clk = 0` and `reset = 1`, holds `reset` high for `#10`, one full clock period, to model a power-on reset pulse, then releases it and waits `#100`, ten clock periods, while the counter runs, before it samples `count` with `$display`. This wait is the key difference from the combinational case. A combinational output is valid almost immediately after its inputs change, but a register updates only once per clock edge, so a sequential testbench must always allow enough simulated time before it checks the outputs of the DUT. More thorough testbenches wait for a specific number of `@(posedge clk)` events instead. The `$finish` matters more here than in the MUX testbench, because the clock generator never terminates on its own, and without an explicit `$finish` the simulation would run forever.
 
 ### Simulating with Anvil / Icarus Verilog
 
-Save the testbench alongside the DUT it exercises. Inside an Anvil project, place it under `tb/` and let `anvil test` drive Icarus Verilog for you:
+Save the testbench next to the DUT it tests. Inside an Anvil project, the testbench goes into the directory `tb/`, and `anvil test` runs Icarus Verilog for us:
 
 ```bash
 anvil test tb/tb_mux4to1.sv     # runs Icarus Verilog, writes tb/tb_mux4to1.vcd
 ```
 
-You can also invoke Icarus Verilog directly. This is handy while experimenting with standalone snippets like the ones above, outside of a full Anvil project. `iverilog` compiles every file passed on the command line into a single simulation executable, which `vvp` then runs:
+We can also invoke Icarus Verilog directly, which is handy when experimenting with standalone snippets like the ones above, outside a full Anvil project. The command `iverilog` compiles every file given on the command line into a single simulation executable, which `vvp` then runs:
 
 ```bash
 iverilog -g2012 -o sim mux2to1.sv mux4to1.sv tb_mux4to1.sv
 vvp sim
 ```
 
-`-g2012` selects SystemVerilog-2012 syntax, needed for constructs like `logic` and `always_ff` that plain Verilog doesn't have. The `$display` calls in the testbench print straight to the terminal.
-
-To inspect signals over time instead of just the printed values, add a dump block to the testbench:
+The option `-g2012` selects SystemVerilog-2012 syntax, which is needed for constructs such as `logic` and `always_ff` that plain Verilog does not have. The `$display` calls in the testbench print straight to the terminal. To inspect the signals over time, rather than only the printed values, we add a dump block to the testbench:
 
 ```verilog
 initial begin
@@ -248,7 +248,7 @@ initial begin
 end
 ```
 
-then open the resulting `.vcd` file in GTKWave:
+and open the resulting `.vcd` file in GTKWave:
 
 ```bash
 gtkwave tb_counter.vcd &
@@ -271,18 +271,18 @@ Modify the code from previous exercise, in such a way that design relies on foll
 
 ## Task: Implement a PWM (Pulse-Width Modulation) module for RGB LED
 
-In this task, you will implement a PWM module for an RGB LED. The module will have three 6-bit inputs, each controlling the duty cycle of the red, green, and blue LEDs. The module will have three 1-bit outputs, each representing the PWM signal for the red, green, and blue LEDs. 
+In this task, you will implement a PWM controller for an RGB LED. The controller has a 2-bit duty-cycle input for each of the red, green and blue LEDs, six bits in total, and three 1-bit outputs, each carrying the PWM signal for one color.
 
-The PWM signal will be generated by comparing the duty cycle with a 4-bit counter that increments with the PWM_tick signal. The PWM_tick signal is generated by a prescaler that outputs a pulse every 3125 clock cycles, corresponding to a frequency of 32 kHz. You will connect the PWM module to the prescaler and the RGB LED module according to the diagram below.
+The PWM signal is generated by comparing the duty cycle with a 4-bit counter that increments with the `pwm_tick` signal. The `pwm_tick` signal comes from a prescaler that produces a pulse every 3125 clock cycles, which corresponds to a frequency of 32 kHz. Connect the PWM modules, the prescaler and the RGB LED according to the diagram below.
 
 <img src="../img/ARGB_PWM.png" alt="RGB_PWM" width="600">
 
-> Note: The N16, R11, and G14 pins on the FPGA board are connected to the red, green, and blue LEDs of the RGB LED, respectively.
+> Note: The pins N15, M16 and R12 of the FPGA are connected to the red, green and blue LEDs of the RGB LED LD16, respectively.
 
 
 
 
-Switch values denote duty cycle for each color. The duty cycle is calculated as follows: 
+The switches set the duty cycle of each color, as given in the table below. The duty cycle is defined as the ratio between the time the signal is high and the period of the signal, so a duty cycle of 25 % means that the signal is high for a quarter of the period.
 
 | SW[1:0] | Duty_cycle |
 |---------|------------|
@@ -291,14 +291,12 @@ Switch values denote duty cycle for each color. The duty cycle is calculated as 
 | 10      | 25 %       |
 | 11      | 50 %       |
 
-Duty cycle is definied as ratio of high signal to the period of the signal, e.g. 25% duty cycle means that the signal is high for 25% of the period.
-
 ### PWM time diagram
 <img src="../img/Drawings-1.png" alt="PWM_timing" width="600">
 
 ### Extension: oscilloscope probe
 
-An LED only tells you the PWM signal's average brightness. To actually see the waveform, duty cycle, and period on an oscilloscope, add two more switches, `SW[7:6]`, that select which of the three RGB PWM signals gets mirrored onto a new single-bit output port, `pwm_out`. Wire `pwm_out` to a Pmod header pin so you can clip a scope probe onto it. For connecting the probe and reading the signal once it's wired up, see the [oscilloscope appendix](appendix-oscilloscope.qmd).
+An LED shows only the average brightness of the PWM signal. To actually see the waveform, the duty cycle and the period on an oscilloscope, add two more switches, `SW[7:6]`, that select which of the three PWM signals is copied onto a new 1-bit output port, `pwm_out`. Connect `pwm_out` to a pin of a Pmod header, so that you can clip an oscilloscope probe onto it. The [oscilloscope appendix](appendix-oscilloscope.qmd) explains how to connect the probe and read the signal.
 
 | `SW[7:6]` | `pwm_out` drives |
 |---|---|
@@ -311,7 +309,7 @@ An LED only tells you the PWM signal's average brightness. To actually see the w
 
 ### Prescaler
 
-The prescaler turns the fast system clock into the slower `pwm_tick` the PWM module counts on. It is a free running counter that produces a single cycle pulse once every `limit` clock cycles. Its interface is already declared in the starter file:
+The prescaler turns the fast system clock into the slower `pwm_tick` on which the PWM modules count. It is a free-running counter that produces a pulse one clock cycle long once every `limit` clock cycles. Its interface is already declared in the starter file:
 
 ```systemverilog
 module prescaler
@@ -331,16 +329,11 @@ module prescaler
 | `limit` | input | `PRESCALER_WIDTH` bits | Number of clock cycles between output pulses. |
 | `pwm_tick` | output | 1 bit | Pulses high for one clock cycle, once every `limit` cycles. |
 
-Behavior:
-
-- Keep an internal counter register. On every rising edge of `clk`, if `rst` is high, reset that counter to zero.
-- Otherwise, increment the counter by one on every rising edge.
-- When the counter reaches `limit - 1`, drive `pwm_tick` high for that clock cycle and let the counter wrap back to zero on the next edge, restarting the count.
-- The result is a periodic, single cycle pulse with a period of exactly `limit` clock cycles. With `limit = 3125` and a 100 MHz `clk`, `pwm_tick` fires once every 31.25 microseconds, which is 32 kHz.
+The prescaler keeps an internal counter register. On every rising edge of `clk`, if `rst` is high, it resets the counter to zero, and otherwise it increments the counter by one. When the counter reaches `limit - 1`, the prescaler drives `pwm_tick` high for that clock cycle, and the counter wraps back to zero on the next edge, which restarts the count. The result is a periodic pulse, one clock cycle long, with a period of exactly `limit` clock cycles. With `limit = 3125` and a 100 MHz `clk`, `pwm_tick` fires once every 31.25 microseconds, which is 32 kHz.
 
 ### PWM controller
 
-The PWM controller turns a 2-bit duty cycle selection into a single PWM output for one LED color. One instance drives the red LED, one drives green, one drives blue, each fed by its own pair of switches and all three sharing the same `pwm_tick` from the prescaler. Its interface is already declared in the starter file:
+The PWM controller turns a 2-bit duty-cycle selection into the PWM output for one LED color. One instance drives the red LED, one the green and one the blue, each fed by its own pair of switches, and all three share the same `pwm_tick` from the prescaler. Its interface is already declared in the starter file:
 
 ```systemverilog
 module PWM_controller
@@ -361,16 +354,13 @@ module PWM_controller
 | `pwm_tick` | input | 1 bit | One clock cycle pulse from the prescaler. Acts as a count enable. |
 | `PWM` | output | 1 bit | The pulse width modulated signal driving one RGB LED color. |
 
-Behavior:
+The controller keeps an internal 4-bit counter register. Unlike the counter in the prescaler, this one does not advance on every edge of `clk`. It advances by one only on an edge of `clk` where `pwm_tick` is high, and it wraps from 15 back to 0, so sixteen pulses of `pwm_tick` make up one full PWM period. On an edge where `rst` is high, the controller resets the counter to zero instead of counting.
 
-- Keep an internal 4-bit counter register. Unlike the prescaler, this counter does not advance on every `clk` edge. It advances by one only on a `clk` edge where `pwm_tick` is high, and wraps from 15 back to 0. Sixteen `pwm_tick` pulses therefore make up one full PWM period.
-- On a `clk` edge where `rst` is high, reset that counter to zero instead of counting.
-- Translate `SW` into a threshold on the same 0 to 15 scale as the counter, so it lines up with the duty cycle table: `00` maps to a threshold of 0, `01` to 2, `10` to 4, and `11` to 8 (0, 2, 4, and 8 sixteenths are 0%, 12.5%, 25%, and 50%).
-- Drive `PWM` combinationally from the comparison: high while the counter value is less than the threshold, low otherwise. Since the counter counts through all 16 values once per period, this produces a high pulse whose width, as a fraction of the period, equals the selected duty cycle.
+The controller translates `SW` into a threshold on the same scale from 0 to 15 as the counter, so that it matches the duty-cycle table: `00` maps to a threshold of 0, `01` to 2, `10` to 4 and `11` to 8. Since 0, 2, 4 and 8 sixteenths are 0 %, 12.5 %, 25 % and 50 %, the output `PWM` can then be driven combinationally from a single comparison: it is high while the counter value is less than the threshold, and low otherwise. Because the counter passes through all 16 values once per period, this produces a high pulse whose width, as a fraction of the period, equals the selected duty cycle.
 
 ### Top level: rgb_controller
 
-The top module has no logic of its own beyond the oscilloscope channel selector described below. It otherwise only wires the prescaler and three `PWM_controller` instances together, using structural modeling exactly as introduced at the start of this chapter. Its interface, extended with the oscilloscope probe from the task above, is already declared in the starter file:
+Apart from the oscilloscope channel selector described below, the top module has no logic of its own. It only connects the prescaler and three instances of `PWM_controller`, using structural modeling exactly as introduced at the start of this chapter. Its interface, extended with the oscilloscope probe from the task above, is already declared in the starter file:
 
 ```systemverilog
 module rgb_controller (
@@ -390,10 +380,7 @@ module rgb_controller (
 | `RGB` | output | 3 bits | One PWM signal per color: `RGB[0]` red, `RGB[1]` green, `RGB[2]` blue. |
 | `pwm_out` | output | 1 bit | Mirrors whichever `RGB` bit `SW[7:6]` selects, for probing with an oscilloscope. |
 
-Structure:
-
-- One instance of `prescaler`, driven by `clock`/`reset` and the `limit_value` already wired up in the draft, produces a single `pwm_tick` signal shared by everything downstream.
-- Three instances of `PWM_controller`, conventionally named `PWM_red`, `PWM_green`, and `PWM_blue`. These are three separate instances of the exact same module, the same way `mux2to1` was instantiated three times to build `mux4to1` earlier in this chapter, not three different modules. Each instance shares `clock`, `reset`, and the one `pwm_tick` from the prescaler, but connects to a different 2-bit slice of `SW` and drives a different bit of `RGB`. For example, the red instance looks like:
+A single instance of `prescaler`, driven by `clock`, `reset` and the `limit_value` already connected in the draft, produces one `pwm_tick` signal that is shared by everything downstream. Three instances of `PWM_controller`, conventionally named `PWM_red`, `PWM_green` and `PWM_blue`, generate the three PWM signals. They are three instances of the same module, just as `mux2to1` was instantiated three times to build `mux4to1` earlier in this chapter, not three different modules. All of them share `clock`, `reset` and the `pwm_tick` from the prescaler, but each connects to a different 2-bit slice of `SW` and drives a different bit of `RGB`. The red instance, for example, looks like this:
 
 ```systemverilog
 PWM_controller PWM_red (
@@ -405,9 +392,9 @@ PWM_controller PWM_red (
 );
 ```
 
-`PWM_green` and `PWM_blue` follow the same pattern, connecting `SW[3:2]`/`RGB[1]` and `SW[5:4]`/`RGB[2]` respectively. The draft file's instantiation comments all read "for the red LED". That's a leftover from copy-pasting the first instance, and should read green and blue for the other two.
+The instances `PWM_green` and `PWM_blue` follow the same pattern and connect `SW[3:2]` with `RGB[1]` and `SW[5:4]` with `RGB[2]`, respectively. The comments at all three instantiations in the draft file read "for the red LED". This is a leftover from copying the first instance, and the other two should read green and blue.
 
-- On top of the three instances above, drive `pwm_out` from `RGB` with a combinational multiplexer on `SW[7:6]`, using `always_comb` and `case` exactly as introduced for `Mux4to1` in the previous exercise:
+In addition to the three instances, the top module drives `pwm_out` from `RGB` with a combinational multiplexer controlled by `SW[7:6]`. It uses `always_comb` and `case`, exactly as introduced for `Mux4to1` in the previous exercise:
 
 ```systemverilog
 always_comb begin
@@ -420,13 +407,11 @@ always_comb begin
 end
 ```
 
-`SW[7:6] = 2'b11` has no explicit case, so it falls through to `default`, holding `pwm_out` at `1'b0` rather than leaving it undriven. Always keep that `default` branch, even on cases that look fully covered. Leaving it out, as the "Infering latch" mistake earlier in the previous chapter explains, would infer a latch instead of the combinational multiplexer you want.
-
-- Create a testbench to verify the functionality of your PWM module. The testbench is provided in the repository.
+The value `SW[7:6] = 2'b11` has no explicit case, so it falls through to `default`, which holds `pwm_out` at `1'b0` rather than leaving it undriven. Always keep the `default` branch, even when the cases look fully covered. As the common mistakes in the previous exercise explain, leaving it out would infer a latch instead of the intended combinational multiplexer. Finally, verify the functionality of your PWM controller with the testbench provided in the repository.
 
 ### Testbenches for prescaler and PWM_controller
 
-Before wiring everything together, verify `prescaler` and `PWM_controller` on their own, the same way `tb_mux4to1` and `tb_counter` tested individual modules earlier in this chapter. A bug isolated to one small module is far easier to find than the same bug hiding inside the fully assembled `rgb_controller`.
+Before connecting everything together, verify `prescaler` and `PWM_controller` on their own, in the same way that `tb_mux4to1` and `tb_counter` tested individual modules earlier in this chapter. A bug in one small module is far easier to find on its own than when it hides inside the fully assembled `rgb_controller`.
 
 #### tb_prescaler
 
@@ -479,12 +464,12 @@ endmodule
 ```
 
 ::: {.callout-note}
-Do not test with `limit = 3125`, the value you will eventually use on hardware. At 100 MHz that is a pulse every 31.25 microseconds, so watching even a handful of periods in simulation means sitting through thousands of clock cycles of `$display` output or a huge waveform. Drive `limit` with a small value instead, such as 5 as above, so `pwm_tick` fires every few clock cycles and you can see several full periods and the counter wraparound in a short simulation run. Once the counting and wraparound logic is confirmed correct at a small limit, the same logic is correct at `limit = 3125`, only slower.
+Do not test with `limit = 3125`, the value you will eventually use on the hardware. At 100 MHz this is one pulse every 31.25 microseconds, so watching even a handful of periods in simulation means sitting through thousands of clock cycles of `$display` output or a huge waveform. Drive `limit` with a small value instead, such as 5 as above, so that `pwm_tick` fires every few clock cycles and you can see several full periods and the wraparound of the counter in a short simulation run. Once the counting and the wraparound are correct for a small limit, the same logic is correct for `limit = 3125`, only slower.
 :::
 
 #### tb_pwm_controller
 
-`PWM_controller` takes `pwm_tick` as an input rather than generating it, so this testbench stands in for the prescaler with a small free running counter of its own, pulsing `pwm_tick` high for one clock cycle out of every 4, instead of instantiating a full `prescaler` with a large `limit`. The DUT's internal counter then advances once every 4 clock cycles, so a full 16-step PWM period takes 64 clock cycles to simulate, still far shorter than testing against the real `limit = 3125` prescaler.
+The `PWM_controller` receives `pwm_tick` as an input rather than generating it. Instead of instantiating a full `prescaler` with a large `limit`, this testbench therefore stands in for the prescaler with a small free-running counter of its own, which pulses `pwm_tick` high for one clock cycle out of every four. The internal counter of the DUT then advances once every four clock cycles, so a full PWM period of 16 steps takes 64 clock cycles to simulate, still far fewer than with the real prescaler and `limit = 3125`.
 
 ```systemverilog
 module tb_pwm_controller;
@@ -550,11 +535,11 @@ module tb_pwm_controller;
 endmodule
 ```
 
-Both testbenches call `$dumpfile`/`$dumpvars` up front, so running them through `anvil test` or `iverilog`/`vvp` produces a `.vcd` file you can open with `gtkwave tb_prescaler.vcd &` or `gtkwave tb_pwm_controller.vcd &`, as described earlier in this chapter. Watching `pwm_tick` and the internal counters directly in the waveform is often faster than reading through `$display` output.
+Both testbenches call `$dumpfile` and `$dumpvars` at the start, so running them with `anvil test` or with `iverilog` and `vvp` produces a `.vcd` file that we can open with `gtkwave tb_prescaler.vcd &` or `gtkwave tb_pwm_controller.vcd &`, as described earlier in this chapter. Watching `pwm_tick` and the internal counters directly in the waveform is often faster than reading through the `$display` output.
 
 ### Pin mapping
 
-Connect the `clock` signal to the system clock (100 MHz), the `reset` signal to the middle button, switches `SW[5:0]` to the duty-cycle inputs (two bits per color), switches `SW[7:6]` to the oscilloscope channel select, the three `RGB[2:0]` outputs to the RGB LED, and `pwm_out` to a Pmod header pin for the scope probe. Add these to the project's `.xdc` file, following the same `set_property PACKAGE_PIN` / `set_property IOSTANDARD` pattern used in the [tools intro](01-tools-intro.qmd):
+Connect the `clock` signal to the 100 MHz system clock, the `reset` signal to the middle button, the switches `SW[5:0]` to the duty-cycle inputs (two bits per color), the switches `SW[7:6]` to the oscilloscope channel select, the three outputs `RGB[2:0]` to the RGB LED, and `pwm_out` to a pin of a Pmod header for the oscilloscope probe. Add these constraints to the `.xdc` file of the project, following the same pattern of `set_property PACKAGE_PIN` and `set_property IOSTANDARD` as in the [tools intro](01-tools-intro.qmd):
 
 ```
 ## Clock signal
@@ -608,5 +593,4 @@ set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out}]
 
 ## Starter files
 
-- [rgb_controller_draft.sv](../code/04_lab/rgb_controller_draft.sv)
-- [rgb_controller_tb.sv](../code/04_lab/rgb_controller_tb.sv)
+The starter files for this exercise are the draft of the top module, [rgb_controller_draft.sv](../code/04_lab/rgb_controller_draft.sv), and its testbench, [rgb_controller_tb.sv](../code/04_lab/rgb_controller_tb.sv).

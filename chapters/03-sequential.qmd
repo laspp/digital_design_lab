@@ -1,10 +1,10 @@
-# Third exercise: Designing sequential circuits with SystemVerilog 
+# Third exercise: Designing sequential circuits with SystemVerilog
 
-Vivado recognizes certain idioms and transforms them into specific sequential circuits. Other coding styles may simulate correctly but may synthesize into circuits with obvious or subtle errors. We will present the proper idioms to describe registers and latches.
+Synthesis tools recognize certain coding idioms and transform them into specific sequential circuits. Other coding styles may simulate correctly but synthesize into circuits with obvious or subtle errors. In this exercise we present the proper idioms for describing registers, and the common mistakes that lead to unwanted latches.
 
-## Designing D Flip-Flop in SystemVerilog 
+## Designing D Flip-Flop in SystemVerilog
 
-The Verilog code for a D flip-flop (DFF) active on the positive clock edge with a synchronous reset is given below:
+The SystemVerilog code for a D flip-flop (DFF) that is active on the positive clock edge and has a synchronous reset is given below:
 
 ```verilog
 module DFF (
@@ -22,16 +22,16 @@ module DFF (
 endmodule
 ```
 
-The `always_ff` has it roots from Verilog language. In Verilog we have `always` statement, written in form: 
+The `always_ff` construct has its roots in the Verilog language, which has a general `always` statement of the form:
 
 ```verilog
 always @(sensitivity_list)
     statement;
 ```
 
-In the previous code, the statement is executed only when the event specified in the sensitivity list occurs. For the D-FF example, the event is `posedge clk`, meaning the statements inside `always_ff` will execute on the positive edge of the clock. Inside the `always_ff` block, we use an `if/else` statement for conditional operations. Notice that the non-blocking operator `<=` is used inside the `always_ff` block. On every positive edge of the clock, the block checks if the reset is active. If the reset is active, the output will be set to zero; otherwise, the input will be copied to the output. The `always_ff` construct behaves like the `always` construct but is specifically used to imply flip-flops and allows tools to produce a warning if anything else is implied.
+The statement is executed only when an event from the sensitivity list occurs. For the DFF, the event is `posedge clk`, so the statements inside `always_ff` execute on every positive edge of the clock. Inside the block, an `if`/`else` statement checks whether the reset is active. If it is, the output is set to zero, otherwise the input is copied to the output. Note that the nonblocking operator `<=` is used inside the `always_ff` block. The `always_ff` construct behaves like `always`, but it is meant specifically for flip-flops, and the tools produce a warning if the block implies anything else.
 
-Let us design 4-bit counter, which counts on positive edge and has active high reset
+Let us now design a 4-bit counter that counts on the positive clock edge and has an active-high reset:
 
 ```verilog
 module Counter4Bit (
@@ -52,12 +52,11 @@ module Counter4Bit (
 endmodule
 ```
 
-As in the previous example, every time `posedge clk` occurs, the counter will increment the value of the internal counter `counter` if `reset` is low. Otherwise, the counter will start counting from zero. Finally, we output the state of the internal counter to the output. Note that `assign` and `always_ff` work in parallel.
+As in the previous example, the block runs on every positive edge of `clk`. If `reset` is high, the internal register `counter` is cleared, otherwise it is incremented. Finally, the state of the internal counter is connected to the output. Note that `assign` and `always_ff` describe hardware that works in parallel, so the order in which they are written does not matter.
 
-## Combinational logic with always statement 
+## Combinational logic with always statement
 
-We can design the combinational logic using `always` constructs. Let us first describe an inverter using  `always` constructs. 
-
+We can also describe combinational logic with an `always` construct. Let us first describe an inverter:
 
 ```verilog
 module Inverter (
@@ -70,13 +69,13 @@ module Inverter (
 endmodule
 ```
 
-In this example, the `always_comb` block is used to describe combinational logic. The output `y` is always the logical NOT of the input `a`. The `always_comb` construct ensures that the block is always executed whenever any of its inputs change, making it suitable for combinational logic. In the inverter code we use the blocking operator `=`. 
+Here the `always_comb` block describes combinational logic: the output `y` is always the logical NOT of the input `a`. The `always_comb` construct re-evaluates the block whenever any of its inputs changes, which makes it suitable for combinational logic. Note that the inverter uses the blocking operator `=`.
 
 > **Note:**
-> 
-> In SystemVerilog, a group blocking assignments (`=`) are evaluated in order they appear. They are used for combinational logic. Non-blocking assignments (`<=`) are used in sequential logic. A group of non-blocking statements is evaluated concurently. 
+>
+> In SystemVerilog, a group of blocking assignments (`=`) is evaluated in the order in which the assignments appear. Blocking assignments are used for combinational logic. Nonblocking assignments (`<=`) are used for sequential logic, and a group of nonblocking assignments is evaluated concurrently.
 
-Let us construct 4-to-1 MUX using `always_comb` and `case` construct
+Let us now construct a 4-to-1 MUX with `always_comb` and a `case` statement:
 
 ```verilog
 module Mux4to1 (
@@ -96,11 +95,11 @@ module Mux4to1 (
 endmodule
 ```
 
-In this example, the `always_comb` block is used to describe the combinational logic for a 4-to-1 multiplexer. The `case` statement selects one of the four input bits `d` based on the 2-bit selector `sel` and assigns it to the output `y`. The `default` case ensures that `y` is set to `0` if `sel` has an unexpected value. Be sure to always give `default` option in the `case` construct, otherwise you will infer a latch in your design. 
+The `case` statement selects one of the four input bits `d` based on the 2-bit selector `sel` and assigns it to the output `y`. The `default` branch sets `y` to `0` if `sel` has an unexpected value. Always give a `default` branch in a `case` statement, otherwise you may infer a latch in your design.
 
 ## Common mistakes
 
-1. There is no assign construct in always block: 
+Three mistakes appear again and again in student designs. The first is an `assign` statement inside an `always` block. A continuous assignment is a construct of its own and does not belong in a procedural block:
 
 ```verilog
 module WrongModule1 (
@@ -114,12 +113,12 @@ module WrongModule1 (
 endmodule
 ```
 
-2. Having multiple blocks driving the same net
+The second mistake is driving the same net from several blocks. Each signal must be driven from exactly one place, either one `always` block or one `assign` statement:
 
 ```verilog
 module WrongModule2
     ....
-    always_ff(@posedge clock) begin
+    always_ff @(posedge clock) begin
         ......
         c <= {x,1'b0};
     end
@@ -133,7 +132,7 @@ module WrongModule2
 endmodule
 ```
 
-3. Infering latch in combinational design: 
+The third mistake is inferring a latch in a combinational design:
 
 ```verilog
 logic result;
@@ -141,52 +140,51 @@ logic status;
 
 always_comb begin
     if (input_button) begin 
-        status = 1’b1; 
-        result = 1’b0;
+        status = 1'b1; 
+        result = 1'b0;
     end
     else if (done_signal) begin
-            status = 1’b0;
+            status = 1'b0;
         end 
     end
 ```
 
-What is the value of `result` when `done_signal` is high? What will happen when `input_button` and `done_signal` are low? The hardware synthesizer will assume the old value, thereby inferring a latch. You do not want a latch in a combinational design.
+What is the value of `result` when `done_signal` is high? What happens when both `input_button` and `done_signal` are low? In both cases the block does not assign some of the signals, so the synthesis tool must keep their old values, and it infers a latch to do so. A latch has no place in a combinational design. The correct code assigns every signal on every path through the block:
 
-Correct answer would be: 
 ```verilog
 logic result;
 logic status;
 
 always_comb begin
     if (input_button) begin 
-        status = 1’b1; 
-        result = 1’b0;
+        status = 1'b1; 
+        result = 1'b0;
     end
     else if (done_signal) begin
-            status = 1’b1;
-            result = 1’b0;
+            status = 1'b1;
+            result = 1'b0;
         end
         else begin
-            status = 1’b0;
-            result = 1’b0;
+            status = 1'b0;
+            result = 1'b0;
         end
     end
 ```
-Remember cover all your cases! 
+
+The lesson is simple: cover all your cases!
 
 
 ## Task: Implement a 4-bit Gray Code Counter
 
-Your task is to implement a 4-bit Gray Code counter, that changes its state with the frequency of 1 Hz. 
+Your task is to implement a 4-bit Gray code counter that changes its state with a frequency of 1 Hz. Follow these steps:
 
-Steps required:
-1. Start with two counters: a modulo 100*10^6 counter and a classical binary counter that counts from 0 to 15.
-2. The first counter increments its value every system clock cycle.
-3. The other counter changes its value when the first counter reaches the value 100*10^6-1. When the input *up_down* is equal to 0, the counter increments its value; otherwise it decreases. 
-4. Convert the state of the binary counter to Gray Code. 
+1. Start with two counters: a modulo 100·10^6 counter and an ordinary binary counter that counts from 0 to 15.
+2. The first counter increments its value in every cycle of the system clock.
+3. The second counter changes its value when the first counter reaches 100·10^6 − 1. When the input *up_down* is 0, the counter increments its value, otherwise it decrements it.
+4. Convert the state of the binary counter to Gray code.
 
+The Python code below illustrates the behavior of the Gray code counter:
 
-Python code snippet that illustrates the behaviour of gray code counter
 ```python 
 binary_count = 0;
 
@@ -200,6 +198,8 @@ while(1):
     
     gray_code = bin2gray(binary_count )
 ```
+
+The function `bin2gray` maps each binary value to its Gray code:
 
 ```python 
 def bin2gray(binary):
@@ -223,7 +223,9 @@ def bin2gray(binary):
         case _: return 0 
 ```
 
-### Example Code Structure:
+### Example Code Structure
+
+Start from the following skeleton:
 
 ```verilog
 module gray_code_counter (
@@ -248,53 +250,38 @@ endmodule
 
 
 ```
-Tip: [Binary to graycode converter](https://www.javatpoint.com/binary-to-gray-code-cconversion-in-digital-electronics)
+
+The page [Binary to Gray code converter](https://www.javatpoint.com/binary-to-gray-code-cconversion-in-digital-electronics) explains the conversion in more detail.
 
 ## Implementation guidelines
 
-Structural modeling, splitting a design into separate modules and instantiating them, is introduced in the next exercise. For now `gray_code_counter` stays a single module, so the three pieces below are not separate modules with their own ports, but three cooperating pieces of behavioral code inside `gray_code_counter`, sharing the internal signals `en` and `binary_count` already declared in the skeleton above. These three pieces of code are actually three separate `always` blocks, where first two are `always_ff` and the last one is `always_comb`. The first two blocks are sequential, the last one is combinational. The three pieces are described below.
+Structural modeling, which splits a design into separate modules and instantiates them, is introduced in the next exercise. For now, `gray_code_counter` stays a single module. The three pieces described below are therefore not separate modules with their own ports, but three cooperating pieces of behavioral code inside `gray_code_counter`, which share the internal signals `en` and `binary_count` already declared in the skeleton. Each piece is a separate `always` block. The first two are sequential `always_ff` blocks, and the last one is a combinational `always_comb` block.
 
 ### Divider
 
-The divider turns the 100 MHz system clock into a single, once-per-second pulse on `en`. It is a free running counter, the same idea you will meet again as the standalone `prescaler` module in the next exercise.
-
-Declare an internal register wide enough to count up to 100,000,000:
+The divider turns the 100 MHz system clock into a single pulse on `en` once per second. It is a free-running counter, the same idea that we meet again as the standalone `prescaler` module in the next exercise. Declare an internal register wide enough to count up to 100 000 000:
 
 ```verilog
 logic [26:0] div_count; // 2^27 > 100,000,000
 ```
 
-Behavior:
-
-- On every rising edge of `clk`, if `rst` is high, reset `div_count` to zero.
-- Otherwise, increment `div_count` by one on every rising edge. This is step 2 from above, the first counter incrementing every system clock cycle.
-- When `div_count` reaches 100,000,000 - 1, drive `en` high for that clock cycle and let `div_count` wrap back to zero on the next edge, restarting the count.
-- The result is a single clock cycle pulse on `en` once every 100,000,000 clock cycles. At 100 MHz that is exactly once per second.
+On every rising edge of `clk`, if `rst` is high, the divider resets `div_count` to zero. Otherwise it increments `div_count` by one, which is step 2 of the task above, the first counter incrementing in every cycle of the system clock. When `div_count` reaches 100 000 000 − 1, the divider drives `en` high for that clock cycle, and `div_count` wraps back to zero on the next edge, which restarts the count. The result is a pulse on `en` that lasts one clock cycle and repeats every 100 000 000 clock cycles, which at 100 MHz is exactly once per second.
 
 ### Up/down binary counter
 
-`binary_count` is the 4-bit counter whose value eventually gets Gray encoded for the LEDs. Unlike `div_count`, it does not advance on every clock edge. It only advances once per second, on a clock edge where `en` is high.
+The signal `binary_count` is the 4-bit counter whose value is eventually encoded in Gray code for the LEDs. Unlike `div_count`, it does not advance on every clock edge, but only on a clock edge where `en` is high, which happens once per second.
 
-Behavior:
-
-- On every rising edge of `clk`, if `rst` is high, reset `binary_count` to zero.
-- Otherwise, only change `binary_count` on a clock edge where `en` is high. When `up_down` is 0, increment `binary_count`, wrapping from 15 back to 0. When `up_down` is 1, decrement it, wrapping from 0 back to 15.
-- On a clock edge where `en` is low, hold `binary_count` at its current value.
-- Because `en` pulses only once per second, `binary_count` also only changes once per second, which is where the counter's 1 Hz update rate comes from.
+On every rising edge of `clk`, if `rst` is high, the counter resets `binary_count` to zero. Otherwise it changes `binary_count` only on a clock edge where `en` is high. When `up_down` is 0, it increments `binary_count`, wrapping from 15 back to 0, and when `up_down` is 1, it decrements it, wrapping from 0 back to 15. On a clock edge where `en` is low, it holds `binary_count` at its current value. Because `en` pulses only once per second, `binary_count` also changes only once per second, and this is where the 1 Hz update rate of the counter comes from.
 
 ### Gray code converter
 
-The converter has no state of its own. It is a purely combinational function of `binary_count`, mapping each of the 16 possible values to the corresponding Gray code word from the `bin2gray` table above.
+The converter has no state of its own. It is a purely combinational function of `binary_count`, which maps each of the 16 possible values to the corresponding Gray code word from the `bin2gray` table above.
 
-Behavior:
-
-- Use `always_comb` with a `case` statement on `binary_count`, one branch per value 0 through 15, assigning the matching Gray code word to `gray_code` in each branch.
-- Always include a `default` branch, even though cases 0 through 15 already cover every possible 4-bit value. The Common mistakes section earlier in this chapter explains why an incomplete `case` without a `default` infers a latch instead of the combinational logic you intended.
-- Because the conversion is combinational, `gray_code` updates immediately whenever `binary_count` changes. No separate clocking is needed here. `binary_count` already only changes once per second, so `gray_code` will too.
+Describe it with `always_comb` and a `case` statement on `binary_count`, with one branch for each value from 0 to 15 that assigns the matching Gray code word to `gray_code`. Always include a `default` branch, even though the cases 0 to 15 already cover every possible 4-bit value. The section on common mistakes explains why an incomplete `case` without a `default` infers a latch instead of the intended combinational logic. Because the conversion is combinational, `gray_code` updates immediately whenever `binary_count` changes, and no separate clocking is needed. Since `binary_count` changes only once per second, so does `gray_code`.
 
 ### Pin mapping
 
-Connect the `clk` signal to the system clock (100 MHz), the `rst` signal to the middle button, the `up_down` signal to the switch, and the `gray_code` signal to the LEDs.
+Connect the `clk` signal to the 100 MHz system clock, the `rst` signal to the middle button, the `up_down` signal to a switch, and the `gray_code` signal to the LEDs:
 
 ```tcl
 ## Clock signal
@@ -315,7 +302,7 @@ set_property -dict { PACKAGE_PIN N14   IOSTANDARD LVCMOS33 } [get_ports { gray_c
 set_property -dict { PACKAGE_PIN N17   IOSTANDARD LVCMOS33 } [get_ports { rst }]; #IO_L9P_T1_DQS_14 Sch=btnc
 ```
 
-
+The `create_clock` line tells the timing analyzer that `clk` is a 100 MHz clock, with a period of 10 ns. The tools use it to check that every path between two flip-flops is fast enough for this clock.
 
 <!-- 
 ## Blocking vs Non-blocking Assignment in Verilog
@@ -357,6 +344,6 @@ In this example, both [`a`](command:_github.copilot.openSymbolFromReferences?%5B
 
 --->
 
-## Literature 
+## Literature
 
 1. UC Davis Notes, [Verilog: Common mistakes](https://www.ece.ucdavis.edu/~bbaas/281/notes/Handout14.verilog4.pdf)

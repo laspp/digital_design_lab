@@ -11,9 +11,12 @@ profile:
     - [web, pdf]
 
 book:
-  title: "Digital Design Lab"
+  title: "Hands-On Digital Design"
+  subtitle: "Laboratory Exercises with FPGAs"
   author: "Ratko Pilipović"
-  date: today
+  date: "2026"
+  date-format: "YYYY"
+  page-footer: "© 2026 Ratko Pilipović. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)."
   chapters:
     - index.qmd
     - part: "Lab Exercises"
@@ -27,6 +30,7 @@ book:
         - chapters/07-hipv-soc.qmd
         - chapters/08-hipv-7seg.qmd
       #  - chapters/09-soc-verification.qmd
+        - chapters/summary.qmd
     # the remaining parts come from the profile: _quarto-web.yml, _quarto-pdf.yml
 
 format:
@@ -46,6 +50,8 @@ format:
     monofont: "DejaVu Sans Mono"
     monofontoptions:
       - Scale=MatchLowercase
+    # copyright and licence page after the title page
+    include-before-body: colophon.tex
     # symbols that the body font lacks, mapped to LaTeX's own
     include-in-header:
       text: |

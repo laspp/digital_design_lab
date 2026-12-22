@@ -6,12 +6,7 @@ Until now every design in this course was hardware that you described in SystemV
 
 ## Software and firmware
 
-Two words are used throughout this chapter:
-
-- **Software** is the C code you write, together with the toolchain that compiles it. It lives in the `sw/` directory of the HIPV repository.
-- **Firmware** is the finished memory image (`firmware.hex`) that is built into the FPGA bitstream. After the build, the program is part of the hardware, much like the program of a router or a microcontroller.
-
-You write software, and the build turns it into firmware.
+Two words are used throughout this chapter. **Software** is the C code you write, together with the toolchain that compiles it, and it lives in the `sw/` directory of the HIPV repository. **Firmware** is the finished memory image (`firmware.hex`) that is built into the FPGA bitstream. After the build, the program is part of the hardware, much like the program of a router or a microcontroller. You write software, and the build turns it into firmware.
 
 ## The HIPV SoC
 
@@ -19,12 +14,7 @@ HIPV is a *system on chip* (SoC): a processor, memory and peripherals connected 
 
 ![Block diagram of the HIPV SoC. Green blocks are inside the FPGA design, red blocks are board pins and connectors.](../img/hipv_soc_block.png){#fig-hipv-soc width=100%}
 
-- The **core** executes the RV32I instruction set (32-bit RISC-V, integer instructions only) in a five-stage pipeline.
-- The **crossbar** routes the core's two bus ports, one for instructions and one for data, to the right peripheral, based on the address.
-- The **RAM** holds both the program and its data. It is initialized with the firmware when the FPGA is configured.
-- The **UART**, **timer** and **GPIO** are the peripherals. The program uses them by reading and writing addresses, which is called *memory-mapped I/O*.
-
-On the board, the GPIO connects to the 8 slide switches and the 8 LEDs, and the UART connects to the USB cable that you also use to program the board.
+The **core** executes the RV32I instruction set (32-bit RISC-V, integer instructions only) in a five-stage pipeline. It has two bus ports, one for instructions and one for data, and the **crossbar** routes each access to the right peripheral based on its address. The **RAM** holds both the program and its data, and it is initialized with the firmware when the FPGA is configured. The **UART**, the **timer** and the **GPIO** are the peripherals. The program uses them by reading and writing addresses, which is called *memory-mapped I/O*. On the board, the GPIO connects to the 8 slide switches and the 8 LEDs, and the UART connects to the USB cable that you also use to program the board.
 
 ## Step 1: Get the project and the tools
 
@@ -42,7 +32,7 @@ You need the tools from the first exercise (Anvil, `sv2v`, `openFPGALoader`) and
 | **Ubuntu / Linux** | Install the tools natively (`gcc-riscv64-unknown-elf` is the Debian and Ubuntu package name), or use the Docker image. Everything, including programming the board, works from the same terminal. |
 | **macOS** and **Windows with WSL** | Use the Docker image to build, and program the board from the host. See the box below. |
 
-The repository provides a Docker image that contains all the tools. Every `make` target in this chapter can be run inside the container by prefixing it with `docker-`, for example `make docker-sw APP=blink`. Build the image once with `make docker-build`; it downloads several gigabytes. See `README.md` in the repository for details.
+The repository provides a Docker image that contains all the tools. Every `make` target in this chapter can be run inside the container by prefixing it with `docker-`, for example `make docker-sw APP=blink`. Build the image once with `make docker-build`. It downloads several gigabytes. See `README.md` in the repository for details.
 
 ::: {.callout-note}
 ## macOS and WSL
@@ -240,11 +230,9 @@ You should see `blink` followed by the changing patterns, and the LEDs should ch
 
 ### What is different from a normal program
 
-Compare this to a PC, or to the Microblaze flow of earlier years, where a program was downloaded to the running system:
+On a PC, or in the MicroBlaze flow of earlier years, a program is downloaded to a running system. On HIPV, **the firmware is part of the bitstream**. The RAM is initialized with `blink.hex` while the FPGA is configured, through the `INIT_FILE` parameter of the RAM, and there is no separate program download. As a consequence, **every change to the C program means a new bitstream**, and so another synthesis run. This is why simulating first is worth the time.
 
-- **The firmware is part of the bitstream.** The RAM is initialized with `blink.hex` while the FPGA is configured (the `INIT_FILE` parameter of the RAM). There is no separate program download.
-- **Every change to the C program means a new bitstream**, and so another synthesis run. This is why simulation first is worth the time.
-- **The clock must match.** The software knows the clock frequency from `CPU_HZ` (50 MHz by default, which is what the SoC runs at) and uses it to compute the UART speed and the delays. If you change the clock in the hardware, you have to give the same `CPU_HZ` to the software build. A mismatch does not stop the build. It shows up as garbled text in the terminal and wrong delays.
+**The clock must also match.** The software knows the clock frequency from `CPU_HZ`, which is 50 MHz by default, the frequency at which the SoC runs, and uses it to compute the UART speed and the delays. If you change the clock in the hardware, you have to give the same `CPU_HZ` to the software build. A mismatch does not stop the build. It shows up as garbled text in the terminal and wrong delays.
 
 ## Laboratory exercise
 
@@ -274,8 +262,7 @@ LED=FF SW=A1
 
 2. Complete the three `TODO` items in `main.c`. The functions you need are in the table in Step 2.
 
-   - For the toggle, remember that the GPIO output register should always be written a full word at a time.
-   - `print_hex8` takes a `uint8_t`, so cast the 32-bit values.
+   For the toggle, remember that the GPIO output register should always be written a full word at a time. The function `print_hex8` takes a `uint8_t`, so cast the 32-bit values.
 
 3. Build and try it in the simulator. In `main.c`, temporarily set `DELAY_CYCLES` to a small value such as `1000` (a full second is too long to simulate), then run `make run` in `sw/examples/lab07`. There is no `expected.txt` for this program, so the run only prints what the program sent over the UART. In simulation the switches are not pressed, so expect `SW=00`. Set `DELAY_CYCLES` back to `CPU_HZ` before going on.
 
@@ -290,12 +277,8 @@ LED=FF SW=A1
 
 ### Optional extensions
 
-- Print the switches in binary instead of hexadecimal (eight `0` and `1` characters).
-- Let the switches choose the behavior: for example, `SW[0]` stops the toggling, and `SW[2:1]` selects the period (0.25, 0.5, 1 or 2 seconds).
-- Use `timer_get()` to print the time since start-up in each line.
-- Read `docs/ADDING_A_SLAVE.md` in the repository and sketch how you would add a new peripheral, such as a seven-segment display, to the SoC.
+If you finish early, you can extend the program in several ways. Print the switches in binary instead of hexadecimal, as eight `0` and `1` characters. Let the switches choose the behavior, so that, for example, `SW[0]` stops the toggling and `SW[2:1]` selects the period (0.25, 0.5, 1 or 2 seconds). Use `timer_get()` to print the time since start-up in each line. Finally, read `docs/ADDING_A_SLAVE.md` in the repository and sketch how you would add a new peripheral, such as a seven-segment display, to the SoC. The next exercise does exactly that.
 
 ## Starter files
 
-- [main.c](../code/07_lab/main.c)
-- [Makefile](../code/07_lab/Makefile)
+The starter files for this exercise are the program skeleton [main.c](../code/07_lab/main.c) and its [Makefile](../code/07_lab/Makefile).

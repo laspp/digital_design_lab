@@ -1,0 +1,11 @@
+# Summary {.unnumbered}
+
+In these exercises we have travelled the whole digital design cycle many times, from a specification to a circuit running on the board. The circuits grew from three switches driving four LEDs to a RISC-V system on chip with a peripheral of our own, but a few lessons stayed the same throughout.
+
+The first lesson is that hardware description is not programming. A continuous assignment describes a wire, not a statement that runs once, and every `always` block describes a piece of hardware that works in parallel with all the others. An `always_comb` block that does not assign a signal on every path does not keep the old value for free: it infers a latch. Thinking in terms of the circuit that the code describes, rather than the order in which the lines are written, avoids most of these mistakes.
+
+The second lesson is to build bottom up and to test each piece on its own. A prescaler, a shift register or a bus wrapper is small enough to be checked completely in a short simulation, while the same bug inside a complete system shows up only as a wrong number on the display after a long synthesis run. Unit testbenches, from simple ones that print values to self-checking cocotb tests, find bugs in seconds and tell us where they are.
+
+The third lesson is that everything in a synchronous design is counted in clock cycles. A second, a baud period and the refresh period of a display all become counters with a limit derived from the clock frequency, and a slow event is a one-cycle enable pulse, never a separate clock. The same rule appears in software: the C program must know the clock frequency of the hardware it runs on.
+
+The last lesson is that interfaces make systems composable. The OBI wrapper of a peripheral follows the same short pattern in every slave, the handshake between two state machines lets one wait for the other without knowing how long it takes, and a small driver hides the register map from the application. With these patterns, adding a new peripheral to the HIPV SoC is a matter of a few well-defined steps rather than a redesign.
